@@ -1,8 +1,8 @@
 {
   "id": "/loveQuran/",
-  "name": "MH Fun Tahfid — BUQ Betengan",
-  "short_name": "Fun Tahfid",
-  "description": "Aplikasi belajar tahfidz Al-Qur'an interaktif Mushaf Madinah 15 Baris",
+  "name": "MH Fun Tahfidh — BUQ Betengan",
+  "short_name": "Fun Tahfidh",
+  "description": "Aplikasi belajar tahfidh Al-Qur'an interaktif Mushaf Pojok 15 Baris",
   "start_url": "/loveQuran/index.html",
   "scope": "/loveQuran/",
   "display": "standalone",
