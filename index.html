@@ -97,9 +97,15 @@
       display: inline-flex; align-items: center; justify-content: center;
       cursor: pointer; flex-shrink: 0;
       box-shadow: 0 2px 8px rgba(7, 23, 57, 0.05);
-      transition: transform 0.12s;
+      transition: transform 0.12s, background 0.15s, color 0.15s;
     }
     .icon-btn:active { transform: scale(0.94); }
+    .icon-btn.pause-active {
+      background: var(--navy-deep);
+      color: #fff;
+      border-color: var(--navy-deep);
+      font-size: 0.92rem;
+    }
 
     .pill {
       background: var(--surface);
@@ -283,6 +289,10 @@
       border-color: var(--star-yellow);
     }
     .page-card.completed .stars { color: var(--star-bright); }
+    .page-card.paused-card {
+      background: #F6EFE6;
+      border: 1.5px solid var(--terracotta);
+    }
     .page-card.current-new {
       background: linear-gradient(180deg, var(--slate-blue) 0%, var(--navy-deep) 100%);
       color: #fff;
@@ -292,6 +302,7 @@
     .page-card .num { font-size: 1.25rem; font-weight: 800; line-height: 1.1; }
     .page-card .stars { font-size: 0.74rem; margin: 2px 0; letter-spacing: 1px; color: var(--mist-gray); }
     .page-card .new-tag { font-size: 0.64rem; font-weight: 800; color: var(--sand-gold); margin: 2px 0; letter-spacing: 0.6px; }
+    .page-card .paused-tag { font-size: 0.62rem; font-weight: 800; color: var(--teak); margin: 2px 0; letter-spacing: 0.4px; }
     .page-card .hal { font-size: 0.7rem; opacity: 0.78; font-weight: 600; }
 
     .total-stars-pill {
@@ -591,7 +602,7 @@
   <!-- VIEW 2: ARENA MUSHAF MADINAH 15 BARIS -->
   <section id="view-arena" class="hidden" style="flex:1;min-height:0;display:flex;flex-direction:column;">
     <div class="arena-header">
-      <button class="icon-btn" onclick="app.exitArena()">✕</button>
+      <button class="icon-btn" id="arenaExitBtn" onclick="app.handleArenaTopLeftBtn()" title="Tutup">✕</button>
       <button class="icon-btn" onclick="app.stepPage(-1)">‹</button>
       <div class="arena-title-center">
         <div class="arena-surah-hal" id="arenaHeaderTitle">-</div>
@@ -801,6 +812,40 @@ const app = {
     return Object.values(profile.progress).reduce((a, b) => a + b, 0);
   },
 
+  /* =========================================================
+     SIMPAN & MUAT PROGRES JEDA (PAUSE STATE) PER PROFIL
+     ========================================================= */
+  getSavedPageState(pageNum) {
+    const p = this.getActiveProfile();
+    if (!p || !p.savedArena) return null;
+    return p.savedArena[pageNum] || null;
+  },
+
+  saveCurrentPageState() {
+    const p = this.getActiveProfile();
+    const ar = this.state.arena;
+    if (!p || !ar) return;
+    if (ar.hearts <= 0 || ar.cursor >= ar.tokens.length) return;
+    if (ar.cursor === 0 && this.state.elapsedSeconds === 0 && ar.hearts === 5) return;
+
+    if (!p.savedArena) p.savedArena = {};
+    p.savedArena[ar.pageNum] = {
+      cursor: ar.cursor,
+      hearts: ar.hearts,
+      elapsedSeconds: this.state.elapsedSeconds,
+      gameMode: this.state.gameMode,
+      level: this.state.level
+    };
+    this.saveProfilesToStorage();
+  },
+
+  clearSavedPageState(pageNum) {
+    const p = this.getActiveProfile();
+    if (!p || !p.savedArena) return;
+    delete p.savedArena[pageNum];
+    this.saveProfilesToStorage();
+  },
+
   openProfilePage(isFirstTime = false) {
     document.getElementById('closeProfileBtn').classList.toggle('hidden', isFirstTime || !this.getActiveProfile());
     this.renderProfilePage();
@@ -842,7 +887,7 @@ const app = {
     const name = input.value.trim();
     if (!name) { input.focus(); return alert('Ketik nama kamu terlebih dahulu.'); }
 
-    const newProf = { id: 'prof_' + Date.now(), name, avatar: this.state.selectedAvatar, totalSeconds: 0, progress: {} };
+    const newProf = { id: 'prof_' + Date.now(), name, avatar: this.state.selectedAvatar, totalSeconds: 0, progress: {}, savedArena: {} };
     this.state.profiles.push(newProf);
     this.state.activeProfileId = newProf.id;
     input.value = '';
@@ -908,19 +953,34 @@ const app = {
   },
 
   /* =========================================================
-     TIMER PER HALAMAN & AKUMULASI TOTAL WAKTU BELAJAR SANTRI
+     TIMER PER HALAMAN & SINKRONISASI TOMBOL PAUSE / CLOSE
      ========================================================= */
-  resetPageTimer() {
+  updateArenaTopLeftBtn() {
+    const btn = document.getElementById('arenaExitBtn');
+    if (!btn) return;
+    if (this.state.timerStarted) {
+      btn.textContent = '⏸';
+      btn.title = 'Jeda & Simpan Progres';
+      btn.classList.add('pause-active');
+    } else {
+      btn.textContent = '✕';
+      btn.title = 'Tutup';
+      btn.classList.remove('pause-active');
+    }
+  },
+
+  resetPageTimer(initialSeconds = 0) {
     if (this.state.timerInterval) {
       clearInterval(this.state.timerInterval);
       this.state.timerInterval = null;
     }
-    this.state.elapsedSeconds = 0;
+    this.state.elapsedSeconds = initialSeconds;
     this.state.timerStarted = false;
     const disp = document.getElementById('arenaTimerDisplay');
     const pill = document.getElementById('arenaTimerPill');
-    if (disp) disp.textContent = '00:00';
+    if (disp) disp.textContent = formatMMSS(initialSeconds);
     if (pill) pill.classList.remove('running');
+    this.updateArenaTopLeftBtn();
   },
 
   startPageTimerIfNeeded() {
@@ -928,6 +988,7 @@ const app = {
     this.state.timerStarted = true;
     const pill = document.getElementById('arenaTimerPill');
     if (pill) pill.classList.add('running');
+    this.updateArenaTopLeftBtn();
 
     this.state.timerInterval = setInterval(() => {
       this.state.elapsedSeconds++;
@@ -947,8 +1008,10 @@ const app = {
       clearInterval(this.state.timerInterval);
       this.state.timerInterval = null;
     }
+    this.state.timerStarted = false;
     const pill = document.getElementById('arenaTimerPill');
     if (pill) pill.classList.remove('running');
+    this.updateArenaTopLeftBtn();
   },
 
   changeJuz(delta) {
@@ -983,8 +1046,12 @@ const app = {
     const juzObj = this.state.juzList[this.state.juzIndex];
     const p = this.getActiveProfile();
     if (!juzObj || !p) return;
-    if (!confirm(`Kosongkan semua bintang pada Juz ${juzObj.juz}?`)) return;
-    for (let i = 0; i < juzObj.totalPages; i++) delete p.progress[juzObj.startPage + i];
+    if (!confirm(`Kosongkan semua bintang dan jeda pada Juz ${juzObj.juz}?`)) return;
+    for (let i = 0; i < juzObj.totalPages; i++) {
+      const pg = juzObj.startPage + i;
+      delete p.progress[pg];
+      if (p.savedArena) delete p.savedArena[pg];
+    }
     this.saveProfilesToStorage();
     this.renderHome();
   },
@@ -1020,15 +1087,25 @@ const app = {
       const seqNum = i + 1;
       const pageNum = juzObj.startPage + i;
       const stars = (p && p.progress[pageNum]) ? p.progress[pageNum] : 0;
+      const saved = this.getSavedPageState(pageNum);
       totalStarsEarned += stars;
 
-      const isNewCard = (stars === 0 && !firstUncompletedFound);
+      const isNewCard = (stars === 0 && !saved && !firstUncompletedFound);
       if (isNewCard) firstUncompletedFound = true;
 
-      const cardClass = isNewCard ? 'current-new' : (stars > 0 ? 'completed' : '');
-      const middleContent = isNewCard
-        ? `<div class="new-tag">MULAI</div>`
-        : `<div class="stars">${'★'.repeat(stars)}${'★'.repeat(3 - stars).replace(/★/g, '<span style="color:var(--mist-gray)">★</span>')}</div>`;
+      let cardClass = '';
+      let middleContent = '';
+
+      if (saved) {
+        cardClass = 'paused-card';
+        middleContent = `<div class="paused-tag">⏸ JEDA</div>`;
+      } else if (isNewCard) {
+        cardClass = 'current-new';
+        middleContent = `<div class="new-tag">MULAI</div>`;
+      } else {
+        if (stars > 0) cardClass = 'completed';
+        middleContent = `<div class="stars">${'★'.repeat(stars)}${'★'.repeat(3 - stars).replace(/★/g, '<span style="color:var(--mist-gray)">★</span>')}</div>`;
+      }
 
       gridHtml += `
         <div class="page-card ${cardClass}" onclick="app.openPageArena(${seqNum}, ${pageNum})">
@@ -1229,12 +1306,17 @@ const app = {
   },
 
   /* =========================================================
-     ARENA MUSHAF MADINAH 15 BARIS
+     ARENA MUSHAF MADINAH 15 BARIS + PAUSE / RESUME
      ========================================================= */
-  exitArena() {
+  handleArenaTopLeftBtn() {
     this.stopQariAudio();
     this.stopVoiceRecognition();
-    this.resetPageTimer();
+
+    if (this.state.timerStarted) {
+      this.stopPageTimer();
+      this.saveCurrentPageState();
+    }
+
     this.showView('home');
     this.renderHome();
   },
@@ -1242,7 +1324,21 @@ const app = {
   async openPageArena(seqNum, pageNum) {
     this.stopQariAudio();
     this.stopVoiceRecognition();
-    this.resetPageTimer();
+
+    const saved = this.getSavedPageState(pageNum);
+    if (saved) {
+      if (saved.gameMode) {
+        this.state.gameMode = saved.gameMode;
+        document.getElementById('modeAyatCard').classList.toggle('active', saved.gameMode === 'ayat');
+        document.getElementById('modeSuaraCard').classList.toggle('active', saved.gameMode === 'suara');
+        document.getElementById('modeArtiCard').classList.toggle('active', saved.gameMode === 'arti');
+      }
+      if (saved.level) {
+        this.setLevel(saved.level);
+      }
+    }
+
+    this.resetPageTimer(saved ? (saved.elapsedSeconds || 0) : 0);
 
     const juzObj = this.state.juzList[this.state.juzIndex];
     this.showView('arena');
@@ -1316,6 +1412,17 @@ const app = {
         }
       }
 
+      // Pulihkan progres jika halaman pernah dijeda (Pause)
+      let startCursor = 0;
+      let startHearts = 5;
+      if (saved && saved.cursor > 0 && saved.cursor < tokens.length && saved.hearts > 0) {
+        startCursor = saved.cursor;
+        startHearts = saved.hearts;
+        for (let i = 0; i < startCursor; i++) {
+          tokens[i].revealed = true;
+        }
+      }
+
       this.state.arena = {
         seqNum,
         pageNum,
@@ -1323,8 +1430,8 @@ const app = {
         audioMap: pageEntry.audioMap || {},
         renderedLines,
         tokens,
-        cursor: 0,
-        hearts: 5
+        cursor: startCursor,
+        hearts: startHearts
       };
       this.restoreDock();
       this.renderArena();
@@ -1342,6 +1449,10 @@ const app = {
   stepPage(delta) {
     const ar = this.state.arena;
     if (!ar) return;
+    if (this.state.timerStarted) {
+      this.stopPageTimer();
+      this.saveCurrentPageState();
+    }
     const nextSeq = ar.seqNum + delta;
     if (nextSeq < 1 || nextSeq > ar.juzObj.totalPages) return;
     this.openPageArena(nextSeq, ar.juzObj.startPage + (nextSeq - 1));
@@ -1350,9 +1461,10 @@ const app = {
   resetCurrentPage() {
     this.stopQariAudio();
     this.stopVoiceRecognition();
-    this.resetPageTimer();
+    this.resetPageTimer(0);
     const ar = this.state.arena;
     if (!ar) return;
+    this.clearSavedPageState(ar.pageNum);
     ar.tokens.forEach(t => t.revealed = false);
     ar.cursor = 0; ar.hearts = 5;
     this.restoreDock();
@@ -1434,6 +1546,7 @@ const app = {
     if (ar.hearts <= 0) {
       this.stopVoiceRecognition();
       this.stopPageTimer();
+      this.clearSavedPageState(ar.pageNum);
       document.getElementById('bottomDock').innerHTML = `
         <div style="text-align:center;padding:8px;">
           <div style="font-size:0.98rem;font-weight:800;color:var(--red-alert);margin-bottom:8px;">💔 Nyawa habis! Yuk coba ulangi lagi.</div>
@@ -1446,6 +1559,7 @@ const app = {
     if (ar.cursor >= ar.tokens.length) {
       this.stopVoiceRecognition();
       this.stopPageTimer();
+      this.clearSavedPageState(ar.pageNum);
       const finalTime = formatMMSS(this.state.elapsedSeconds);
       const earnedStars = ar.hearts >= 5 ? 3 : (ar.hearts >= 3 ? 2 : 1);
       const p = this.getActiveProfile();
