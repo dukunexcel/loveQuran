@@ -428,9 +428,9 @@
       background: var(--cream);
       border: 1px solid var(--steel-blue);
       border-bottom: 3px solid var(--slate-blue);
-      border-radius: 11px; padding: 2px 4px; font-size: 1.28rem; color: var(--navy-deep);
+      border-radius: 11px; padding: 3px 6px; font-size: 1.18rem; color: var(--navy-deep);
       text-align: center; cursor: pointer; display: flex; align-items: center; justify-content: center;
-      min-height: 39px; line-height: 1.35;
+      min-height: 38px; line-height: 1.35;
     }
     .tiles-grid.ltr-grid .word-tile { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.84rem; font-weight: 700; }
     .word-tile:active { transform: translateY(2px); border-bottom-width: 1px; }
@@ -453,29 +453,107 @@
     }
 
     /* =========================================================
-       SAMBUNG HALAMAN MATRIKS
+       SAMBUNG HALAMAN GAYA BAIT NADHOM (URUT & TERKENDALI)
        ========================================================= */
-    .matrix-header {
-      display: grid; grid-template-columns: 1fr 74px 1fr; gap: 6px;
-      background: var(--navy-deep); color: #fff;
-      padding: 9px 8px; border-radius: 14px 14px 0 0; font-size: 0.78rem; font-weight: 800; text-align: center; flex-shrink: 0;
-    }
-    .matrix-body {
+    .nadhom-sheet {
       background: var(--surface);
-      border: 1px solid var(--mist-gray);
-      border-top: none;
-      border-radius: 0 0 14px 14px;
-      flex: 1; min-height: 0; overflow-y: auto; margin-bottom: 8px;
+      border: 1.5px solid var(--terracotta);
+      border-radius: 16px;
+      padding: 6px 8px;
+      box-shadow: 0 6px 20px rgba(7, 23, 57, 0.07);
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      margin-bottom: 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
-    .matrix-row { display: grid; grid-template-columns: 1fr 74px 1fr; gap: 6px; align-items: center; padding: 8px; border-bottom: 1px solid var(--mist-gray); }
-    .matrix-seq-box { background: var(--cream); border: 1px solid var(--terracotta); border-radius: 10px; padding: 5px 2px; text-align: center; }
-    .m-seq-num { font-size: 0.86rem; font-weight: 800; color: var(--teak); display: block; }
-    .m-hal-num { font-size: 0.68rem; font-weight: 700; color: var(--slate-blue); display: block; }
-    .matrix-cell { font-size: 1.28rem; line-height: 1.75; padding: 5px 8px; border-radius: 11px; text-align: right; min-height: 44px; display: flex; align-items: center; justify-content: flex-end; color: var(--navy-deep); }
-    .matrix-cell.filled { background: var(--cream); }
-    .matrix-cell.blank-slot { border: 1.5px dashed var(--steel-blue); background: #fff; cursor: pointer; color: var(--slate-blue); font-family: inherit; font-size: 0.8rem; font-weight: 700; justify-content: center; }
-    .matrix-cell.blank-slot.selected-slot { border-color: var(--navy-deep); background: #EDF2F7; color: var(--navy-deep); }
-    .matrix-cell.solved-slot { background: #F6EFE6; border: 1px solid var(--terracotta); color: var(--teak); }
+    .nadhom-caption {
+      display: grid;
+      grid-template-columns: 1fr 56px 1fr;
+      align-items: center;
+      text-align: center;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: var(--slate-blue);
+      padding: 2px 4px 4px;
+      border-bottom: 1px solid rgba(200, 159, 132, 0.45);
+      flex-shrink: 0;
+    }
+    .nadhom-bait {
+      display: grid;
+      grid-template-columns: 1fr 56px 1fr;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 4px;
+      border-radius: 10px;
+      border-bottom: 1px dashed rgba(164, 181, 196, 0.45);
+      transition: background 0.15s;
+    }
+    .nadhom-bait:last-child { border-bottom: none; }
+    .nadhom-bait.active-bait {
+      background: rgba(227, 195, 157, 0.24);
+      box-shadow: inset 0 0 0 1px rgba(200, 159, 132, 0.65);
+    }
+    .nadhom-bait.solved-bait {
+      background: rgba(243, 236, 225, 0.65);
+    }
+    .nadhom-center-badge {
+      background: var(--cream);
+      border: 1px solid var(--terracotta);
+      border-radius: 8px;
+      padding: 3px 2px;
+      text-align: center;
+      line-height: 1.15;
+    }
+    .nadhom-bait.active-bait .nadhom-center-badge {
+      background: var(--navy-deep);
+      border-color: var(--navy-deep);
+      color: #fff;
+    }
+    .n-seq { font-size: 0.72rem; font-weight: 800; display: block; color: var(--teak); }
+    .nadhom-bait.active-bait .n-seq { color: var(--sand-gold); }
+    .n-hal { font-size: 0.64rem; font-weight: 700; display: block; color: var(--slate-blue); }
+    .nadhom-bait.active-bait .n-hal { color: #fff; }
+
+    .nadhom-hemistich {
+      font-size: 1.12rem;
+      line-height: 1.65;
+      padding: 4px 7px;
+      border-radius: 9px;
+      text-align: right;
+      color: var(--navy-deep);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nadhom-hemistich.filled {
+      background: rgba(243, 236, 225, 0.75);
+    }
+    .nadhom-hemistich.solved-slot {
+      background: #FFFDF7;
+      border: 1px solid var(--star-yellow);
+      color: var(--navy-deep);
+      font-weight: 700;
+    }
+    .nadhom-hemistich.blank-slot {
+      border: 1.5px dashed var(--steel-blue);
+      background: #fff;
+      color: var(--slate-blue);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .nadhom-hemistich.blank-slot.current-target {
+      border: 1.5px solid var(--navy-deep);
+      background: #EDF2F7;
+      color: var(--navy-deep);
+      font-weight: 800;
+    }
 
     .json-notice { background: var(--surface); border: 1.5px solid var(--mist-gray); border-radius: 18px; padding: 20px 16px; text-align: center; margin: 10px 0; }
     .json-notice code { display: inline-block; background: var(--cream); color: var(--navy-deep); padding: 4px 10px; border-radius: 8px; font-size: 0.84rem; margin: 6px 0; border: 1px solid var(--mist-gray); }
@@ -578,7 +656,7 @@
         <div class="mode-card" id="modeSambungCard" onclick="app.openSambungHalaman()">
           <div class="mode-icon-box ic-gold">🔗</div>
           <h4>Sambung Hal.</h4>
-          <p>Uji awal & akhir halaman 1–20</p>
+          <p>Nadhom awal & akhir halaman</p>
         </div>
       </div>
 
@@ -629,13 +707,13 @@
     <div class="bottom-dock" id="bottomDock"></div>
   </section>
 
-  <!-- VIEW 3: SAMBUNG HALAMAN -->
+  <!-- VIEW 3: SAMBUNG HALAMAN (GAYA BAIT NADHOM, URUT & TERKENDALI) -->
   <section id="view-sambung" class="hidden" style="flex:1;min-height:0;display:flex;flex-direction:column;">
     <div class="arena-header">
       <button class="icon-btn" onclick="app.showView('home')">✕</button>
       <button class="icon-btn" onclick="app.stepSambungJuz(-1)" title="Juz Sebelumnya">‹</button>
       <div class="arena-title-center">
-        <div class="arena-surah-hal" id="sambungHeaderTitle">Sambung Halaman</div>
+        <div class="arena-surah-hal" id="sambungHeaderTitle">Nadhom Sambung Halaman</div>
         <div class="arena-surah-ar arabic" id="sambungHeaderAr">-</div>
       </div>
       <button class="icon-btn" onclick="app.stepSambungJuz(1)" title="Juz Berikutnya">›</button>
@@ -645,18 +723,21 @@
     <div id="sambungErrorArea" class="hidden"></div>
 
     <div id="sambungBodyArea" style="flex:1;min-height:0;display:flex;flex-direction:column;">
-      <div class="matrix-header">
-        <div>← AKHIR (KIRI)</div>
-        <div>HAL</div>
-        <div>AWAL (KANAN) →</div>
+      <div class="nadhom-sheet">
+        <div class="nadhom-caption">
+          <div>← AKHIR BAIT</div>
+          <div>BAIT</div>
+          <div>AWAL BAIT →</div>
+        </div>
+        <div id="matrixBody" style="display:flex;flex-direction:column;gap:3px;"></div>
       </div>
-      <div class="matrix-body" id="matrixBody"></div>
 
       <div class="bottom-dock">
         <div class="dock-top">
-          <div class="dock-hint-text" id="sambungPromptLabel">👆 Ketuk kotak kosong di atas</div>
+          <div class="dock-hint-text" id="sambungPromptLabel">Pilih sambungan bait aktif:</div>
+          <button class="bulb-pill" onclick="app.useSambungHint()" title="Buka bait aktif">💡 ∞</button>
         </div>
-        <div class="tiles-grid" id="sambungChoicesGrid" style="grid-template-columns: 1fr 1fr;"></div>
+        <div class="tiles-grid" id="sambungChoicesGrid"></div>
       </div>
     </div>
   </section>
@@ -666,6 +747,19 @@
 const pad2 = n => String(n).padStart(2, '0');
 const pad3 = n => String(n).padStart(3, '0');
 const AVATAR_OPTIONS = ["👦", "👧", "🧕", "👳‍♂️", "🧔", "🧒", "🌟", "📖"];
+
+// Potong teks Arab yang terlalu panjang menjadi `...` di akhir
+function shortenArabicSnippet(text, maxWords = 5, maxChars = 36) {
+  const clean = (text || '').trim().replace(/\s+/g, ' ');
+  if (!clean) return '...';
+  const words = clean.split(' ');
+  let out = words.length > maxWords ? words.slice(0, maxWords).join(' ') : clean;
+  if (out.length > maxChars) {
+    out = out.slice(0, maxChars).trim();
+  }
+  const wasTrimmed = words.length > maxWords || clean.length > maxChars;
+  return wasTrimmed ? `${out} ...` : out;
+}
 
 function formatMMSS(totalSeconds) {
   const sec = Math.max(0, Math.floor(totalSeconds || 0));
@@ -1412,7 +1506,6 @@ const app = {
         }
       }
 
-      // Pulihkan progres jika halaman pernah dijeda (Pause)
       let startCursor = 0;
       let startHearts = 5;
       if (saved && saved.cursor > 0 && saved.cursor < tokens.length && saved.hearts > 0) {
@@ -1633,7 +1726,7 @@ const app = {
   },
 
   /* =========================================================
-     SAMBUNG HALAMAN
+     SAMBUNG HALAMAN (GAYA BAIT NADHOM, URUT & TERKENDALI)
      ========================================================= */
   stepSambungJuz(delta) {
     this.changeJuz(delta);
@@ -1646,7 +1739,7 @@ const app = {
 
     this.showView('sambung');
     const key = pad2(juzObj.juz);
-    document.getElementById('sambungHeaderTitle').textContent = `Sambung Halaman • Juz ${juzObj.juz}`;
+    document.getElementById('sambungHeaderTitle').textContent = `Nadhom Sambung • Juz ${juzObj.juz}`;
     document.getElementById('sambungHeaderAr').textContent = juzObj.surahAr;
 
     const errBox = document.getElementById('sambungErrorArea');
@@ -1662,7 +1755,11 @@ const app = {
       }
 
       const rows = data.rows.map((r, idx) => ({
-        p: r.p, awal: r.awal, akhir: r.akhir,
+        p: r.p,
+        awalFull: (r.awal || '').trim(),
+        akhirFull: (r.akhir || '').trim(),
+        awalShort: shortenArabicSnippet(r.awal, 4, 28),
+        akhirShort: shortenArabicSnippet(r.akhir, 4, 28),
         hideSide: idx % 2 === 0 ? 'akhir' : 'awal',
         solved: false
       }));
@@ -1670,7 +1767,7 @@ const app = {
       errBox.classList.add('hidden');
       bodyBox.classList.remove('hidden');
 
-      this.state.sambung = { juzObj, rows, selectedRowIdx: 0 };
+      this.state.sambung = { juzObj, rows, activeRowIdx: 0 };
       this.renderSambungHalaman();
     } catch (err) {
       bodyBox.classList.add('hidden');
@@ -1687,42 +1784,52 @@ const app = {
   resetSambungHalaman() {
     const sb = this.state.sambung;
     if (!sb) return;
-    sb.rows.forEach(r => { r.solved = false; r.hideSide = Math.random() > 0.5 ? 'awal' : 'akhir'; });
-    sb.selectedRowIdx = 0;
+    sb.rows.forEach((r, idx) => {
+      r.solved = false;
+      r.hideSide = idx % 2 === 0 ? 'akhir' : 'awal';
+    });
+    sb.activeRowIdx = 0;
     this.renderSambungHalaman();
   },
 
   renderSambungHalaman() {
     const sb = this.state.sambung;
     const total = sb.rows.length;
+
     document.getElementById('matrixBody').innerHTML = sb.rows.map((r, idx) => {
-      const isSelected = idx === sb.selectedRowIdx && !r.solved;
-      const seqLabel = `${idx + 1}/${total}`;
+      const isCurrent = idx === sb.activeRowIdx && !r.solved;
+      const baitClass = r.solved ? 'solved-bait' : (isCurrent ? 'active-bait' : '');
+
+      const leftDisplay = r.solved ? r.akhirShort : (r.hideSide === 'akhir' ? (isCurrent ? '✎ ...' : '...') : r.akhirShort);
+      const rightDisplay = r.solved ? r.awalShort : (r.hideSide === 'awal' ? (isCurrent ? '✎ ...' : '...') : r.awalShort);
 
       const leftHtml = (r.hideSide === 'akhir' && !r.solved)
-        ? `<div class="matrix-cell blank-slot ${isSelected ? 'selected-slot' : ''}" onclick="app.selectSambungSlot(${idx})">${isSelected ? '✎ Pilih Akhir' : '? Akhir'}</div>`
-        : `<div class="matrix-cell arabic ${r.hideSide === 'akhir' ? 'solved-slot' : 'filled'}">${r.akhir}</div>`;
+        ? `<div id="nbait-${idx}" class="nadhom-hemistich blank-slot ${isCurrent ? 'current-target' : ''}">${isCurrent ? '✎ Pilih Akhir' : '...'}</div>`
+        : `<div id="nbait-${idx}" class="nadhom-hemistich arabic ${r.hideSide === 'akhir' ? 'solved-slot' : 'filled'}">${leftDisplay}</div>`;
 
       const rightHtml = (r.hideSide === 'awal' && !r.solved)
-        ? `<div class="matrix-cell blank-slot ${isSelected ? 'selected-slot' : ''}" onclick="app.selectSambungSlot(${idx})">${isSelected ? '✎ Pilih Awal' : '? Awal'}</div>`
-        : `<div class="matrix-cell arabic ${r.hideSide === 'awal' ? 'solved-slot' : 'filled'}">${r.awal}</div>`;
+        ? `<div id="nbait-${idx}" class="nadhom-hemistich blank-slot ${isCurrent ? 'current-target' : ''}">${isCurrent ? '✎ Pilih Awal' : '...'}</div>`
+        : `<div id="nbait-${idx}" class="nadhom-hemistich arabic ${r.hideSide === 'awal' ? 'solved-slot' : 'filled'}">${rightDisplay}</div>`;
 
       return `
-        <div class="matrix-row">
+        <div class="nadhom-bait ${baitClass}">
           ${leftHtml}
-          <div class="matrix-seq-box">
-            <span class="m-seq-num">${seqLabel}</span>
-            <span class="m-hal-num">hal ${r.p}</span>
+          <div class="nadhom-center-badge">
+            <span class="n-seq">${idx + 1}/${total}</span>
+            <span class="n-hal">h.${r.p}</span>
           </div>
           ${rightHtml}
         </div>
       `;
     }).join('');
 
+    const activeEl = document.getElementById(`nbait-${sb.activeRowIdx}`);
+    if (activeEl) {
+      activeEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
     this.renderSambungChoices();
   },
-
-  selectSambungSlot(idx) { this.state.sambung.selectedRowIdx = idx; this.renderSambungHalaman(); },
 
   renderSambungChoices() {
     const sb = this.state.sambung;
@@ -1730,39 +1837,77 @@ const app = {
     const pool = document.getElementById('sambungChoicesGrid');
     const label = document.getElementById('sambungPromptLabel');
 
-    const unsolved = sb.rows.filter(r => !r.solved);
-    if (unsolved.length === 0) {
-      label.textContent = "🎉 MasyaAllah! Semua halaman terhubung!";
+    if (sb.activeRowIdx >= total) {
+      label.textContent = "🎉 MasyaAllah! Seluruh bait nadhom lengkap!";
       pool.innerHTML = `
-        <button class="btn-reset-pill" style="padding:9px;justify-content:center;" onclick="app.resetSambungHalaman()">↻ Ulangi</button>
-        <button class="btn-primary-navy" style="padding:9px;font-size:0.86rem;" onclick="app.showView('home')">Menu Utama</button>
+        <button class="btn-reset-pill" style="padding:9px;justify-content:center;grid-column:span 1;" onclick="app.resetSambungHalaman()">↻ Ulangi</button>
+        <button class="btn-primary-navy" style="padding:9px;font-size:0.86rem;grid-column:span 2;" onclick="app.showView('home')">Menu Utama</button>
       `;
       return;
     }
 
-    const activeRow = sb.rows[sb.selectedRowIdx];
+    const activeRow = sb.rows[sb.activeRowIdx];
     const sideName = activeRow.hideSide === 'awal' ? 'AWAL (Kanan)' : 'AKHIR (Kiri)';
-    label.textContent = `👆 Pilih ${sideName} baris ${sb.selectedRowIdx + 1}/${total} (hal ${activeRow.p}):`;
+    label.textContent = `Bait ${sb.activeRowIdx + 1}/${total} • Lengkapi ${sideName}:`;
 
-    const choices = unsolved.map(r => r[r.hideSide]).sort(() => Math.random() - 0.5);
-    pool.innerHTML = choices.map(txt => `
-      <div class="word-tile" style="font-size:1.22rem;padding:5px 8px;" onclick="app.pickSambungChoice(this, '${txt.replace(/'/g, "\\'")}')">${txt}</div>
+    const correctKey = activeRow.hideSide === 'awal' ? 'awalFull' : 'akhirFull';
+    const correctShortKey = activeRow.hideSide === 'awal' ? 'awalShort' : 'akhirShort';
+    const correctFull = activeRow[correctKey];
+
+    // Kendalikan opsi agar selalu maksimal 6 keping (2 baris x 3 kolom) dari bait terdekat
+    const optionMap = new Map();
+    optionMap.set(correctFull, activeRow[correctShortKey]);
+
+    const candidateIndices = [];
+    for (let offset = 1; offset < total && optionMap.size < 6; offset++) {
+      const nextI = sb.activeRowIdx + offset;
+      const prevI = sb.activeRowIdx - offset;
+      if (nextI < total) candidateIndices.push(nextI);
+      if (prevI >= 0) candidateIndices.push(prevI);
+    }
+
+    for (const cIdx of candidateIndices) {
+      if (optionMap.size >= 6) break;
+      const cand = sb.rows[cIdx];
+      const fVal = cand[correctKey];
+      const sVal = cand[correctShortKey];
+      if (fVal && !optionMap.has(fVal)) {
+        optionMap.set(fVal, sVal);
+      }
+    }
+
+    const options = Array.from(optionMap.entries())
+      .map(([full, short]) => ({ full, short }))
+      .sort(() => Math.random() - 0.5);
+
+    pool.innerHTML = options.map(opt => `
+      <div class="word-tile arabic" onclick="app.pickSambungChoice(this, '${opt.full.replace(/'/g, "\\'")}')">${opt.short}</div>
     `).join('');
   },
 
-  pickSambungChoice(el, chosen) {
+  pickSambungChoice(el, chosenFull) {
     const sb = this.state.sambung;
-    const activeRow = sb.rows[sb.selectedRowIdx];
-    if (chosen === activeRow[activeRow.hideSide]) {
+    if (!sb || sb.activeRowIdx >= sb.rows.length) return;
+    const activeRow = sb.rows[sb.activeRowIdx];
+    const targetFull = activeRow.hideSide === 'awal' ? activeRow.awalFull : activeRow.akhirFull;
+
+    if (chosenFull === targetFull) {
       activeRow.solved = true;
-      const nextIdx = sb.rows.findIndex(r => !r.solved);
-      if (nextIdx !== -1) sb.selectedRowIdx = nextIdx;
+      sb.activeRowIdx++;
       this.renderSambungHalaman();
     } else {
       el.classList.remove('shake-wrong');
       void el.offsetWidth;
       el.classList.add('shake-wrong');
     }
+  },
+
+  useSambungHint() {
+    const sb = this.state.sambung;
+    if (!sb || sb.activeRowIdx >= sb.rows.length) return;
+    sb.rows[sb.activeRowIdx].solved = true;
+    sb.activeRowIdx++;
+    this.renderSambungHalaman();
   }
 };
 
