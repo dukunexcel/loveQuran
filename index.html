@@ -26,9 +26,10 @@
       --steel-blue: #A4B5C4;
       --mist-gray: #CDD5DB;
 
-      /* FUNGSIONAL */
+      /* FUNGSIONAL & BINTANG KUNING */
+      --star-yellow: #F5B041;
+      --star-bright: #FFB300;
       --red-alert: #c0392b;
-      --red-shadow: #922b21;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
@@ -84,15 +85,15 @@
 
     #view-home, #view-profile { overflow-y: auto; flex: 1; padding-bottom: 18px; }
 
-    /* TOP BAR & BUTTONS */
-    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-shrink: 0; }
+    /* TOP BAR & PILLS */
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 6px; flex-shrink: 0; }
 
     .icon-btn {
-      width: 40px; height: 40px; border-radius: 50%;
+      width: 38px; height: 38px; border-radius: 50%;
       background: var(--surface);
       border: 1px solid var(--mist-gray);
       color: var(--navy-deep);
-      font-size: 1.1rem; font-weight: 800;
+      font-size: 1.08rem; font-weight: 800;
       display: inline-flex; align-items: center; justify-content: center;
       cursor: pointer; flex-shrink: 0;
       box-shadow: 0 2px 8px rgba(7, 23, 57, 0.05);
@@ -103,17 +104,37 @@
     .pill {
       background: var(--surface);
       border: 1px solid var(--mist-gray);
-      padding: 6px 14px; border-radius: 99px;
-      font-size: 0.88rem; font-weight: 700; color: var(--navy-deep);
-      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 12px; border-radius: 99px;
+      font-size: 0.84rem; font-weight: 700; color: var(--navy-deep);
+      display: inline-flex; align-items: center; gap: 6px;
       cursor: pointer;
       box-shadow: 0 2px 8px rgba(7, 23, 57, 0.05);
     }
-    .pill-coin {
-      background: linear-gradient(135deg, #FAF6F0 0%, #F3E5D0 100%);
-      border-color: var(--terracotta);
-      color: var(--teak);
+
+    .pill-timer {
+      background: rgba(7, 23, 57, 0.06);
+      border-color: var(--steel-blue);
+      color: var(--navy-deep);
+      font-variant-numeric: tabular-nums;
       cursor: default;
+    }
+    .pill-timer.running {
+      background: var(--navy-deep);
+      color: #fff;
+      border-color: var(--navy-deep);
+    }
+
+    .pill-star {
+      background: linear-gradient(135deg, #FFFDF7 0%, #FEF5E7 100%);
+      border-color: var(--star-yellow);
+      color: var(--navy-deep);
+      cursor: default;
+    }
+    .star-glyph {
+      color: var(--star-bright);
+      text-shadow: 0 1px 2px rgba(212, 136, 6, 0.35);
+      font-size: 1rem;
+      line-height: 1;
     }
 
     /* VIEW PROFIL */
@@ -193,7 +214,7 @@
     .seg-item strong { display: block; font-size: 0.86rem; font-weight: 800; }
     .seg-item span { font-size: 0.7rem; opacity: 0.85; font-weight: 600; }
 
-    /* GRID 4 MODE DENGAN LENCANA WARNA HIDUP */
+    /* GRID 4 MODE */
     .modes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 12px; }
     .mode-card {
       background: var(--surface);
@@ -258,10 +279,10 @@
     }
     .page-card:active { transform: scale(0.96); }
     .page-card.completed {
-      background: #F6EFE6;
-      border-color: var(--terracotta);
+      background: #FFFDF7;
+      border-color: var(--star-yellow);
     }
-    .page-card.completed .stars { color: var(--teak); }
+    .page-card.completed .stars { color: var(--star-bright); }
     .page-card.current-new {
       background: linear-gradient(180deg, var(--slate-blue) 0%, var(--navy-deep) 100%);
       color: #fff;
@@ -269,17 +290,17 @@
       box-shadow: 0 5px 14px rgba(7, 23, 57, 0.24);
     }
     .page-card .num { font-size: 1.25rem; font-weight: 800; line-height: 1.1; }
-    .page-card .stars { font-size: 0.66rem; margin: 2px 0; letter-spacing: 1px; color: var(--mist-gray); }
+    .page-card .stars { font-size: 0.74rem; margin: 2px 0; letter-spacing: 1px; color: var(--mist-gray); }
     .page-card .new-tag { font-size: 0.64rem; font-weight: 800; color: var(--sand-gold); margin: 2px 0; letter-spacing: 0.6px; }
     .page-card .hal { font-size: 0.7rem; opacity: 0.78; font-weight: 600; }
 
     .total-stars-pill {
-      background: var(--surface);
-      border: 1px solid var(--terracotta);
+      background: #FFFDF7;
+      border: 1px solid var(--star-yellow);
       padding: 6px 18px; border-radius: 99px;
       display: inline-flex; align-items: center; gap: 7px;
-      font-size: 0.96rem; font-weight: 800; color: var(--teak);
-      box-shadow: 0 2px 8px rgba(110, 62, 34, 0.08);
+      font-size: 0.96rem; font-weight: 800; color: var(--navy-deep);
+      box-shadow: 0 2px 8px rgba(245, 176, 65, 0.16);
     }
 
     /* =========================================================
@@ -293,12 +314,6 @@
 
     .arena-status-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px; flex-shrink: 0; }
     .hearts-box { font-size: 0.95rem; letter-spacing: 0px; }
-    .mini-coin-pill {
-      background: linear-gradient(135deg, #FAF6F0 0%, #F3E5D0 100%);
-      border: 1px solid var(--terracotta);
-      padding: 3px 10px; border-radius: 99px;
-      font-size: 0.82rem; font-weight: 800; color: var(--teak);
-    }
 
     .mushaf-15-frame {
       background: var(--surface);
@@ -348,15 +363,16 @@
       font-size: 0.92rem; line-height: 1.55; justify-content: flex-start; flex-wrap: wrap; white-space: normal; gap: 4px;
     }
 
+    /* GHOST TEXT TETAP SAMAR DI ATAS HIGHLIGHT KURSOR */
     .m-word { display: inline-block; padding: 0 2px; border-radius: 5px; transition: all 0.15s; }
     .m-word.ghost { color: var(--mist-gray); }
     .m-word.blind { color: transparent; border-bottom: 1.5px dashed var(--steel-blue); min-width: 24px; }
     .m-word.active-cursor {
-      background: rgba(227, 195, 157, 0.42); /* Sorotan krem-emas lembut */
+      background: rgba(227, 195, 157, 0.42);
       box-shadow: 0 0 0 1px var(--terracotta);
       border-bottom: none;
     }
-    .m-word.active-cursor.ghost { color: rgba(165, 151, 139, 0.55); } /* Tetap samar & tidak terbaca jelas */
+    .m-word.active-cursor.ghost { color: rgba(165, 151, 139, 0.55); }
     .m-word.active-cursor.blind { color: transparent; min-width: 28px; }
     .m-word.revealed { color: var(--navy-deep) !important; border-bottom: none; animation: popIn 0.2s ease-out; }
 
@@ -388,9 +404,9 @@
       background: rgba(164, 181, 196, 0.22);
       border: 1px solid var(--steel-blue);
       color: var(--navy-deep);
-      padding: 3px 9px; border-radius: 99px; font-family: inherit;
+      padding: 3px 10px; border-radius: 99px; font-family: inherit;
       font-size: 0.76rem; font-weight: 700; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 3px;
+      display: inline-flex; align-items: center; gap: 4px;
     }
     .bulb-pill:active { transform: scale(0.95); }
     .qari-pill.playing { background: var(--navy-deep); color: #fff; border-color: var(--navy-deep); }
@@ -469,12 +485,12 @@
     <div class="top-bar">
       <button class="icon-btn" id="closeProfileBtn" onclick="app.showView('home')">‹</button>
       <div style="font-size:1.1rem;font-weight:800;color:var(--navy-deep);">Profil Santri</div>
-      <div style="width:40px;"></div>
+      <div style="width:38px;"></div>
     </div>
 
     <div class="clean-card" id="existingProfilesCard">
       <h2 class="card-heading">Pilih Profil Kamu</h2>
-      <p class="card-sub">Koin dan bintang hafalan tersimpan terpisah untuk setiap santri.</p>
+      <p class="card-sub">Bintang dan total waktu belajar tersimpan terpisah untuk setiap santri.</p>
       <div class="profiles-list" id="profilesList"></div>
     </div>
 
@@ -494,11 +510,14 @@
         <span id="topAvatar" style="font-size:1.15rem;">👦</span>
         <span id="topProfileName">Profil</span>
       </button>
-      <div class="pill pill-coin">
-        <span>★</span>
-        <span id="totalCoins">0</span>
+      <div class="pill pill-timer" title="Akumulasi total waktu belajar">
+        <span>⏱️</span>
+        <span id="totalStudyTimeTop">00:00</span>
       </div>
-      <button class="icon-btn" id="soundToggleBtn" onclick="app.toggleSound()">🔊</button>
+      <div class="pill pill-star">
+        <span class="star-glyph">★</span>
+        <span id="totalStarsTop">0</span>
+      </div>
     </div>
 
     <div id="homeContentArea">
@@ -562,7 +581,7 @@
 
       <div style="text-align:center;">
         <div class="total-stars-pill">
-          <span>★</span>
+          <span class="star-glyph">★</span>
           <span id="juzStarsCounter">0/60</span>
         </div>
       </div>
@@ -579,12 +598,18 @@
         <div class="arena-surah-ar arabic" id="arenaHeaderAr">-</div>
       </div>
       <button class="icon-btn" onclick="app.stepPage(1)">›</button>
-      <button class="icon-btn" id="arenaSoundBtn" onclick="app.toggleSound()">🔊</button>
+      <div class="pill pill-star" style="padding:5px 10px;">
+        <span class="star-glyph">★</span>
+        <span id="arenaStarsTop">0</span>
+      </div>
     </div>
 
     <div class="arena-status-row">
       <div class="hearts-box" id="heartsDisplay">❤️❤️❤️❤️❤️</div>
-      <div class="mini-coin-pill">★ <span id="arenaCoins">0</span></div>
+      <div class="pill pill-timer" id="arenaTimerPill" style="padding:4px 12px;font-size:0.82rem;">
+        <span>⏱️</span>
+        <span id="arenaTimerDisplay">00:00</span>
+      </div>
       <button class="btn-reset-pill" onclick="app.resetCurrentPage()">↻ Reset</button>
     </div>
 
@@ -630,6 +655,22 @@
 const pad2 = n => String(n).padStart(2, '0');
 const pad3 = n => String(n).padStart(3, '0');
 const AVATAR_OPTIONS = ["👦", "👧", "🧕", "👳‍♂️", "🧔", "🧒", "🌟", "📖"];
+
+function formatMMSS(totalSeconds) {
+  const sec = Math.max(0, Math.floor(totalSeconds || 0));
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${pad2(m)}:${pad2(s)}`;
+}
+
+function formatAccumulatedTime(totalSeconds) {
+  const sec = Math.max(0, Math.floor(totalSeconds || 0));
+  const h = Math.floor(sec / 3600);
+  const m = Math.floor((sec % 3600) / 60);
+  const s = sec % 60;
+  if (h > 0) return `${h}:${pad2(m)}:${pad2(s)}`;
+  return `${pad2(m)}:${pad2(s)}`;
+}
 
 // 1. Bypass tanda waqaf / ornamen mushaf (ۛ ۖ ۗ ۚ ۙ ۜ ۞ ۩ ۝)
 function isWaqafOrOrnament(word) {
@@ -708,7 +749,6 @@ const app = {
     juzIndex: 0,
     level: 1,
     gameMode: 'ayat',
-    soundOn: true,
 
     arena: null,
     sambung: null,
@@ -716,7 +756,11 @@ const app = {
     qariAudio: null,
     isPlayingQari: false,
     recognition: null,
-    isListening: false
+    isListening: false,
+
+    timerInterval: null,
+    elapsedSeconds: 0,
+    timerStarted: false
   },
 
   async init() {
@@ -752,6 +796,11 @@ const app = {
     return this.state.profiles.find(p => p.id === this.state.activeProfileId);
   },
 
+  getTotalStars(profile) {
+    if (!profile || !profile.progress) return 0;
+    return Object.values(profile.progress).reduce((a, b) => a + b, 0);
+  },
+
   openProfilePage(isFirstTime = false) {
     document.getElementById('closeProfileBtn').classList.toggle('hidden', isFirstTime || !this.getActiveProfile());
     this.renderProfilePage();
@@ -767,12 +816,15 @@ const app = {
     } else {
       existingCard.classList.remove('hidden');
       listEl.innerHTML = this.state.profiles.map(p => {
-        const totalStars = Object.values(p.progress || {}).reduce((a, b) => a + b, 0);
+        const totalStars = this.getTotalStars(p);
+        const totalTimeStr = formatAccumulatedTime(p.totalSeconds || 0);
         return `
           <div class="prof-item ${p.id === this.state.activeProfileId ? 'active' : ''}" onclick="app.selectProfile('${p.id}')">
             <div class="prof-avatar-big">${p.avatar}</div>
             <div style="font-size:0.96rem;font-weight:800;color:var(--navy-deep);">${p.name}</div>
-            <div style="font-size:0.76rem;font-weight:700;color:var(--teak);">★ ${p.coins} • ${totalStars} Bintang</div>
+            <div style="font-size:0.76rem;font-weight:700;color:var(--navy-deep);margin-top:2px;">
+              <span class="star-glyph">★</span> ${totalStars} • ⏱️ ${totalTimeStr}
+            </div>
           </div>
         `;
       }).join('');
@@ -790,7 +842,7 @@ const app = {
     const name = input.value.trim();
     if (!name) { input.focus(); return alert('Ketik nama kamu terlebih dahulu.'); }
 
-    const newProf = { id: 'prof_' + Date.now(), name, avatar: this.state.selectedAvatar, coins: 0, progress: {} };
+    const newProf = { id: 'prof_' + Date.now(), name, avatar: this.state.selectedAvatar, totalSeconds: 0, progress: {} };
     this.state.profiles.push(newProf);
     this.state.activeProfileId = newProf.id;
     input.value = '';
@@ -811,10 +863,12 @@ const app = {
   syncProfileUI() {
     const p = this.getActiveProfile();
     if (!p) return;
+    const totalStars = this.getTotalStars(p);
     document.getElementById('topAvatar').textContent = p.avatar;
     document.getElementById('topProfileName').textContent = p.name;
-    document.getElementById('totalCoins').textContent = p.coins;
-    document.getElementById('arenaCoins').textContent = p.coins;
+    document.getElementById('totalStudyTimeTop').textContent = formatAccumulatedTime(p.totalSeconds || 0);
+    document.getElementById('totalStarsTop').textContent = totalStars;
+    document.getElementById('arenaStarsTop').textContent = totalStars;
   },
 
   async fetchMasterIndex() {
@@ -853,12 +907,48 @@ const app = {
     document.getElementById(`view-${v}`).classList.remove('hidden');
   },
 
-  toggleSound() {
-    this.state.soundOn = !this.state.soundOn;
-    const icon = this.state.soundOn ? '🔊' : '🔇';
-    document.getElementById('soundToggleBtn').textContent = icon;
-    document.getElementById('arenaSoundBtn').textContent = icon;
-    if (!this.state.soundOn) this.stopQariAudio();
+  /* =========================================================
+     TIMER PER HALAMAN & AKUMULASI TOTAL WAKTU BELAJAR SANTRI
+     ========================================================= */
+  resetPageTimer() {
+    if (this.state.timerInterval) {
+      clearInterval(this.state.timerInterval);
+      this.state.timerInterval = null;
+    }
+    this.state.elapsedSeconds = 0;
+    this.state.timerStarted = false;
+    const disp = document.getElementById('arenaTimerDisplay');
+    const pill = document.getElementById('arenaTimerPill');
+    if (disp) disp.textContent = '00:00';
+    if (pill) pill.classList.remove('running');
+  },
+
+  startPageTimerIfNeeded() {
+    if (this.state.timerStarted) return;
+    this.state.timerStarted = true;
+    const pill = document.getElementById('arenaTimerPill');
+    if (pill) pill.classList.add('running');
+
+    this.state.timerInterval = setInterval(() => {
+      this.state.elapsedSeconds++;
+      const disp = document.getElementById('arenaTimerDisplay');
+      if (disp) disp.textContent = formatMMSS(this.state.elapsedSeconds);
+
+      const p = this.getActiveProfile();
+      if (p) {
+        p.totalSeconds = (p.totalSeconds || 0) + 1;
+        this.saveProfilesToStorage();
+      }
+    }, 1000);
+  },
+
+  stopPageTimer() {
+    if (this.state.timerInterval) {
+      clearInterval(this.state.timerInterval);
+      this.state.timerInterval = null;
+    }
+    const pill = document.getElementById('arenaTimerPill');
+    if (pill) pill.classList.remove('running');
   },
 
   changeJuz(delta) {
@@ -938,7 +1028,7 @@ const app = {
       const cardClass = isNewCard ? 'current-new' : (stars > 0 ? 'completed' : '');
       const middleContent = isNewCard
         ? `<div class="new-tag">MULAI</div>`
-        : `<div class="stars">${'★'.repeat(stars)}${'★'.repeat(3 - stars).replace(/★/g, '<span style="opacity:0.4">★</span>')}</div>`;
+        : `<div class="stars">${'★'.repeat(stars)}${'★'.repeat(3 - stars).replace(/★/g, '<span style="color:var(--mist-gray)">★</span>')}</div>`;
 
       gridHtml += `
         <div class="page-card ${cardClass}" onclick="app.openPageArena(${seqNum}, ${pageNum})">
@@ -954,7 +1044,7 @@ const app = {
   },
 
   /* =========================================================
-     AUDIO QARI (MENGGUNAKAN AUDIOMAP DARI GENERATOR.HTML)
+     AUDIO QARI (TOMBOL DENGARKAN DI DOCK BAWAH)
      ========================================================= */
   stopQariAudio() {
     if (this.state.qariAudio) {
@@ -965,15 +1055,11 @@ const app = {
     const btn = document.getElementById('qariPlayBtn');
     if (btn) {
       btn.classList.remove('playing');
-      btn.textContent = '🔊 Dengar';
+      btn.textContent = '🔊 Dengarkan';
     }
   },
 
   playCurrentAyahAudio() {
-    if (!this.state.soundOn) {
-      alert('Suara sedang dimatikan. Aktifkan ikon 🔊 di pojok kanan atas terlebih dahulu.');
-      return;
-    }
     const ar = this.state.arena;
     if (!ar || ar.tokens.length === 0) return;
 
@@ -998,7 +1084,7 @@ const app = {
     const btn = document.getElementById('qariPlayBtn');
     if (btn) {
       btn.classList.add('playing');
-      btn.textContent = '⏸️ Stop';
+      btn.textContent = '⏸️ Hentikan';
     }
 
     audio.play().catch(() => {
@@ -1035,7 +1121,9 @@ const app = {
       return;
     }
 
+    this.startPageTimerIfNeeded();
     this.stopQariAudio();
+
     const rec = new SpeechRec();
     rec.lang = 'ar-SA';
     rec.continuous = true;
@@ -1146,15 +1234,19 @@ const app = {
   exitArena() {
     this.stopQariAudio();
     this.stopVoiceRecognition();
+    this.resetPageTimer();
     this.showView('home');
+    this.renderHome();
   },
 
   async openPageArena(seqNum, pageNum) {
     this.stopQariAudio();
     this.stopVoiceRecognition();
+    this.resetPageTimer();
 
     const juzObj = this.state.juzList[this.state.juzIndex];
     this.showView('arena');
+    this.syncProfileUI();
 
     document.getElementById('arenaHeaderTitle').textContent = `${juzObj.surahName} • hal ${pageNum}`;
     document.getElementById('arenaHeaderAr').textContent = juzObj.surahAr;
@@ -1232,8 +1324,7 @@ const app = {
         renderedLines,
         tokens,
         cursor: 0,
-        hearts: 5,
-        hints: 3
+        hearts: 5
       };
       this.restoreDock();
       this.renderArena();
@@ -1259,10 +1350,11 @@ const app = {
   resetCurrentPage() {
     this.stopQariAudio();
     this.stopVoiceRecognition();
+    this.resetPageTimer();
     const ar = this.state.arena;
     if (!ar) return;
     ar.tokens.forEach(t => t.revealed = false);
-    ar.cursor = 0; ar.hearts = 5; ar.hints = 3;
+    ar.cursor = 0; ar.hearts = 5;
     this.restoreDock();
     this.renderArena();
   },
@@ -1274,8 +1366,8 @@ const app = {
         <div class="dock-top">
           <div class="dock-hint-text">🎙️ Bacalah ayat yang disorot</div>
           <div class="dock-actions">
-            <button class="bulb-pill qari-pill" id="qariPlayBtn" onclick="app.playCurrentAyahAudio()">🔊 Dengar</button>
-            <button class="bulb-pill" id="hintBtn" onclick="app.useHint()">💡 <span id="hintCount">3</span></button>
+            <button class="bulb-pill qari-pill" id="qariPlayBtn" onclick="app.playCurrentAyahAudio()">🔊 Dengarkan</button>
+            <button class="bulb-pill" id="hintBtn" onclick="app.useHint()" title="Buka kata aktif">💡 ∞</button>
           </div>
         </div>
         <div class="voice-panel">
@@ -1288,8 +1380,8 @@ const app = {
         <div class="dock-top">
           <div class="dock-hint-text">Pilih kata yang disorot:</div>
           <div class="dock-actions">
-            <button class="bulb-pill qari-pill" id="qariPlayBtn" onclick="app.playCurrentAyahAudio()">🔊 Dengar</button>
-            <button class="bulb-pill" id="hintBtn" onclick="app.useHint()">💡 <span id="hintCount">3</span></button>
+            <button class="bulb-pill qari-pill" id="qariPlayBtn" onclick="app.playCurrentAyahAudio()">🔊 Dengarkan</button>
+            <button class="bulb-pill" id="hintBtn" onclick="app.useHint()" title="Buka kata aktif">💡 ∞</button>
           </div>
         </div>
         <div class="tiles-grid ${this.state.gameMode === 'arti' ? 'ltr-grid' : ''}" id="tilesGrid"></div>
@@ -1303,11 +1395,8 @@ const app = {
     const hideStyle = this.state.level === 1 ? 'ghost' : 'blind';
     const p = this.getActiveProfile();
 
-    document.getElementById('arenaCoins').textContent = p ? p.coins : 0;
+    document.getElementById('arenaStarsTop').textContent = this.getTotalStars(p);
     document.getElementById('heartsDisplay').textContent = '❤️'.repeat(ar.hearts) + '🤍'.repeat(5 - ar.hearts);
-
-    const hintEl = document.getElementById('hintCount');
-    if (hintEl) hintEl.textContent = ar.hints;
 
     const frame = document.getElementById('mushafCard');
     frame.classList.toggle('arti-mode', isArti);
@@ -1344,6 +1433,7 @@ const app = {
 
     if (ar.hearts <= 0) {
       this.stopVoiceRecognition();
+      this.stopPageTimer();
       document.getElementById('bottomDock').innerHTML = `
         <div style="text-align:center;padding:8px;">
           <div style="font-size:0.98rem;font-weight:800;color:var(--red-alert);margin-bottom:8px;">💔 Nyawa habis! Yuk coba ulangi lagi.</div>
@@ -1355,20 +1445,23 @@ const app = {
 
     if (ar.cursor >= ar.tokens.length) {
       this.stopVoiceRecognition();
+      this.stopPageTimer();
+      const finalTime = formatMMSS(this.state.elapsedSeconds);
       const earnedStars = ar.hearts >= 5 ? 3 : (ar.hearts >= 3 ? 2 : 1);
       const p = this.getActiveProfile();
       if (p) {
         const prevStars = p.progress[ar.pageNum] || 0;
         if (earnedStars > prevStars) p.progress[ar.pageNum] = earnedStars;
-        p.coins += 25;
         this.saveProfilesToStorage();
-        document.getElementById('arenaCoins').textContent = p.coins;
+        this.syncProfileUI();
       }
 
       document.getElementById('bottomDock').innerHTML = `
         <div style="text-align:center;padding:4px;">
           <div style="font-size:1.05rem;font-weight:800;color:var(--navy-deep);margin-bottom:3px;">🎉 MasyaAllah! Halaman ${ar.pageNum} Selesai!</div>
-          <div style="font-size:1.1rem;margin-bottom:6px;">${'⭐'.repeat(earnedStars)} (+25 Koin)</div>
+          <div style="font-size:1.05rem;margin-bottom:6px;">
+            <span class="star-glyph">${'★'.repeat(earnedStars)}</span> • ⏱️ ${finalTime}
+          </div>
           <div style="display:flex;gap:8px;justify-content:center;">
             <button class="btn-reset-pill" style="padding:7px 14px;" onclick="app.resetCurrentPage()">↻ Ulangi</button>
             <button class="btn-primary-navy" style="width:auto;padding:7px 16px;font-size:0.84rem;" onclick="app.stepPage(1)">Halaman Berikutnya ›</button>
@@ -1400,6 +1493,7 @@ const app = {
   },
 
   pickArenaTile(el, chosen) {
+    this.startPageTimerIfNeeded();
     const ar = this.state.arena;
     if (chosen === ar.tokens[ar.cursor].text) {
       ar.tokens[ar.cursor].revealed = true;
@@ -1416,9 +1510,9 @@ const app = {
   },
 
   useHint() {
+    this.startPageTimerIfNeeded();
     const ar = this.state.arena;
-    if (ar.hints <= 0 || ar.cursor >= ar.tokens.length) return;
-    ar.hints--;
+    if (!ar || ar.cursor >= ar.tokens.length) return;
     ar.tokens[ar.cursor].revealed = true;
     ar.cursor++;
     this.renderArena();
@@ -1524,9 +1618,7 @@ const app = {
 
     const unsolved = sb.rows.filter(r => !r.solved);
     if (unsolved.length === 0) {
-      const p = this.getActiveProfile();
-      if (p) { p.coins += 50; this.saveProfilesToStorage(); }
-      label.textContent = "🎉 MasyaAllah! Semua halaman terhubung (+50 Koin)!";
+      label.textContent = "🎉 MasyaAllah! Semua halaman terhubung!";
       pool.innerHTML = `
         <button class="btn-reset-pill" style="padding:9px;justify-content:center;" onclick="app.resetSambungHalaman()">↻ Ulangi</button>
         <button class="btn-primary-navy" style="padding:9px;font-size:0.86rem;" onclick="app.showView('home')">Menu Utama</button>
