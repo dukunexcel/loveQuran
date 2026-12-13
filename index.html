@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#071739" />
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="icon-192.png" />
-  <title>Play Tahfidh — BUQ Betengan</title>
+  <title>Fun Tahfidh — BUQ Betengan</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -88,7 +88,7 @@
     /* BANNER PERINGATAN OFFLINE */
     .offline-banner {
       background: #FDECEA;
-      border: 1.5px solid rgba(192, 57, 43, 0.45);
+      border: 1.5px solid rgba(192, 57, 43, 0.5);
       color: var(--red-alert);
       border-radius: 14px;
       padding: 8px 12px;
@@ -99,6 +99,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      box-shadow: 0 3px 10px rgba(192, 57, 43, 0.08);
     }
 
     /* TOP BAR & PILLS */
@@ -270,7 +271,7 @@
     }
     .juz-wheel-wrap {
       position: relative;
-      height: 156px; /* 3 baris x 52px */
+      height: 156px;
       -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.42) 20%, #000 42%, #000 58%, rgba(0,0,0,0.42) 80%, transparent 100%);
       mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.42) 20%, #000 42%, #000 58%, rgba(0,0,0,0.42) 80%, transparent 100%);
     }
@@ -372,9 +373,10 @@
       box-shadow: 0 6px 16px rgba(75, 99, 130, 0.14);
     }
     .mode-card.disabled-offline {
-      opacity: 0.52;
+      opacity: 0.5;
       background: #EFECE6;
       border-style: dashed;
+      cursor: not-allowed;
     }
     .mode-check {
       position: absolute; top: 10px; right: 10px;
@@ -563,7 +565,15 @@
       display: inline-flex; align-items: center; gap: 4px;
     }
     .bulb-pill:active { transform: scale(0.95); }
-    .bulb-pill.disabled-offline { opacity: 0.45; cursor: not-allowed; }
+    .bulb-pill.disabled-offline,
+    .bulb-pill:disabled {
+      opacity: 0.42;
+      background: #ECE8E1;
+      border-color: var(--mist-gray);
+      color: var(--slate-blue);
+      cursor: not-allowed;
+      pointer-events: none;
+    }
     .qari-pill.playing { background: var(--navy-deep); color: #fff; border-color: var(--navy-deep); }
 
     .tiles-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; direction: rtl; }
@@ -590,7 +600,14 @@
       box-shadow: 0 3px 10px rgba(7, 23, 57, 0.2);
     }
     .mic-btn-big.listening { background: var(--red-alert); animation: pulseMic 1.2s infinite; }
-    .mic-btn-big.disabled-offline { background: var(--taupe); cursor: not-allowed; box-shadow: none; }
+    .mic-btn-big.disabled-offline,
+    .mic-btn-big:disabled {
+      background: var(--taupe);
+      opacity: 0.55;
+      cursor: not-allowed;
+      box-shadow: none;
+      pointer-events: none;
+    }
     .live-transcript-box {
       background: var(--cream); border: 1px solid var(--mist-gray); border-radius: 10px; padding: 5px 10px;
       margin-top: 6px; min-height: 34px; font-size: 1.12rem; color: var(--navy-deep);
@@ -754,7 +771,7 @@
 
     <div class="offline-banner hidden" id="offlineBanner">
       <span>⚠️</span>
-      <span id="offlineBannerText">Tidak ada koneksi internet. Tasmi' Suara & Audio Qari dinonaktifkan; data yang belum tersimpan di perangkat tidak dapat dimuat.</span>
+      <span id="offlineBannerText">Mode Offline aktif: tombol Dengarkan & Tasmi' Suara dinonaktifkan, dan data yang belum tersimpan di perangkat tidak dapat dimuat.</span>
     </div>
 
     <div id="homeContentArea">
@@ -1037,7 +1054,8 @@ const app = {
     level: 1,
     gameMode: 'ayat',
 
-    isOnline: typeof navigator !== 'undefined' ? navigator.onLine : true,
+    forcedOffline: false,
+    isOnline: true,
 
     arena: null,
     sambung: null,
@@ -1058,29 +1076,60 @@ const app = {
   /* =========================================================
      DETEKSI KONEKSI INTERNET & DISABLE FITUR ONLINE SAAT OFFLINE
      ========================================================= */
-  setupConnectivityListeners() {
-    this.syncConnectivityUI();
-    window.addEventListener('online', () => {
-      this.state.isOnline = true;
-      this.syncConnectivityUI();
-      this.renderHome();
-      if (this.state.arena) this.restoreDock();
-    });
-    window.addEventListener('offline', () => {
+  refreshOnlineFlag() {
+    if (this.state.forcedOffline) {
       this.state.isOnline = false;
+      return false;
+    }
+    const navOnline = typeof navigator !== 'undefined' ? navigator.onLine : true;
+    this.state.isOnline = Boolean(navOnline);
+    return this.state.isOnline;
+  },
+
+  applyOfflineState(forceOffline) {
+    this.state.forcedOffline = Boolean(forceOffline);
+    this.refreshOnlineFlag();
+    if (!this.state.isOnline) {
       this.stopQariAudio();
       this.stopVoiceRecognition();
       if (this.state.gameMode === 'suara') {
         this.state.gameMode = 'ayat';
       }
+    }
+    this.syncConnectivityUI();
+    this.renderHome();
+    if (this.state.arena) this.renderArena();
+  },
+
+  setupConnectivityListeners() {
+    this.refreshOnlineFlag();
+    this.syncConnectivityUI();
+
+    const handleStatusChange = () => {
+      const online = this.refreshOnlineFlag();
+      if (!online) {
+        this.stopQariAudio();
+        this.stopVoiceRecognition();
+        if (this.state.gameMode === 'suara') {
+          this.state.gameMode = 'ayat';
+        }
+      }
       this.syncConnectivityUI();
       this.renderHome();
-      if (this.state.arena) this.restoreDock();
+      if (this.state.arena) this.renderArena();
+    };
+
+    window.addEventListener('online', handleStatusChange);
+    window.addEventListener('offline', handleStatusChange);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        handleStatusChange();
+      }
     });
   },
 
   syncConnectivityUI() {
-    const online = this.state.isOnline;
+    const online = this.refreshOnlineFlag();
     const banner = document.getElementById('offlineBanner');
     if (banner) {
       banner.classList.toggle('hidden', online);
@@ -1096,11 +1145,16 @@ const app = {
       suaraTag.classList.toggle('hidden', online);
     }
 
-    const qariBtn = document.getElementById('qariPlayBtn');
-    if (qariBtn) {
+    document.querySelectorAll('#qariPlayBtn, .qari-pill').forEach(qariBtn => {
       qariBtn.classList.toggle('disabled-offline', !online);
       qariBtn.disabled = !online;
-    }
+      if (!online) {
+        qariBtn.classList.remove('playing');
+        qariBtn.textContent = '🔇 Dengarkan';
+      } else if (!this.state.isPlayingQari) {
+        qariBtn.textContent = '🔊 Dengarkan';
+      }
+    });
 
     const micBtn = document.getElementById('micToggleBtn');
     if (micBtn) {
@@ -1108,6 +1162,8 @@ const app = {
       micBtn.disabled = !online;
       if (!online) {
         micBtn.innerHTML = '🚫 Tasmi\' Suara Butuh Internet';
+      } else if (!this.state.isListening) {
+        micBtn.innerHTML = '🎙️ Mulai Baca Halaman Ini';
       }
     }
   },
@@ -1443,7 +1499,7 @@ const app = {
     const res = await fetch(`data/juz-map/juz-${key}.json?v=${Date.now()}`, { cache: 'no-store' });
     if (!res.ok) {
       throw new Error(
-        this.state.isOnline
+        this.refreshOnlineFlag()
           ? `File data/juz-map/juz-${key}.json belum tersedia`
           : `Data halaman ini belum tersimpan di perangkat (butuh koneksi internet)`
       );
@@ -1459,7 +1515,7 @@ const app = {
     const res = await fetch(`data/surah/${key}.json?v=${Date.now()}`, { cache: 'no-store' });
     if (!res.ok) {
       throw new Error(
-        this.state.isOnline
+        this.refreshOnlineFlag()
           ? `File data/surah/${key}.json belum tersedia`
           : `Data terjemah belum tersimpan di perangkat (butuh koneksi internet)`
       );
@@ -1472,6 +1528,7 @@ const app = {
   showView(v) {
     ['profile', 'home', 'arena', 'sambung'].forEach(id => document.getElementById(`view-${id}`).classList.add('hidden'));
     document.getElementById(`view-${v}`).classList.remove('hidden');
+    this.syncConnectivityUI();
   },
 
   /* =========================================================
@@ -1648,8 +1705,8 @@ const app = {
   },
 
   setGameMode(mode) {
-    if (mode === 'suara' && !this.state.isOnline) {
-      alert("Mode Tasmi' Suara memerlukan koneksi internet untuk pengenalan suara.");
+    if (mode === 'suara' && !this.refreshOnlineFlag()) {
+      this.syncConnectivityUI();
       return;
     }
     this.state.gameMode = mode;
@@ -1696,9 +1753,9 @@ const app = {
     if (this.state.juzList.length === 0) {
       container.innerHTML = `
         <div class="json-notice">
-          <h3 style="margin-bottom:6px;">${this.state.isOnline ? 'Menunggu File Master Index' : 'Data Belum Tersedia Saat Offline'}</h3>
+          <h3 style="margin-bottom:6px;">${this.refreshOnlineFlag() ? 'Menunggu File Master Index' : 'Data Belum Tersedia Saat Offline'}</h3>
           <p style="font-size:0.86rem;color:var(--slate-blue);">${
-            this.state.isOnline
+            this.refreshOnlineFlag()
               ? 'Siapkan file daftar juz dan surah di:'
               : 'Aplikasi belum dapat memuat data tanpa koneksi internet. Hubungkan ke internet terlebih dahulu.'
           }</p>
@@ -1777,16 +1834,15 @@ const app = {
       this.state.qariAudio = null;
     }
     this.state.isPlayingQari = false;
-    const btn = document.getElementById('qariPlayBtn');
-    if (btn) {
+    document.querySelectorAll('#qariPlayBtn, .qari-pill').forEach(btn => {
       btn.classList.remove('playing');
-      btn.textContent = '🔊 Dengarkan';
-    }
+      btn.textContent = this.refreshOnlineFlag() ? '🔊 Dengarkan' : '🔇 Dengarkan';
+    });
   },
 
   playCurrentAyahAudio() {
-    if (!this.state.isOnline) {
-      alert('Audio Qari memerlukan koneksi internet.');
+    if (!this.refreshOnlineFlag()) {
+      this.syncConnectivityUI();
       return;
     }
     const ar = this.state.arena;
@@ -1834,13 +1890,13 @@ const app = {
     const micBtn = document.getElementById('micToggleBtn');
     if (micBtn) {
       micBtn.classList.remove('listening');
-      micBtn.innerHTML = this.state.isOnline ? '🎙️ Mulai Baca Halaman Ini' : '🚫 Tasmi\' Suara Butuh Internet';
+      micBtn.innerHTML = this.refreshOnlineFlag() ? '🎙️ Mulai Baca Halaman Ini' : '🚫 Tasmi\' Suara Butuh Internet';
     }
   },
 
   toggleVoiceRecognition() {
-    if (!this.state.isOnline) {
-      alert("Tasmi' Suara tidak bisa digunakan tanpa koneksi internet.");
+    if (!this.refreshOnlineFlag()) {
+      this.syncConnectivityUI();
       return;
     }
     if (this.state.isListening) {
@@ -1984,8 +2040,8 @@ const app = {
     this.requestWakeLock();
 
     const activeMode = this.state.gameMode;
-    if (activeMode === 'suara' && !this.state.isOnline) {
-      alert("Mode Tasmi' Suara tidak tersedia saat offline.");
+    if (activeMode === 'suara' && !this.refreshOnlineFlag()) {
+      this.syncConnectivityUI();
       return;
     }
 
@@ -2096,7 +2152,7 @@ const app = {
     } catch (err) {
       document.getElementById('mushafCard').innerHTML = `
         <div class="json-notice">
-          <h3 style="color:var(--red-alert);margin-bottom:6px;">${this.state.isOnline ? 'Data Halaman Belum Lengkap' : 'Tidak Ada Koneksi Internet'}</h3>
+          <h3 style="color:var(--red-alert);margin-bottom:6px;">${this.refreshOnlineFlag() ? 'Data Halaman Belum Lengkap' : 'Tidak Ada Koneksi Internet'}</h3>
           <p style="font-size:0.86rem;color:var(--slate-blue);">${err.message}</p>
         </div>
       `;
@@ -2201,6 +2257,7 @@ const app = {
     }
 
     this.renderArenaBottomControls();
+    this.syncConnectivityUI();
   },
 
   renderArenaBottomControls() {
@@ -2339,7 +2396,7 @@ const app = {
       const res = await fetch(`data/sambung-halaman/sh-juz-${key}.json?v=${Date.now()}`, { cache: 'no-store' });
       if (!res.ok) {
         throw new Error(
-          this.state.isOnline
+          this.refreshOnlineFlag()
             ? `File data/sambung-halaman/sh-juz-${key}.json belum tersedia`
             : `Data sambung halaman belum tersimpan di perangkat (butuh koneksi internet)`
         );
@@ -2385,7 +2442,7 @@ const app = {
       errBox.classList.remove('hidden');
       errBox.innerHTML = `
         <div class="json-notice">
-          <h3 style="color:var(--red-alert);margin-bottom:6px;">${this.state.isOnline ? 'File Sambung Halaman Belum Tersedia' : 'Tidak Ada Koneksi Internet'}</h3>
+          <h3 style="color:var(--red-alert);margin-bottom:6px;">${this.refreshOnlineFlag() ? 'File Sambung Halaman Belum Tersedia' : 'Tidak Ada Koneksi Internet'}</h3>
           <p style="font-size:0.86rem;color:var(--slate-blue);">${err.message}</p>
         </div>
       `;
