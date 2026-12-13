@@ -413,10 +413,18 @@ const AVATAR_OPTIONS = ["👦", "👧", "🧕", "👳‍♂️", "🧔", "🧒",
 
 function normalizeArabic(text) {
   return (text || '')
-    .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '')
+    // Tangani penulisan Rasm Utsmani 'وٰ' (seperti الصلوٰة -> الصلاة -> الصلاه)
+    .replace(/و\u0670/g, 'ا')
+    // Ubah Fathah berdiri (Alif Khanjariyah) menjadi Alif biasa 'ا'
+    .replace(/\u0670/g, 'ا')
+    // Samakan semua variasi Alif
     .replace(/[إأآٱ]/g, 'ا')
     .replace(/ى/g, 'ي')
+    .replace(/ؤ/g, 'و')
+    .replace(/ئ/g, 'ي')
     .replace(/ة/g, 'ه')
+    // Hapus sisa harakat & tanda waqaf
+    .replace(/[\u0610-\u061A\u064B-\u065F\u06D6-\u06ED\u0640]/g, '')
     .replace(/[^\u0621-\u064A\s]/g, '')
     .trim();
 }
