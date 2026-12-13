@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tahfidz-mh-v3';
+const CACHE_NAME = 'tahfidz-mh-v7';
 const CORE_ASSETS = [
   './',
   './index.html',
