@@ -436,6 +436,35 @@ function getConsonantSkeleton(normWord) {
   return normWord[0] + normWord.slice(1).replace(/ا/g, '');
 }
 
+// Kamus pelafalan 14 Huruf Muqatta'at (Mushaf -> Variasi Transkrip Google Speech)
+const MUQATTAAT_MAP = {
+  'الم': ['الف لام ميم', 'الم', 'الفلامميم'],
+  'المص': ['الف لام ميم صاد', 'المص'],
+  'الر': ['الف لام را', 'الف لام راء', 'الر'],
+  'المر': ['الف لام ميم را', 'الف لام ميم راء', 'المر'],
+  'كهيعص': ['كاف ها يا عين صاد', 'كاف هاء ياء عين صاد', 'كهيعص'],
+  'طه': ['طا ها', 'طاهاء', 'طه'],
+  'طسم': ['طا سين ميم', 'طاسين ميم', 'طسم'],
+  'طس': ['طا سين', 'طاسين', 'طس'],
+  'يس': ['يا سين', 'ياسين', 'يس'],
+  'ص': ['صاد', 'ص'],
+  'حم': ['حا ميم', 'حاميم', 'حم'],
+  'عسق': ['عين سين قاف', 'عسق'],
+  'ق': ['قاف', 'ق'],
+  'ن': ['نون', 'ن']
+};
+
+function matchMuqattaat(targetNorm, fullSpokenNorm) {
+  const variants = MUQATTAAT_MAP[targetNorm];
+  if (!variants) return false;
+  // Cek apakah transkrip penuh (dengan spasi maupun digabung tanpa spasi) mengandung pelafalan huruf muqatta'at
+  const compactSpoken = fullSpokenNorm.replace(/\s+/g, '');
+  return variants.some(v => {
+    const compactVar = v.replace(/\s+/g, '');
+    return fullSpokenNorm.includes(v) || compactSpoken.includes(compactVar);
+  });
+}
+
 const app = {
   state: {
     profiles: [],
@@ -816,13 +845,35 @@ const app = {
         liveBox.textContent = latestTranscript.trim();
       }
 
-      const spokenWords = normalizeArabic(latestTranscript).split(/\s+/).filter(Boolean);
+      const fullSpokenNorm = normalizeArabic(latestTranscript);
+      const spokenWords = fullSpokenNorm.split(/\s+/).filter(Boolean);
       let advanced = false;
 
+      // 1. Cek khusus jika token aktif saat ini adalah Huruf Muqatta'at (الٓمٓ, حمٓ, يسٓ, dll.)
+      if (ar.cursor < ar.tokens.length) {
+        const currentTargetNorm = normalizeArabic(ar.tokens[ar.cursor].text);
+        if (matchMuqattaat(currentTargetNorm, fullSpokenNorm)) {
+          ar.tokens[ar.cursor].revealed = true;
+          ar.cursor++;
+          advanced = true;
+        }
+      }
+
+      // 2. Pencocokan kata normal untuk kata-kata berikutnya
       for (const spoken of spokenWords) {
         if (ar.cursor >= ar.tokens.length) break;
 
         const targetNorm = normalizeArabic(ar.tokens[ar.cursor].text);
+        // Jika ketemu huruf muqatta'at di tengah bacaan (misal pindah surah), cek via matchMuqattaat
+        if (MUQATTAAT_MAP[targetNorm]) {
+          if (matchMuqattaat(targetNorm, fullSpokenNorm)) {
+            ar.tokens[ar.cursor].revealed = true;
+            ar.cursor++;
+            advanced = true;
+          }
+          continue;
+        }
+
         const spokenSkel = getConsonantSkeleton(spoken);
         const targetSkel = getConsonantSkeleton(targetNorm);
 
