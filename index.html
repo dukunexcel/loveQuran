@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
   <meta name="theme-color" content="#8ecae6" />
-  <title>Tahfidz Play — Mushaf Madinah 15 Baris</title>
+  <title>Tahfidz Play — Mushaf Madinah 15 Baris & Tasmi' Suara</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -19,6 +19,8 @@
       --orange-shadow: #e65100;
       --red-reset: #e53935;
       --red-shadow: #b71c1c;
+      --blue-voice: #0288d1;
+      --blue-shadow: #01579b;
       --mushaf-bg: #fffdf7;
       --tile-bg: #fcf8ee;
       --tile-shadow: #c7a98c;
@@ -103,17 +105,18 @@
     .level-card h4 { font-size: 1.05rem; }
     .level-card span { font-size: 0.8rem; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; display: block; }
 
-    .mode-cards-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    /* GRID 2x2 UNTUK 4 MODE PERMAINAN */
+    .mode-cards-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
     .game-mode-card {
-      background: #fff; border-radius: 18px; padding: 10px 8px; border: 3px solid transparent;
-      border-bottom: 5px solid #d5dfe5; cursor: pointer; position: relative; min-height: 106px;
+      background: #fff; border-radius: 18px; padding: 10px 10px; border: 3px solid transparent;
+      border-bottom: 5px solid #d5dfe5; cursor: pointer; position: relative; min-height: 88px;
       display: flex; flex-direction: column; justify-content: space-between;
     }
     .game-mode-card.active { border-color: var(--lime-btn); border-bottom-color: var(--lime-shadow); background: linear-gradient(135deg, #e1f5fe 0%, #f1f8e9 100%); }
-    .gm-title { font-size: 1.05rem; font-weight: 700; line-height: 1.1; color: #0288d1; z-index: 1; }
+    .gm-title { font-size: 1.08rem; font-weight: 700; line-height: 1.15; color: #0288d1; z-index: 1; }
     .game-mode-card.active .gm-title { color: #e67e22; }
-    .gm-desc { background: rgba(255,255,255,0.92); padding: 4px 6px; border-radius: 8px; font-size: 0.68rem; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; line-height: 1.2; z-index: 1; }
-    .gm-emoji { position: absolute; right: 6px; top: 6px; font-size: 1.7rem; opacity: 0.85; }
+    .gm-desc { background: rgba(255,255,255,0.92); padding: 4px 7px; border-radius: 8px; font-size: 0.72rem; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; line-height: 1.2; z-index: 1; }
+    .gm-emoji { position: absolute; right: 8px; top: 8px; font-size: 1.75rem; opacity: 0.9; }
 
     .surah-strip { background: #fff; border-radius: 99px; padding: 6px 14px; border-bottom: 4px solid #d5dfe5; display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 8px; }
     .surah-strip-name { font-size: 0.96rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -165,10 +168,15 @@
     .m-word.revealed { color: var(--text-dark) !important; border-bottom: none; animation: popIn 0.2s ease-out; }
     .ayah-end-mark { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--lime-btn); color: #fff; font-size: 0.85rem; margin: 0 3px; }
 
+    /* DOCK KEPINGAN BAWAH & VOICE TASMI' */
     .bottom-dock { background: #eef5e8; border-radius: 22px 22px 16px 16px; padding: 10px 10px 14px; }
-    .dock-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; padding: 0 4px; }
-    .dock-hint-text { font-size: 0.94rem; font-weight: 700; }
-    .bulb-pill { background: #fff; border: none; border-bottom: 3px solid #d5dfe5; padding: 4px 12px; border-radius: 99px; font-size: 0.92rem; font-weight: 700; cursor: pointer; }
+    .dock-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; padding: 0 4px; gap: 6px; }
+    .dock-hint-text { font-size: 0.92rem; font-weight: 700; }
+    .dock-actions { display: flex; gap: 6px; align-items: center; }
+    .bulb-pill { background: #fff; border: none; border-bottom: 3px solid #d5dfe5; padding: 5px 11px; border-radius: 99px; font-family: 'Fredoka', sans-serif; font-size: 0.9rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+    .bulb-pill:active { transform: translateY(2px); }
+    .qari-pill { background: #e1f5fe; color: #0277bd; border-bottom-color: #81d4fa; }
+    .qari-pill.playing { background: #0288d1; color: #fff; }
 
     .tiles-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; direction: rtl; }
     .tiles-grid.ltr-grid { direction: ltr; }
@@ -180,6 +188,23 @@
     .tiles-grid.ltr-grid .word-tile { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.94rem; font-weight: 700; }
     .word-tile:active { transform: translateY(3px); border-bottom-width: 2px; }
     .word-tile.shake-wrong { background: #ffebee; border-color: var(--red-reset); animation: shake 0.35s; }
+
+    /* PANEL VOICE TASMI' */
+    .voice-panel { text-align: center; padding: 4px 6px; }
+    .mic-btn-big {
+      width: 100%; background: var(--blue-voice); color: #fff; border: none; border-bottom: 5px solid var(--blue-shadow);
+      padding: 14px 18px; border-radius: 18px; font-family: 'Fredoka', sans-serif; font-size: 1.15rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .mic-btn-big.listening {
+      background: var(--red-reset); border-bottom-color: var(--red-shadow);
+      animation: pulseMic 1.2s infinite;
+    }
+    .live-transcript-box {
+      background: #fff; border: 2px solid #c5d8b2; border-radius: 14px; padding: 8px 12px;
+      margin-top: 8px; min-height: 44px; font-size: 1.35rem; color: var(--text-dark);
+      display: flex; align-items: center; justify-content: center;
+    }
 
     /* SAMBUNG HALAMAN MATRIKS */
     .matrix-header { display: grid; grid-template-columns: 1fr 74px 1fr; gap: 6px; background: var(--lime-shadow); color: #fff; padding: 10px 8px; border-radius: 16px 16px 0 0; font-size: 0.85rem; font-weight: 700; text-align: center; }
@@ -199,6 +224,7 @@
 
     @keyframes popIn { 0% { transform: scale(0.82); opacity: 0.4; } 100% { transform: scale(1); opacity: 1; } }
     @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+    @keyframes pulseMic { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.02); } }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -270,20 +296,26 @@
         </div>
       </div>
 
+      <!-- 4 MODE PERMAINAN (2x2 GRID) -->
       <div class="mode-cards-row">
         <div class="game-mode-card active" id="modeAyatCard" onclick="app.setGameMode('ayat')">
-          
+          <span class="gm-emoji">👦</span>
           <div class="gm-title">Susun Ayat</div>
-          <div class="gm-desc">Mushaf 15 Baris</div>
+          <div class="gm-desc">Ketuk kata di Mushaf 15 Baris</div>
+        </div>
+        <div class="game-mode-card" id="modeSuaraCard" onclick="app.setGameMode('suara')">
+          <span class="gm-emoji">🎤</span>
+          <div class="gm-title" style="color:#d81b60;">Tasmi' Suara</div>
+          <div class="gm-desc">Setor hafalan lewat mikrofon</div>
         </div>
         <div class="game-mode-card" id="modeArtiCard" onclick="app.setGameMode('arti')">
-          
+          <span class="gm-emoji">📖</span>
           <div class="gm-title" style="color:#0288d1;">Susun Arti</div>
           <div class="gm-desc">Terjemah per halaman</div>
         </div>
         <div class="game-mode-card" id="modeSambungCard" onclick="app.openSambungHalaman()">
-          
-          <div class="gm-title" style="color:#43a047;">Sambung Halaman</div>
+          <span class="gm-emoji">🔗</span>
+          <div class="gm-title" style="color:#43a047;">Sambung Hal.</div>
           <div class="gm-desc">Awal & akhir 1/20–20/20</div>
         </div>
       </div>
@@ -305,10 +337,10 @@
     </div>
   </section>
 
-  <!-- VIEW 2: ARENA MUSHAF MADINAH 15 BARIS -->
+  <!-- VIEW 2: ARENA MUSHAF MADINAH 15 BARIS (KETUK KATA, TASMI' SUARA & SUSUN ARTI) -->
   <section id="view-arena" class="hidden" style="flex:1;display:flex;flex-direction:column;">
     <div class="arena-header">
-      <button class="circle-btn" onclick="app.showView('home')">✕</button>
+      <button class="circle-btn" onclick="app.exitArena()">✕</button>
       <button class="circle-btn" onclick="app.stepPage(-1)">‹</button>
       <div class="arena-title-center">
         <div class="arena-surah-hal" id="arenaHeaderTitle">-</div>
@@ -326,16 +358,10 @@
 
     <div class="mushaf-15-frame" id="mushafCard"></div>
 
-    <div class="bottom-dock" id="bottomDock">
-      <div class="dock-top">
-        <div class="dock-hint-text">👆 Ketuk kata berikutnya</div>
-        <button class="bulb-pill" id="hintBtn" onclick="app.useHint()">💡 <span id="hintCount">3</span></button>
-      </div>
-      <div class="tiles-grid" id="tilesGrid"></div>
-    </div>
+    <div class="bottom-dock" id="bottomDock"></div>
   </section>
 
-  <!-- VIEW 3: SAMBUNG HALAMAN (DIPERBAIKI AGAR TIDAK NULL) -->
+  <!-- VIEW 3: SAMBUNG HALAMAN -->
   <section id="view-sambung" class="hidden" style="flex:1;display:flex;flex-direction:column;">
     <div class="arena-header">
       <button class="circle-btn" onclick="app.showView('home')">✕</button>
@@ -373,6 +399,17 @@ const pad2 = n => String(n).padStart(2, '0');
 const pad3 = n => String(n).padStart(3, '0');
 const AVATAR_OPTIONS = ["👦", "👧", "🧕", "👳‍♂️", "🧔", "🧒", "🌟", "📖"];
 
+// Normalisasi huruf Arab agar hasil SpeechRecognition cocok dengan teks Rasm Utsmani
+function normalizeArabic(text) {
+  return (text || '')
+    .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '') // Buang harakat & tanda waqaf
+    .replace(/[إأآٱ]/g, 'ا') // Samakan semua variasi Alif
+    .replace(/ى/g, 'ي')      // Samakan Alif Maqsurah ke Ya
+    .replace(/ة/g, 'ه')      // Toleransi Ta Marbutah
+    .replace(/[^\u0621-\u064A\s]/g, '') // Hanya sisakan huruf hijaiyah dasar
+    .trim();
+}
+
 const app = {
   state: {
     profiles: [],
@@ -384,11 +421,17 @@ const app = {
     juzMapCache: {},
     juzIndex: 0,
     level: 1,
-    gameMode: 'ayat',
+    gameMode: 'ayat', // 'ayat' | 'suara' | 'arti'
     soundOn: true,
 
     arena: null,
-    sambung: null
+    sambung: null,
+
+    // Audio Qari & Voice Recognition
+    qariAudio: null,
+    isPlayingQari: false,
+    recognition: null,
+    isListening: false
   },
 
   async init() {
@@ -493,7 +536,7 @@ const app = {
   },
 
   /* =========================================================
-     FETCH JSON (ANTI-CACHE)
+     FETCH JSON
      ========================================================= */
   async fetchMasterIndex() {
     try {
@@ -536,6 +579,7 @@ const app = {
     const icon = this.state.soundOn ? '🔊' : '🔇';
     document.getElementById('soundToggleBtn').textContent = icon;
     document.getElementById('arenaSoundBtn').textContent = icon;
+    if (!this.state.soundOn) this.stopQariAudio();
   },
 
   changeJuz(delta) {
@@ -554,6 +598,7 @@ const app = {
   setGameMode(mode) {
     this.state.gameMode = mode;
     document.getElementById('modeAyatCard').classList.toggle('active', mode === 'ayat');
+    document.getElementById('modeSuaraCard').classList.toggle('active', mode === 'suara');
     document.getElementById('modeArtiCard').classList.toggle('active', mode === 'arti');
   },
 
@@ -627,9 +672,169 @@ const app = {
   },
 
   /* =========================================================
+     AUDIO QARI (MISHARY RASHID ALAFASY VIA CDN QURAN.COM)
+     ========================================================= */
+  stopQariAudio() {
+    if (this.state.qariAudio) {
+      this.state.qariAudio.pause();
+      this.state.qariAudio = null;
+    }
+    this.state.isPlayingQari = false;
+    const btn = document.getElementById('qariPlayBtn');
+    if (btn) {
+      btn.classList.remove('playing');
+      btn.textContent = '🔊 Dengar';
+    }
+  },
+
+  playCurrentAyahAudio() {
+    if (!this.state.soundOn) {
+      alert('Suara sedang dimatikan. Aktifkan ikon 🔊 di pojok kanan atas terlebih dahulu.');
+      return;
+    }
+    const ar = this.state.arena;
+    if (!ar || ar.tokens.length === 0) return;
+
+    if (this.state.isPlayingQari) {
+      this.stopQariAudio();
+      return;
+    }
+
+    const activeTok = ar.tokens[Math.min(ar.cursor, ar.tokens.length - 1)];
+    const s = pad3(activeTok.surah || ar.juzObj.surahNum);
+    const a = pad3(activeTok.ayah || 1);
+    const audioUrl = `https://verses.quran.com/Alafasy/mp3/${s}${a}.mp3`;
+
+    const audio = new Audio(audioUrl);
+    this.state.qariAudio = audio;
+    this.state.isPlayingQari = true;
+
+    const btn = document.getElementById('qariPlayBtn');
+    if (btn) {
+      btn.classList.add('playing');
+      btn.textContent = '⏸️ Stop';
+    }
+
+    audio.play().catch(() => {
+      this.stopQariAudio();
+    });
+    audio.onended = () => this.stopQariAudio();
+  },
+
+  /* =========================================================
+     VOICE RECOGNITION (TASMI' BACA LANGSUNG)
+     ========================================================= */
+  stopVoiceRecognition() {
+    if (this.state.recognition) {
+      try { this.state.recognition.stop(); } catch (e) {}
+      this.state.recognition = null;
+    }
+    this.state.isListening = false;
+    const micBtn = document.getElementById('micToggleBtn');
+    if (micBtn) {
+      micBtn.classList.remove('listening');
+      micBtn.innerHTML = '🎤 Mulai Baca Halaman Ini';
+    }
+  },
+
+  toggleVoiceRecognition() {
+    if (this.state.isListening) {
+      this.stopVoiceRecognition();
+      return;
+    }
+
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) {
+      alert('Browser Anda belum mendukung pengenal suara. Silakan gunakan Google Chrome di HP Android atau Laptop.');
+      return;
+    }
+
+    this.stopQariAudio();
+    const rec = new SpeechRec();
+    rec.lang = 'ar-SA';
+    rec.continuous = true;
+    rec.interimResults = true;
+
+    this.state.recognition = rec;
+    this.state.isListening = true;
+
+    const micBtn = document.getElementById('micToggleBtn');
+    if (micBtn) {
+      micBtn.classList.add('listening');
+      micBtn.innerHTML = '⏹️ Sedang Mendengarkan... (Ketuk untuk Stop)';
+    }
+
+    rec.onresult = (event) => {
+      const ar = this.state.arena;
+      if (!ar || ar.cursor >= ar.tokens.length) return;
+
+      let latestTranscript = '';
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        latestTranscript += ' ' + event.results[i][0].transcript;
+      }
+
+      const liveBox = document.getElementById('liveTranscriptBox');
+      if (liveBox && latestTranscript.trim()) {
+        liveBox.textContent = latestTranscript.trim();
+      }
+
+      const spokenWords = normalizeArabic(latestTranscript).split(/\s+/).filter(Boolean);
+      let advanced = false;
+
+      for (const spoken of spokenWords) {
+        if (ar.cursor >= ar.tokens.length) break;
+        const targetNorm = normalizeArabic(ar.tokens[ar.cursor].text);
+
+        // Cocokkan kata dasar tanpa harakat (toleransi substring untuk kata panjang)
+        if (
+          spoken === targetNorm ||
+          (targetNorm.length >= 3 && spoken.includes(targetNorm)) ||
+          (spoken.length >= 3 && targetNorm.includes(spoken))
+        ) {
+          ar.tokens[ar.cursor].revealed = true;
+          ar.cursor++;
+          advanced = true;
+        }
+      }
+
+      if (advanced) {
+        this.renderArena();
+        if (ar.cursor >= ar.tokens.length) {
+          this.stopVoiceRecognition();
+        }
+      }
+    };
+
+    rec.onerror = (ev) => {
+      if (ev.error === 'not-allowed') {
+        alert('Izin mikrofon ditolak. Mohon izinkan akses mikrofon pada pengaturan browser Anda.');
+      }
+      this.stopVoiceRecognition();
+    };
+
+    rec.onend = () => {
+      // Otomatis lanjut mendengarkan jika masih aktif dan halaman belum selesai
+      if (this.state.isListening && this.state.arena && this.state.arena.cursor < this.state.arena.tokens.length) {
+        try { rec.start(); } catch (e) {}
+      }
+    };
+
+    rec.start();
+  },
+
+  /* =========================================================
      ARENA MUSHAF MADINAH 15 BARIS
      ========================================================= */
+  exitArena() {
+    this.stopQariAudio();
+    this.stopVoiceRecognition();
+    this.showView('home');
+  },
+
   async openPageArena(seqNum, pageNum) {
+    this.stopQariAudio();
+    this.stopVoiceRecognition();
+
     const juzObj = this.state.juzList[this.state.juzIndex];
     this.showView('arena');
 
@@ -648,7 +853,7 @@ const app = {
       const tokens = [];
       let renderedLines = [];
 
-      if (this.state.gameMode === 'ayat') {
+      if (this.state.gameMode === 'ayat' || this.state.gameMode === 'suara') {
         renderedLines = pageEntry.lines.map(ln => {
           if (ln.type === 'header' || ln.type === 'bismillah') {
             return { line: ln.line, type: ln.type, text: ln.text, wordIndices: [] };
@@ -660,13 +865,20 @@ const app = {
               wordIndices.push({ isOrnament: true, text: w });
             } else {
               const tokenIdx = tokens.length;
-              tokens.push({ text: w, line: ln.line, revealed: false });
+              tokens.push({
+                text: w,
+                line: ln.line,
+                surah: ln.s || juzObj.surahNum,
+                ayah: ln.a || 1,
+                revealed: false
+              });
               wordIndices.push({ isOrnament: false, tokenIdx });
             }
           });
           return { line: ln.line, type: 'text', wordIndices };
         });
       } else {
+        // MODE SUSUN ARTI
         const ayatRefs = [];
         pageEntry.lines.forEach(ln => {
           if (ln.s && ln.a && !ayatRefs.some(r => r.s === ln.s && r.a === ln.a)) {
@@ -683,7 +895,7 @@ const app = {
           const lineWordIndices = [];
           words.forEach(w => {
             const tokenIdx = tokens.length;
-            tokens.push({ text: w, revealed: false });
+            tokens.push({ text: w, surah: ref.s, ayah: ref.a, revealed: false });
             lineWordIndices.push({ isOrnament: false, tokenIdx });
           });
           lineWordIndices.push({ isOrnament: true, text: `(${ayObj.n})` });
@@ -701,7 +913,7 @@ const app = {
           <p style="font-size:0.88rem;color:var(--text-muted);">${err.message}</p>
         </div>
       `;
-      document.getElementById('tilesGrid').innerHTML = '';
+      document.getElementById('bottomDock').innerHTML = '';
     }
   },
 
@@ -714,6 +926,8 @@ const app = {
   },
 
   resetCurrentPage() {
+    this.stopQariAudio();
+    this.stopVoiceRecognition();
     const ar = this.state.arena;
     if (!ar) return;
     ar.tokens.forEach(t => t.revealed = false);
@@ -723,13 +937,33 @@ const app = {
   },
 
   restoreDock() {
-    document.getElementById('bottomDock').innerHTML = `
-      <div class="dock-top">
-        <div class="dock-hint-text">👆 Ketuk kata berikutnya</div>
-        <button class="bulb-pill" id="hintBtn" onclick="app.useHint()">💡 <span id="hintCount">3</span></button>
-      </div>
-      <div class="tiles-grid ${this.state.gameMode === 'arti' ? 'ltr-grid' : ''}" id="tilesGrid"></div>
-    `;
+    const dock = document.getElementById('bottomDock');
+    if (this.state.gameMode === 'suara') {
+      dock.innerHTML = `
+        <div class="dock-top">
+          <div class="dock-hint-text">🎤 Bacalah ayat yang disorot kuning</div>
+          <div class="dock-actions">
+            <button class="bulb-pill qari-pill" id="qariPlayBtn" onclick="app.playCurrentAyahAudio()">🔊 Dengar</button>
+            <button class="bulb-pill" id="hintBtn" onclick="app.useHint()">💡 <span id="hintCount">3</span></button>
+          </div>
+        </div>
+        <div class="voice-panel">
+          <button class="mic-btn-big" id="micToggleBtn" onclick="app.toggleVoiceRecognition()">🎤 Mulai Baca Halaman Ini</button>
+          <div class="live-transcript-box arabic" id="liveTranscriptBox">...</div>
+        </div>
+      `;
+    } else {
+      dock.innerHTML = `
+        <div class="dock-top">
+          <div class="dock-hint-text">👆 Ketuk kata berikutnya</div>
+          <div class="dock-actions">
+            <button class="bulb-pill qari-pill" id="qariPlayBtn" onclick="app.playCurrentAyahAudio()">🔊 Dengar</button>
+            <button class="bulb-pill" id="hintBtn" onclick="app.useHint()">💡 <span id="hintCount">3</span></button>
+          </div>
+        </div>
+        <div class="tiles-grid ${this.state.gameMode === 'arti' ? 'ltr-grid' : ''}" id="tilesGrid"></div>
+      `;
+    }
   },
 
   renderArena() {
@@ -766,14 +1000,14 @@ const app = {
     const activeEl = document.getElementById(`aw-${ar.cursor}`);
     if (activeEl) activeEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 
-    this.renderArenaTiles();
+    this.renderArenaBottomControls();
   },
 
-  renderArenaTiles() {
+  renderArenaBottomControls() {
     const ar = this.state.arena;
-    const grid = document.getElementById('tilesGrid');
 
     if (ar.hearts <= 0) {
+      this.stopVoiceRecognition();
       document.getElementById('bottomDock').innerHTML = `
         <div style="text-align:center;padding:8px;">
           <div style="font-size:1.1rem;font-weight:700;color:var(--red-reset);margin-bottom:8px;">💔 Nyawa habis! Yuk coba ulangi lagi.</div>
@@ -784,6 +1018,7 @@ const app = {
     }
 
     if (ar.cursor >= ar.tokens.length) {
+      this.stopVoiceRecognition();
       const earnedStars = ar.hearts >= 5 ? 3 : (ar.hearts >= 3 ? 2 : 1);
       const p = this.getActiveProfile();
       if (p) {
@@ -806,6 +1041,13 @@ const app = {
       `;
       return;
     }
+
+    // Jika mode Suara aktif, tombol mikrofon sudah dirender di restoreDock()
+    if (this.state.gameMode === 'suara') return;
+
+    // Jika mode Susun Ayat / Arti, tampilkan pilihan kepingan kata yang tersisa
+    const grid = document.getElementById('tilesGrid');
+    if (!grid) return;
 
     const remaining = ar.tokens.slice(ar.cursor);
     const uniqueChoices = [];
@@ -832,7 +1074,7 @@ const app = {
       void el.offsetWidth;
       el.classList.add('shake-wrong');
       document.getElementById('heartsDisplay').textContent = '❤️'.repeat(ar.hearts) + '🤍'.repeat(5 - ar.hearts);
-      if (ar.hearts === 0) this.renderArenaTiles();
+      if (ar.hearts === 0) this.renderArenaBottomControls();
     }
   },
 
@@ -846,7 +1088,7 @@ const app = {
   },
 
   /* =========================================================
-     SAMBUNG HALAMAN (SUDAH BEBAS BUG NULL)
+     SAMBUNG HALAMAN
      ========================================================= */
   stepSambungJuz(delta) {
     this.changeJuz(delta);
@@ -880,7 +1122,6 @@ const app = {
         solved: false
       }));
 
-      // Tampilkan kembali bodyBox dan sembunyikan errBox
       errBox.classList.add('hidden');
       bodyBox.classList.remove('hidden');
 
