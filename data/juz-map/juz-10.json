@@ -1,10 +1,19 @@
 {
   "juz": 10,
+  "reciterId": 7,
   "pages": [
     {
       "page": 182,
       "surahTitle": "Al-Anfal",
       "surahAr": "الأنفال",
+      "reciterId": 7,
+      "audioMap": {
+        "8:41": "https://verses.quran.com/Alafasy/mp3/008041.mp3",
+        "8:42": "https://verses.quran.com/Alafasy/mp3/008042.mp3",
+        "8:43": "https://verses.quran.com/Alafasy/mp3/008043.mp3",
+        "8:44": "https://verses.quran.com/Alafasy/mp3/008044.mp3",
+        "8:45": "https://verses.quran.com/Alafasy/mp3/008045.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -117,6 +126,16 @@
       "page": 183,
       "surahTitle": "Al-Anfal",
       "surahAr": "الأنفال",
+      "reciterId": 7,
+      "audioMap": {
+        "8:46": "https://verses.quran.com/Alafasy/mp3/008046.mp3",
+        "8:47": "https://verses.quran.com/Alafasy/mp3/008047.mp3",
+        "8:48": "https://verses.quran.com/Alafasy/mp3/008048.mp3",
+        "8:49": "https://verses.quran.com/Alafasy/mp3/008049.mp3",
+        "8:50": "https://verses.quran.com/Alafasy/mp3/008050.mp3",
+        "8:51": "https://verses.quran.com/Alafasy/mp3/008051.mp3",
+        "8:52": "https://verses.quran.com/Alafasy/mp3/008052.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -229,6 +248,18 @@
       "page": 184,
       "surahTitle": "Al-Anfal",
       "surahAr": "الأنفال",
+      "reciterId": 7,
+      "audioMap": {
+        "8:53": "https://verses.quran.com/Alafasy/mp3/008053.mp3",
+        "8:54": "https://verses.quran.com/Alafasy/mp3/008054.mp3",
+        "8:55": "https://verses.quran.com/Alafasy/mp3/008055.mp3",
+        "8:56": "https://verses.quran.com/Alafasy/mp3/008056.mp3",
+        "8:57": "https://verses.quran.com/Alafasy/mp3/008057.mp3",
+        "8:58": "https://verses.quran.com/Alafasy/mp3/008058.mp3",
+        "8:59": "https://verses.quran.com/Alafasy/mp3/008059.mp3",
+        "8:60": "https://verses.quran.com/Alafasy/mp3/008060.mp3",
+        "8:61": "https://verses.quran.com/Alafasy/mp3/008061.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -341,6 +372,17 @@
       "page": 185,
       "surahTitle": "Al-Anfal",
       "surahAr": "الأنفال",
+      "reciterId": 7,
+      "audioMap": {
+        "8:62": "https://verses.quran.com/Alafasy/mp3/008062.mp3",
+        "8:63": "https://verses.quran.com/Alafasy/mp3/008063.mp3",
+        "8:64": "https://verses.quran.com/Alafasy/mp3/008064.mp3",
+        "8:65": "https://verses.quran.com/Alafasy/mp3/008065.mp3",
+        "8:66": "https://verses.quran.com/Alafasy/mp3/008066.mp3",
+        "8:67": "https://verses.quran.com/Alafasy/mp3/008067.mp3",
+        "8:68": "https://verses.quran.com/Alafasy/mp3/008068.mp3",
+        "8:69": "https://verses.quran.com/Alafasy/mp3/008069.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -453,6 +495,15 @@
       "page": 186,
       "surahTitle": "Al-Anfal",
       "surahAr": "الأنفال",
+      "reciterId": 7,
+      "audioMap": {
+        "8:70": "https://verses.quran.com/Alafasy/mp3/008070.mp3",
+        "8:71": "https://verses.quran.com/Alafasy/mp3/008071.mp3",
+        "8:72": "https://verses.quran.com/Alafasy/mp3/008072.mp3",
+        "8:73": "https://verses.quran.com/Alafasy/mp3/008073.mp3",
+        "8:74": "https://verses.quran.com/Alafasy/mp3/008074.mp3",
+        "8:75": "https://verses.quran.com/Alafasy/mp3/008075.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -565,6 +616,15 @@
       "page": 187,
       "surahTitle": "At-Tawbah",
       "surahAr": "التوبة",
+      "reciterId": 7,
+      "audioMap": {
+        "9:1": "https://verses.quran.com/Alafasy/mp3/009001.mp3",
+        "9:2": "https://verses.quran.com/Alafasy/mp3/009002.mp3",
+        "9:3": "https://verses.quran.com/Alafasy/mp3/009003.mp3",
+        "9:4": "https://verses.quran.com/Alafasy/mp3/009004.mp3",
+        "9:5": "https://verses.quran.com/Alafasy/mp3/009005.mp3",
+        "9:6": "https://verses.quran.com/Alafasy/mp3/009006.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -675,6 +735,16 @@
       "page": 188,
       "surahTitle": "At-Tawbah",
       "surahAr": "التوبة",
+      "reciterId": 7,
+      "audioMap": {
+        "9:7": "https://verses.quran.com/Alafasy/mp3/009007.mp3",
+        "9:8": "https://verses.quran.com/Alafasy/mp3/009008.mp3",
+        "9:9": "https://verses.quran.com/Alafasy/mp3/009009.mp3",
+        "9:10": "https://verses.quran.com/Alafasy/mp3/009010.mp3",
+        "9:11": "https://verses.quran.com/Alafasy/mp3/009011.mp3",
+        "9:12": "https://verses.quran.com/Alafasy/mp3/009012.mp3",
+        "9:13": "https://verses.quran.com/Alafasy/mp3/009013.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -787,6 +857,16 @@
       "page": 189,
       "surahTitle": "At-Tawbah",
       "surahAr": "التوبة",
+      "reciterId": 7,
+      "audioMap": {
+        "9:14": "https://verses.quran.com/Alafasy/mp3/009014.mp3",
+        "9:15": "https://verses.quran.com/Alafasy/mp3/009015.mp3",
+        "9:16": "https://verses.quran.com/Alafasy/mp3/009016.mp3",
+        "9:17": "https://verses.quran.com/Alafasy/mp3/009017.mp3",
+        "9:18": "https://verses.quran.com/Alafasy/mp3/009018.mp3",
+        "9:19": "https://verses.quran.com/Alafasy/mp3/009019.mp3",
+        "9:20": "https://verses.quran.com/Alafasy/mp3/009020.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -899,6 +979,15 @@
       "page": 190,
       "surahTitle": "At-Tawbah",
       "surahAr": "التوبة",
+      "reciterId": 7,
+      "audioMap": {
+        "9:21": "https://verses.quran.com/Alafasy/mp3/009021.mp3",
+        "9:22": "https://verses.quran.com/Alafasy/mp3/009022.mp3",
+        "9:23": "https://verses.quran.com/Alafasy/mp3/009023.mp3",
+        "9:24": "https://verses.quran.com/Alafasy/mp3/009024.mp3",
+        "9:25": "https://verses.quran.com/Alafasy/mp3/009025.mp3",
+        "9:26": "https://verses.quran.com/Alafasy/mp3/009026.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1011,6 +1100,14 @@
       "page": 191,
       "surahTitle": "At-Tawbah",
       "surahAr": "التوبة",
+      "reciterId": 7,
+      "audioMap": {
+        "9:27": "https://verses.quran.com/Alafasy/mp3/009027.mp3",
+        "9:28": "https://verses.quran.com/Alafasy/mp3/009028.mp3",
+        "9:29": "https://verses.quran.com/Alafasy/mp3/009029.mp3",
+        "9:30": "https://verses.quran.com/Alafasy/mp3/009030.mp3",
+        "9:31": "https://verses.quran.com/Alafasy/mp3/009031.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1123,6 +1220,14 @@
       "page": 192,
       "surahTitle": "At-Tawbah",
       "surahAr": "التوبة",
+      "reciterId": 7,
+      "audioMap": {
+        "9:32": "https://verses.quran.com/Alafasy/mp3/009032.mp3",
+        "9:33": "https://verses.quran.com/Alafasy/mp3/009033.mp3",
+        "9:34": "https://verses.quran.com/Alafasy/mp3/009034.mp3",
+        "9:35": "https://verses.quran.com/Alafasy/mp3/009035.mp3",
+        "9:36": "https://verses.quran.com/Alafasy/mp3/009036.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1235,6 +1340,13 @@
       "page": 193,
       "surahTitle": "At-Tawbah",
       "surahAr": "التوبة",
+      "reciterId": 7,
+      "audioMap": {
+        "9:37": "https://verses.quran.com/Alafasy/mp3/009037.mp3",
+        "9:38": "https://verses.quran.com/Alafasy/mp3/009038.mp3",
+        "9:39": "https://verses.quran.com/Alafasy/mp3/009039.mp3",
+        "9:40": "https://verses.quran.com/Alafasy/mp3/009040.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1347,6 +1459,16 @@
       "page": 194,
       "surahTitle": "At-Tawbah",
       "surahAr": "التوبة",
+      "reciterId": 7,
+      "audioMap": {
+        "9:41": "https://verses.quran.com/Alafasy/mp3/009041.mp3",
+        "9:42": "https://verses.quran.com/Alafasy/mp3/009042.mp3",
+        "9:43": "https://verses.quran.com/Alafasy/mp3/009043.mp3",
+        "9:44": "https://verses.quran.com/Alafasy/mp3/009044.mp3",
+        "9:45": "https://verses.quran.com/Alafasy/mp3/009045.mp3",
+        "9:46": "https://verses.quran.com/Alafasy/mp3/009046.mp3",
+        "9:47": "https://verses.quran.com/Alafasy/mp3/009047.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1459,6 +1581,16 @@
       "page": 195,
       "surahTitle": "At-Tawbah",
       "surahAr": "التوبة",
+      "reciterId": 7,
+      "audioMap": {
+        "9:48": "https://verses.quran.com/Alafasy/mp3/009048.mp3",
+        "9:49": "https://verses.quran.com/Alafasy/mp3/009049.mp3",
+        "9:50": "https://verses.quran.com/Alafasy/mp3/009050.mp3",
+        "9:51": "https://verses.quran.com/Alafasy/mp3/009051.mp3",
+        "9:52": "https://verses.quran.com/Alafasy/mp3/009052.mp3",
+        "9:53": "https://verses.quran.com/Alafasy/mp3/009053.mp3",
+        "9:54": "https://verses.quran.com/Alafasy/mp3/009054.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1571,6 +1703,16 @@
       "page": 196,
       "surahTitle": "At-Tawbah",
       "surahAr": "التوبة",
+      "reciterId": 7,
+      "audioMap": {
+        "9:55": "https://verses.quran.com/Alafasy/mp3/009055.mp3",
+        "9:56": "https://verses.quran.com/Alafasy/mp3/009056.mp3",
+        "9:57": "https://verses.quran.com/Alafasy/mp3/009057.mp3",
+        "9:58": "https://verses.quran.com/Alafasy/mp3/009058.mp3",
+        "9:59": "https://verses.quran.com/Alafasy/mp3/009059.mp3",
+        "9:60": "https://verses.quran.com/Alafasy/mp3/009060.mp3",
+        "9:61": "https://verses.quran.com/Alafasy/mp3/009061.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1683,6 +1825,16 @@
       "page": 197,
       "surahTitle": "At-Tawbah",
       "surahAr": "التوبة",
+      "reciterId": 7,
+      "audioMap": {
+        "9:62": "https://verses.quran.com/Alafasy/mp3/009062.mp3",
+        "9:63": "https://verses.quran.com/Alafasy/mp3/009063.mp3",
+        "9:64": "https://verses.quran.com/Alafasy/mp3/009064.mp3",
+        "9:65": "https://verses.quran.com/Alafasy/mp3/009065.mp3",
+        "9:66": "https://verses.quran.com/Alafasy/mp3/009066.mp3",
+        "9:67": "https://verses.quran.com/Alafasy/mp3/009067.mp3",
+        "9:68": "https://verses.quran.com/Alafasy/mp3/009068.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1795,6 +1947,13 @@
       "page": 198,
       "surahTitle": "At-Tawbah",
       "surahAr": "التوبة",
+      "reciterId": 7,
+      "audioMap": {
+        "9:69": "https://verses.quran.com/Alafasy/mp3/009069.mp3",
+        "9:70": "https://verses.quran.com/Alafasy/mp3/009070.mp3",
+        "9:71": "https://verses.quran.com/Alafasy/mp3/009071.mp3",
+        "9:72": "https://verses.quran.com/Alafasy/mp3/009072.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1907,6 +2066,16 @@
       "page": 199,
       "surahTitle": "At-Tawbah",
       "surahAr": "التوبة",
+      "reciterId": 7,
+      "audioMap": {
+        "9:73": "https://verses.quran.com/Alafasy/mp3/009073.mp3",
+        "9:74": "https://verses.quran.com/Alafasy/mp3/009074.mp3",
+        "9:75": "https://verses.quran.com/Alafasy/mp3/009075.mp3",
+        "9:76": "https://verses.quran.com/Alafasy/mp3/009076.mp3",
+        "9:77": "https://verses.quran.com/Alafasy/mp3/009077.mp3",
+        "9:78": "https://verses.quran.com/Alafasy/mp3/009078.mp3",
+        "9:79": "https://verses.quran.com/Alafasy/mp3/009079.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -2019,6 +2188,16 @@
       "page": 200,
       "surahTitle": "At-Tawbah",
       "surahAr": "التوبة",
+      "reciterId": 7,
+      "audioMap": {
+        "9:80": "https://verses.quran.com/Alafasy/mp3/009080.mp3",
+        "9:81": "https://verses.quran.com/Alafasy/mp3/009081.mp3",
+        "9:82": "https://verses.quran.com/Alafasy/mp3/009082.mp3",
+        "9:83": "https://verses.quran.com/Alafasy/mp3/009083.mp3",
+        "9:84": "https://verses.quran.com/Alafasy/mp3/009084.mp3",
+        "9:85": "https://verses.quran.com/Alafasy/mp3/009085.mp3",
+        "9:86": "https://verses.quran.com/Alafasy/mp3/009086.mp3"
+      },
       "lines": [
         {
           "line": 1,

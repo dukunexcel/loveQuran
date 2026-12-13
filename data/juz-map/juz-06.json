@@ -1,10 +1,21 @@
 {
   "juz": 6,
+  "reciterId": 7,
   "pages": [
     {
       "page": 102,
       "surahTitle": "An-Nisa",
       "surahAr": "النساء",
+      "reciterId": 7,
+      "audioMap": {
+        "4:148": "https://verses.quran.com/Alafasy/mp3/004148.mp3",
+        "4:149": "https://verses.quran.com/Alafasy/mp3/004149.mp3",
+        "4:150": "https://verses.quran.com/Alafasy/mp3/004150.mp3",
+        "4:151": "https://verses.quran.com/Alafasy/mp3/004151.mp3",
+        "4:152": "https://verses.quran.com/Alafasy/mp3/004152.mp3",
+        "4:153": "https://verses.quran.com/Alafasy/mp3/004153.mp3",
+        "4:154": "https://verses.quran.com/Alafasy/mp3/004154.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -117,6 +128,17 @@
       "page": 103,
       "surahTitle": "An-Nisa",
       "surahAr": "النساء",
+      "reciterId": 7,
+      "audioMap": {
+        "4:155": "https://verses.quran.com/Alafasy/mp3/004155.mp3",
+        "4:156": "https://verses.quran.com/Alafasy/mp3/004156.mp3",
+        "4:157": "https://verses.quran.com/Alafasy/mp3/004157.mp3",
+        "4:158": "https://verses.quran.com/Alafasy/mp3/004158.mp3",
+        "4:159": "https://verses.quran.com/Alafasy/mp3/004159.mp3",
+        "4:160": "https://verses.quran.com/Alafasy/mp3/004160.mp3",
+        "4:161": "https://verses.quran.com/Alafasy/mp3/004161.mp3",
+        "4:162": "https://verses.quran.com/Alafasy/mp3/004162.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -229,6 +251,17 @@
       "page": 104,
       "surahTitle": "An-Nisa",
       "surahAr": "النساء",
+      "reciterId": 7,
+      "audioMap": {
+        "4:163": "https://verses.quran.com/Alafasy/mp3/004163.mp3",
+        "4:164": "https://verses.quran.com/Alafasy/mp3/004164.mp3",
+        "4:165": "https://verses.quran.com/Alafasy/mp3/004165.mp3",
+        "4:166": "https://verses.quran.com/Alafasy/mp3/004166.mp3",
+        "4:167": "https://verses.quran.com/Alafasy/mp3/004167.mp3",
+        "4:168": "https://verses.quran.com/Alafasy/mp3/004168.mp3",
+        "4:169": "https://verses.quran.com/Alafasy/mp3/004169.mp3",
+        "4:170": "https://verses.quran.com/Alafasy/mp3/004170.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -341,6 +374,14 @@
       "page": 105,
       "surahTitle": "An-Nisa",
       "surahAr": "النساء",
+      "reciterId": 7,
+      "audioMap": {
+        "4:171": "https://verses.quran.com/Alafasy/mp3/004171.mp3",
+        "4:172": "https://verses.quran.com/Alafasy/mp3/004172.mp3",
+        "4:173": "https://verses.quran.com/Alafasy/mp3/004173.mp3",
+        "4:174": "https://verses.quran.com/Alafasy/mp3/004174.mp3",
+        "4:175": "https://verses.quran.com/Alafasy/mp3/004175.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -453,6 +494,12 @@
       "page": 106,
       "surahTitle": "An-Nisa — Al-Ma'idah",
       "surahAr": "النساء - المائدة",
+      "reciterId": 7,
+      "audioMap": {
+        "4:176": "https://verses.quran.com/Alafasy/mp3/004176.mp3",
+        "5:1": "https://verses.quran.com/Alafasy/mp3/005001.mp3",
+        "5:2": "https://verses.quran.com/Alafasy/mp3/005002.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -561,6 +608,12 @@
       "page": 107,
       "surahTitle": "Al-Ma'idah",
       "surahAr": "المائدة",
+      "reciterId": 7,
+      "audioMap": {
+        "5:3": "https://verses.quran.com/Alafasy/mp3/005003.mp3",
+        "5:4": "https://verses.quran.com/Alafasy/mp3/005004.mp3",
+        "5:5": "https://verses.quran.com/Alafasy/mp3/005005.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -673,6 +726,13 @@
       "page": 108,
       "surahTitle": "Al-Ma'idah",
       "surahAr": "المائدة",
+      "reciterId": 7,
+      "audioMap": {
+        "5:6": "https://verses.quran.com/Alafasy/mp3/005006.mp3",
+        "5:7": "https://verses.quran.com/Alafasy/mp3/005007.mp3",
+        "5:8": "https://verses.quran.com/Alafasy/mp3/005008.mp3",
+        "5:9": "https://verses.quran.com/Alafasy/mp3/005009.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -785,6 +845,13 @@
       "page": 109,
       "surahTitle": "Al-Ma'idah",
       "surahAr": "المائدة",
+      "reciterId": 7,
+      "audioMap": {
+        "5:10": "https://verses.quran.com/Alafasy/mp3/005010.mp3",
+        "5:11": "https://verses.quran.com/Alafasy/mp3/005011.mp3",
+        "5:12": "https://verses.quran.com/Alafasy/mp3/005012.mp3",
+        "5:13": "https://verses.quran.com/Alafasy/mp3/005013.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -897,6 +964,13 @@
       "page": 110,
       "surahTitle": "Al-Ma'idah",
       "surahAr": "المائدة",
+      "reciterId": 7,
+      "audioMap": {
+        "5:14": "https://verses.quran.com/Alafasy/mp3/005014.mp3",
+        "5:15": "https://verses.quran.com/Alafasy/mp3/005015.mp3",
+        "5:16": "https://verses.quran.com/Alafasy/mp3/005016.mp3",
+        "5:17": "https://verses.quran.com/Alafasy/mp3/005017.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1009,6 +1083,15 @@
       "page": 111,
       "surahTitle": "Al-Ma'idah",
       "surahAr": "المائدة",
+      "reciterId": 7,
+      "audioMap": {
+        "5:18": "https://verses.quran.com/Alafasy/mp3/005018.mp3",
+        "5:19": "https://verses.quran.com/Alafasy/mp3/005019.mp3",
+        "5:20": "https://verses.quran.com/Alafasy/mp3/005020.mp3",
+        "5:21": "https://verses.quran.com/Alafasy/mp3/005021.mp3",
+        "5:22": "https://verses.quran.com/Alafasy/mp3/005022.mp3",
+        "5:23": "https://verses.quran.com/Alafasy/mp3/005023.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1121,6 +1204,17 @@
       "page": 112,
       "surahTitle": "Al-Ma'idah",
       "surahAr": "المائدة",
+      "reciterId": 7,
+      "audioMap": {
+        "5:24": "https://verses.quran.com/Alafasy/mp3/005024.mp3",
+        "5:25": "https://verses.quran.com/Alafasy/mp3/005025.mp3",
+        "5:26": "https://verses.quran.com/Alafasy/mp3/005026.mp3",
+        "5:27": "https://verses.quran.com/Alafasy/mp3/005027.mp3",
+        "5:28": "https://verses.quran.com/Alafasy/mp3/005028.mp3",
+        "5:29": "https://verses.quran.com/Alafasy/mp3/005029.mp3",
+        "5:30": "https://verses.quran.com/Alafasy/mp3/005030.mp3",
+        "5:31": "https://verses.quran.com/Alafasy/mp3/005031.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1233,6 +1327,14 @@
       "page": 113,
       "surahTitle": "Al-Ma'idah",
       "surahAr": "المائدة",
+      "reciterId": 7,
+      "audioMap": {
+        "5:32": "https://verses.quran.com/Alafasy/mp3/005032.mp3",
+        "5:33": "https://verses.quran.com/Alafasy/mp3/005033.mp3",
+        "5:34": "https://verses.quran.com/Alafasy/mp3/005034.mp3",
+        "5:35": "https://verses.quran.com/Alafasy/mp3/005035.mp3",
+        "5:36": "https://verses.quran.com/Alafasy/mp3/005036.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1345,6 +1447,14 @@
       "page": 114,
       "surahTitle": "Al-Ma'idah",
       "surahAr": "المائدة",
+      "reciterId": 7,
+      "audioMap": {
+        "5:37": "https://verses.quran.com/Alafasy/mp3/005037.mp3",
+        "5:38": "https://verses.quran.com/Alafasy/mp3/005038.mp3",
+        "5:39": "https://verses.quran.com/Alafasy/mp3/005039.mp3",
+        "5:40": "https://verses.quran.com/Alafasy/mp3/005040.mp3",
+        "5:41": "https://verses.quran.com/Alafasy/mp3/005041.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1457,6 +1567,13 @@
       "page": 115,
       "surahTitle": "Al-Ma'idah",
       "surahAr": "المائدة",
+      "reciterId": 7,
+      "audioMap": {
+        "5:42": "https://verses.quran.com/Alafasy/mp3/005042.mp3",
+        "5:43": "https://verses.quran.com/Alafasy/mp3/005043.mp3",
+        "5:44": "https://verses.quran.com/Alafasy/mp3/005044.mp3",
+        "5:45": "https://verses.quran.com/Alafasy/mp3/005045.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1569,6 +1686,14 @@
       "page": 116,
       "surahTitle": "Al-Ma'idah",
       "surahAr": "المائدة",
+      "reciterId": 7,
+      "audioMap": {
+        "5:46": "https://verses.quran.com/Alafasy/mp3/005046.mp3",
+        "5:47": "https://verses.quran.com/Alafasy/mp3/005047.mp3",
+        "5:48": "https://verses.quran.com/Alafasy/mp3/005048.mp3",
+        "5:49": "https://verses.quran.com/Alafasy/mp3/005049.mp3",
+        "5:50": "https://verses.quran.com/Alafasy/mp3/005050.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1681,6 +1806,16 @@
       "page": 117,
       "surahTitle": "Al-Ma'idah",
       "surahAr": "المائدة",
+      "reciterId": 7,
+      "audioMap": {
+        "5:51": "https://verses.quran.com/Alafasy/mp3/005051.mp3",
+        "5:52": "https://verses.quran.com/Alafasy/mp3/005052.mp3",
+        "5:53": "https://verses.quran.com/Alafasy/mp3/005053.mp3",
+        "5:54": "https://verses.quran.com/Alafasy/mp3/005054.mp3",
+        "5:55": "https://verses.quran.com/Alafasy/mp3/005055.mp3",
+        "5:56": "https://verses.quran.com/Alafasy/mp3/005056.mp3",
+        "5:57": "https://verses.quran.com/Alafasy/mp3/005057.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1793,6 +1928,16 @@
       "page": 118,
       "surahTitle": "Al-Ma'idah",
       "surahAr": "المائدة",
+      "reciterId": 7,
+      "audioMap": {
+        "5:58": "https://verses.quran.com/Alafasy/mp3/005058.mp3",
+        "5:59": "https://verses.quran.com/Alafasy/mp3/005059.mp3",
+        "5:60": "https://verses.quran.com/Alafasy/mp3/005060.mp3",
+        "5:61": "https://verses.quran.com/Alafasy/mp3/005061.mp3",
+        "5:62": "https://verses.quran.com/Alafasy/mp3/005062.mp3",
+        "5:63": "https://verses.quran.com/Alafasy/mp3/005063.mp3",
+        "5:64": "https://verses.quran.com/Alafasy/mp3/005064.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1905,6 +2050,15 @@
       "page": 119,
       "surahTitle": "Al-Ma'idah",
       "surahAr": "المائدة",
+      "reciterId": 7,
+      "audioMap": {
+        "5:65": "https://verses.quran.com/Alafasy/mp3/005065.mp3",
+        "5:66": "https://verses.quran.com/Alafasy/mp3/005066.mp3",
+        "5:67": "https://verses.quran.com/Alafasy/mp3/005067.mp3",
+        "5:68": "https://verses.quran.com/Alafasy/mp3/005068.mp3",
+        "5:69": "https://verses.quran.com/Alafasy/mp3/005069.mp3",
+        "5:70": "https://verses.quran.com/Alafasy/mp3/005070.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -2017,6 +2171,15 @@
       "page": 120,
       "surahTitle": "Al-Ma'idah",
       "surahAr": "المائدة",
+      "reciterId": 7,
+      "audioMap": {
+        "5:71": "https://verses.quran.com/Alafasy/mp3/005071.mp3",
+        "5:72": "https://verses.quran.com/Alafasy/mp3/005072.mp3",
+        "5:73": "https://verses.quran.com/Alafasy/mp3/005073.mp3",
+        "5:74": "https://verses.quran.com/Alafasy/mp3/005074.mp3",
+        "5:75": "https://verses.quran.com/Alafasy/mp3/005075.mp3",
+        "5:76": "https://verses.quran.com/Alafasy/mp3/005076.mp3"
+      },
       "lines": [
         {
           "line": 1,

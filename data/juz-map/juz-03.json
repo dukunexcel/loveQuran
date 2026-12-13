@@ -1,10 +1,18 @@
 {
   "juz": 3,
+  "reciterId": 7,
   "pages": [
     {
       "page": 42,
       "surahTitle": "Al-Baqarah",
       "surahAr": "البقرة",
+      "reciterId": 7,
+      "audioMap": {
+        "2:253": "https://verses.quran.com/Alafasy/mp3/002253.mp3",
+        "2:254": "https://verses.quran.com/Alafasy/mp3/002254.mp3",
+        "2:255": "https://verses.quran.com/Alafasy/mp3/002255.mp3",
+        "2:256": "https://verses.quran.com/Alafasy/mp3/002256.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -117,6 +125,12 @@
       "page": 43,
       "surahTitle": "Al-Baqarah",
       "surahAr": "البقرة",
+      "reciterId": 7,
+      "audioMap": {
+        "2:257": "https://verses.quran.com/Alafasy/mp3/002257.mp3",
+        "2:258": "https://verses.quran.com/Alafasy/mp3/002258.mp3",
+        "2:259": "https://verses.quran.com/Alafasy/mp3/002259.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -229,6 +243,14 @@
       "page": 44,
       "surahTitle": "Al-Baqarah",
       "surahAr": "البقرة",
+      "reciterId": 7,
+      "audioMap": {
+        "2:260": "https://verses.quran.com/Alafasy/mp3/002260.mp3",
+        "2:261": "https://verses.quran.com/Alafasy/mp3/002261.mp3",
+        "2:262": "https://verses.quran.com/Alafasy/mp3/002262.mp3",
+        "2:263": "https://verses.quran.com/Alafasy/mp3/002263.mp3",
+        "2:264": "https://verses.quran.com/Alafasy/mp3/002264.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -341,6 +363,14 @@
       "page": 45,
       "surahTitle": "Al-Baqarah",
       "surahAr": "البقرة",
+      "reciterId": 7,
+      "audioMap": {
+        "2:265": "https://verses.quran.com/Alafasy/mp3/002265.mp3",
+        "2:266": "https://verses.quran.com/Alafasy/mp3/002266.mp3",
+        "2:267": "https://verses.quran.com/Alafasy/mp3/002267.mp3",
+        "2:268": "https://verses.quran.com/Alafasy/mp3/002268.mp3",
+        "2:269": "https://verses.quran.com/Alafasy/mp3/002269.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -453,6 +483,14 @@
       "page": 46,
       "surahTitle": "Al-Baqarah",
       "surahAr": "البقرة",
+      "reciterId": 7,
+      "audioMap": {
+        "2:270": "https://verses.quran.com/Alafasy/mp3/002270.mp3",
+        "2:271": "https://verses.quran.com/Alafasy/mp3/002271.mp3",
+        "2:272": "https://verses.quran.com/Alafasy/mp3/002272.mp3",
+        "2:273": "https://verses.quran.com/Alafasy/mp3/002273.mp3",
+        "2:274": "https://verses.quran.com/Alafasy/mp3/002274.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -565,6 +603,16 @@
       "page": 47,
       "surahTitle": "Al-Baqarah",
       "surahAr": "البقرة",
+      "reciterId": 7,
+      "audioMap": {
+        "2:275": "https://verses.quran.com/Alafasy/mp3/002275.mp3",
+        "2:276": "https://verses.quran.com/Alafasy/mp3/002276.mp3",
+        "2:277": "https://verses.quran.com/Alafasy/mp3/002277.mp3",
+        "2:278": "https://verses.quran.com/Alafasy/mp3/002278.mp3",
+        "2:279": "https://verses.quran.com/Alafasy/mp3/002279.mp3",
+        "2:280": "https://verses.quran.com/Alafasy/mp3/002280.mp3",
+        "2:281": "https://verses.quran.com/Alafasy/mp3/002281.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -677,6 +725,10 @@
       "page": 48,
       "surahTitle": "Al-Baqarah",
       "surahAr": "البقرة",
+      "reciterId": 7,
+      "audioMap": {
+        "2:282": "https://verses.quran.com/Alafasy/mp3/002282.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -789,6 +841,13 @@
       "page": 49,
       "surahTitle": "Al-Baqarah",
       "surahAr": "البقرة",
+      "reciterId": 7,
+      "audioMap": {
+        "2:283": "https://verses.quran.com/Alafasy/mp3/002283.mp3",
+        "2:284": "https://verses.quran.com/Alafasy/mp3/002284.mp3",
+        "2:285": "https://verses.quran.com/Alafasy/mp3/002285.mp3",
+        "2:286": "https://verses.quran.com/Alafasy/mp3/002286.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -901,6 +960,18 @@
       "page": 50,
       "surahTitle": "Ali 'Imran",
       "surahAr": "آل عمران",
+      "reciterId": 7,
+      "audioMap": {
+        "3:1": "https://verses.quran.com/Alafasy/mp3/003001.mp3",
+        "3:2": "https://verses.quran.com/Alafasy/mp3/003002.mp3",
+        "3:3": "https://verses.quran.com/Alafasy/mp3/003003.mp3",
+        "3:4": "https://verses.quran.com/Alafasy/mp3/003004.mp3",
+        "3:5": "https://verses.quran.com/Alafasy/mp3/003005.mp3",
+        "3:6": "https://verses.quran.com/Alafasy/mp3/003006.mp3",
+        "3:7": "https://verses.quran.com/Alafasy/mp3/003007.mp3",
+        "3:8": "https://verses.quran.com/Alafasy/mp3/003008.mp3",
+        "3:9": "https://verses.quran.com/Alafasy/mp3/003009.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1009,6 +1080,15 @@
       "page": 51,
       "surahTitle": "Ali 'Imran",
       "surahAr": "آل عمران",
+      "reciterId": 7,
+      "audioMap": {
+        "3:10": "https://verses.quran.com/Alafasy/mp3/003010.mp3",
+        "3:11": "https://verses.quran.com/Alafasy/mp3/003011.mp3",
+        "3:12": "https://verses.quran.com/Alafasy/mp3/003012.mp3",
+        "3:13": "https://verses.quran.com/Alafasy/mp3/003013.mp3",
+        "3:14": "https://verses.quran.com/Alafasy/mp3/003014.mp3",
+        "3:15": "https://verses.quran.com/Alafasy/mp3/003015.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1121,6 +1201,16 @@
       "page": 52,
       "surahTitle": "Ali 'Imran",
       "surahAr": "آل عمران",
+      "reciterId": 7,
+      "audioMap": {
+        "3:16": "https://verses.quran.com/Alafasy/mp3/003016.mp3",
+        "3:17": "https://verses.quran.com/Alafasy/mp3/003017.mp3",
+        "3:18": "https://verses.quran.com/Alafasy/mp3/003018.mp3",
+        "3:19": "https://verses.quran.com/Alafasy/mp3/003019.mp3",
+        "3:20": "https://verses.quran.com/Alafasy/mp3/003020.mp3",
+        "3:21": "https://verses.quran.com/Alafasy/mp3/003021.mp3",
+        "3:22": "https://verses.quran.com/Alafasy/mp3/003022.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1233,6 +1323,16 @@
       "page": 53,
       "surahTitle": "Ali 'Imran",
       "surahAr": "آل عمران",
+      "reciterId": 7,
+      "audioMap": {
+        "3:23": "https://verses.quran.com/Alafasy/mp3/003023.mp3",
+        "3:24": "https://verses.quran.com/Alafasy/mp3/003024.mp3",
+        "3:25": "https://verses.quran.com/Alafasy/mp3/003025.mp3",
+        "3:26": "https://verses.quran.com/Alafasy/mp3/003026.mp3",
+        "3:27": "https://verses.quran.com/Alafasy/mp3/003027.mp3",
+        "3:28": "https://verses.quran.com/Alafasy/mp3/003028.mp3",
+        "3:29": "https://verses.quran.com/Alafasy/mp3/003029.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1345,6 +1445,17 @@
       "page": 54,
       "surahTitle": "Ali 'Imran",
       "surahAr": "آل عمران",
+      "reciterId": 7,
+      "audioMap": {
+        "3:30": "https://verses.quran.com/Alafasy/mp3/003030.mp3",
+        "3:31": "https://verses.quran.com/Alafasy/mp3/003031.mp3",
+        "3:32": "https://verses.quran.com/Alafasy/mp3/003032.mp3",
+        "3:33": "https://verses.quran.com/Alafasy/mp3/003033.mp3",
+        "3:34": "https://verses.quran.com/Alafasy/mp3/003034.mp3",
+        "3:35": "https://verses.quran.com/Alafasy/mp3/003035.mp3",
+        "3:36": "https://verses.quran.com/Alafasy/mp3/003036.mp3",
+        "3:37": "https://verses.quran.com/Alafasy/mp3/003037.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1457,6 +1568,17 @@
       "page": 55,
       "surahTitle": "Ali 'Imran",
       "surahAr": "آل عمران",
+      "reciterId": 7,
+      "audioMap": {
+        "3:38": "https://verses.quran.com/Alafasy/mp3/003038.mp3",
+        "3:39": "https://verses.quran.com/Alafasy/mp3/003039.mp3",
+        "3:40": "https://verses.quran.com/Alafasy/mp3/003040.mp3",
+        "3:41": "https://verses.quran.com/Alafasy/mp3/003041.mp3",
+        "3:42": "https://verses.quran.com/Alafasy/mp3/003042.mp3",
+        "3:43": "https://verses.quran.com/Alafasy/mp3/003043.mp3",
+        "3:44": "https://verses.quran.com/Alafasy/mp3/003044.mp3",
+        "3:45": "https://verses.quran.com/Alafasy/mp3/003045.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1569,6 +1691,16 @@
       "page": 56,
       "surahTitle": "Ali 'Imran",
       "surahAr": "آل عمران",
+      "reciterId": 7,
+      "audioMap": {
+        "3:46": "https://verses.quran.com/Alafasy/mp3/003046.mp3",
+        "3:47": "https://verses.quran.com/Alafasy/mp3/003047.mp3",
+        "3:48": "https://verses.quran.com/Alafasy/mp3/003048.mp3",
+        "3:49": "https://verses.quran.com/Alafasy/mp3/003049.mp3",
+        "3:50": "https://verses.quran.com/Alafasy/mp3/003050.mp3",
+        "3:51": "https://verses.quran.com/Alafasy/mp3/003051.mp3",
+        "3:52": "https://verses.quran.com/Alafasy/mp3/003052.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1681,6 +1813,18 @@
       "page": 57,
       "surahTitle": "Ali 'Imran",
       "surahAr": "آل عمران",
+      "reciterId": 7,
+      "audioMap": {
+        "3:53": "https://verses.quran.com/Alafasy/mp3/003053.mp3",
+        "3:54": "https://verses.quran.com/Alafasy/mp3/003054.mp3",
+        "3:55": "https://verses.quran.com/Alafasy/mp3/003055.mp3",
+        "3:56": "https://verses.quran.com/Alafasy/mp3/003056.mp3",
+        "3:57": "https://verses.quran.com/Alafasy/mp3/003057.mp3",
+        "3:58": "https://verses.quran.com/Alafasy/mp3/003058.mp3",
+        "3:59": "https://verses.quran.com/Alafasy/mp3/003059.mp3",
+        "3:60": "https://verses.quran.com/Alafasy/mp3/003060.mp3",
+        "3:61": "https://verses.quran.com/Alafasy/mp3/003061.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1793,6 +1937,18 @@
       "page": 58,
       "surahTitle": "Ali 'Imran",
       "surahAr": "آل عمران",
+      "reciterId": 7,
+      "audioMap": {
+        "3:62": "https://verses.quran.com/Alafasy/mp3/003062.mp3",
+        "3:63": "https://verses.quran.com/Alafasy/mp3/003063.mp3",
+        "3:64": "https://verses.quran.com/Alafasy/mp3/003064.mp3",
+        "3:65": "https://verses.quran.com/Alafasy/mp3/003065.mp3",
+        "3:66": "https://verses.quran.com/Alafasy/mp3/003066.mp3",
+        "3:67": "https://verses.quran.com/Alafasy/mp3/003067.mp3",
+        "3:68": "https://verses.quran.com/Alafasy/mp3/003068.mp3",
+        "3:69": "https://verses.quran.com/Alafasy/mp3/003069.mp3",
+        "3:70": "https://verses.quran.com/Alafasy/mp3/003070.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1905,6 +2061,16 @@
       "page": 59,
       "surahTitle": "Ali 'Imran",
       "surahAr": "آل عمران",
+      "reciterId": 7,
+      "audioMap": {
+        "3:71": "https://verses.quran.com/Alafasy/mp3/003071.mp3",
+        "3:72": "https://verses.quran.com/Alafasy/mp3/003072.mp3",
+        "3:73": "https://verses.quran.com/Alafasy/mp3/003073.mp3",
+        "3:74": "https://verses.quran.com/Alafasy/mp3/003074.mp3",
+        "3:75": "https://verses.quran.com/Alafasy/mp3/003075.mp3",
+        "3:76": "https://verses.quran.com/Alafasy/mp3/003076.mp3",
+        "3:77": "https://verses.quran.com/Alafasy/mp3/003077.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -2017,6 +2183,15 @@
       "page": 60,
       "surahTitle": "Ali 'Imran",
       "surahAr": "آل عمران",
+      "reciterId": 7,
+      "audioMap": {
+        "3:78": "https://verses.quran.com/Alafasy/mp3/003078.mp3",
+        "3:79": "https://verses.quran.com/Alafasy/mp3/003079.mp3",
+        "3:80": "https://verses.quran.com/Alafasy/mp3/003080.mp3",
+        "3:81": "https://verses.quran.com/Alafasy/mp3/003081.mp3",
+        "3:82": "https://verses.quran.com/Alafasy/mp3/003082.mp3",
+        "3:83": "https://verses.quran.com/Alafasy/mp3/003083.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -2129,6 +2304,17 @@
       "page": 61,
       "surahTitle": "Ali 'Imran",
       "surahAr": "آل عمران",
+      "reciterId": 7,
+      "audioMap": {
+        "3:84": "https://verses.quran.com/Alafasy/mp3/003084.mp3",
+        "3:85": "https://verses.quran.com/Alafasy/mp3/003085.mp3",
+        "3:86": "https://verses.quran.com/Alafasy/mp3/003086.mp3",
+        "3:87": "https://verses.quran.com/Alafasy/mp3/003087.mp3",
+        "3:88": "https://verses.quran.com/Alafasy/mp3/003088.mp3",
+        "3:89": "https://verses.quran.com/Alafasy/mp3/003089.mp3",
+        "3:90": "https://verses.quran.com/Alafasy/mp3/003090.mp3",
+        "3:91": "https://verses.quran.com/Alafasy/mp3/003091.mp3"
+      },
       "lines": [
         {
           "line": 1,

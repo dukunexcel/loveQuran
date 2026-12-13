@@ -1,10 +1,18 @@
 {
   "juz": 2,
+  "reciterId": 7,
   "pages": [
     {
       "page": 22,
       "surahTitle": "Al-Baqarah",
       "surahAr": "البقرة",
+      "reciterId": 7,
+      "audioMap": {
+        "2:142": "https://verses.quran.com/Alafasy/mp3/002142.mp3",
+        "2:143": "https://verses.quran.com/Alafasy/mp3/002143.mp3",
+        "2:144": "https://verses.quran.com/Alafasy/mp3/002144.mp3",
+        "2:145": "https://verses.quran.com/Alafasy/mp3/002145.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -117,6 +125,17 @@
       "page": 23,
       "surahTitle": "Al-Baqarah",
       "surahAr": "البقرة",
+      "reciterId": 7,
+      "audioMap": {
+        "2:146": "https://verses.quran.com/Alafasy/mp3/002146.mp3",
+        "2:147": "https://verses.quran.com/Alafasy/mp3/002147.mp3",
+        "2:148": "https://verses.quran.com/Alafasy/mp3/002148.mp3",
+        "2:149": "https://verses.quran.com/Alafasy/mp3/002149.mp3",
+        "2:150": "https://verses.quran.com/Alafasy/mp3/002150.mp3",
+        "2:151": "https://verses.quran.com/Alafasy/mp3/002151.mp3",
+        "2:152": "https://verses.quran.com/Alafasy/mp3/002152.mp3",
+        "2:153": "https://verses.quran.com/Alafasy/mp3/002153.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -229,6 +248,19 @@
       "page": 24,
       "surahTitle": "Al-Baqarah",
       "surahAr": "البقرة",
+      "reciterId": 7,
+      "audioMap": {
+        "2:154": "https://verses.quran.com/Alafasy/mp3/002154.mp3",
+        "2:155": "https://verses.quran.com/Alafasy/mp3/002155.mp3",
+        "2:156": "https://verses.quran.com/Alafasy/mp3/002156.mp3",
+        "2:157": "https://verses.quran.com/Alafasy/mp3/002157.mp3",
+        "2:158": "https://verses.quran.com/Alafasy/mp3/002158.mp3",
+        "2:159": "https://verses.quran.com/Alafasy/mp3/002159.mp3",
+        "2:160": "https://verses.quran.com/Alafasy/mp3/002160.mp3",
+        "2:161": "https://verses.quran.com/Alafasy/mp3/002161.mp3",
+        "2:162": "https://verses.quran.com/Alafasy/mp3/002162.mp3",
+        "2:163": "https://verses.quran.com/Alafasy/mp3/002163.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -341,6 +373,15 @@
       "page": 25,
       "surahTitle": "Al-Baqarah",
       "surahAr": "البقرة",
+      "reciterId": 7,
+      "audioMap": {
+        "2:164": "https://verses.quran.com/Alafasy/mp3/002164.mp3",
+        "2:165": "https://verses.quran.com/Alafasy/mp3/002165.mp3",
+        "2:166": "https://verses.quran.com/Alafasy/mp3/002166.mp3",
+        "2:167": "https://verses.quran.com/Alafasy/mp3/002167.mp3",
+        "2:168": "https://verses.quran.com/Alafasy/mp3/002168.mp3",
+        "2:169": "https://verses.quran.com/Alafasy/mp3/002169.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -453,6 +494,16 @@
       "page": 26,
       "surahTitle": "Al-Baqarah",
       "surahAr": "البقرة",
+      "reciterId": 7,
+      "audioMap": {
+        "2:170": "https://verses.quran.com/Alafasy/mp3/002170.mp3",
+        "2:171": "https://verses.quran.com/Alafasy/mp3/002171.mp3",
+        "2:172": "https://verses.quran.com/Alafasy/mp3/002172.mp3",
+        "2:173": "https://verses.quran.com/Alafasy/mp3/002173.mp3",
+        "2:174": "https://verses.quran.com/Alafasy/mp3/002174.mp3",
+        "2:175": "https://verses.quran.com/Alafasy/mp3/002175.mp3",
+        "2:176": "https://verses.quran.com/Alafasy/mp3/002176.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -565,6 +616,14 @@
       "page": 27,
       "surahTitle": "Al-Baqarah",
       "surahAr": "البقرة",
+      "reciterId": 7,
+      "audioMap": {
+        "2:177": "https://verses.quran.com/Alafasy/mp3/002177.mp3",
+        "2:178": "https://verses.quran.com/Alafasy/mp3/002178.mp3",
+        "2:179": "https://verses.quran.com/Alafasy/mp3/002179.mp3",
+        "2:180": "https://verses.quran.com/Alafasy/mp3/002180.mp3",
+        "2:181": "https://verses.quran.com/Alafasy/mp3/002181.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -677,6 +736,14 @@
       "page": 28,
       "surahTitle": "Al-Baqarah",
       "surahAr": "البقرة",
+      "reciterId": 7,
+      "audioMap": {
+        "2:182": "https://verses.quran.com/Alafasy/mp3/002182.mp3",
+        "2:183": "https://verses.quran.com/Alafasy/mp3/002183.mp3",
+        "2:184": "https://verses.quran.com/Alafasy/mp3/002184.mp3",
+        "2:185": "https://verses.quran.com/Alafasy/mp3/002185.mp3",
+        "2:186": "https://verses.quran.com/Alafasy/mp3/002186.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -789,6 +856,13 @@
       "page": 29,
       "surahTitle": "Al-Baqarah",
       "surahAr": "البقرة",
+      "reciterId": 7,
+      "audioMap": {
+        "2:187": "https://verses.quran.com/Alafasy/mp3/002187.mp3",
+        "2:188": "https://verses.quran.com/Alafasy/mp3/002188.mp3",
+        "2:189": "https://verses.quran.com/Alafasy/mp3/002189.mp3",
+        "2:190": "https://verses.quran.com/Alafasy/mp3/002190.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -901,6 +975,15 @@
       "page": 30,
       "surahTitle": "Al-Baqarah",
       "surahAr": "البقرة",
+      "reciterId": 7,
+      "audioMap": {
+        "2:191": "https://verses.quran.com/Alafasy/mp3/002191.mp3",
+        "2:192": "https://verses.quran.com/Alafasy/mp3/002192.mp3",
+        "2:193": "https://verses.quran.com/Alafasy/mp3/002193.mp3",
+        "2:194": "https://verses.quran.com/Alafasy/mp3/002194.mp3",
+        "2:195": "https://verses.quran.com/Alafasy/mp3/002195.mp3",
+        "2:196": "https://verses.quran.com/Alafasy/mp3/002196.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1013,6 +1096,15 @@
       "page": 31,
       "surahTitle": "Al-Baqarah",
       "surahAr": "البقرة",
+      "reciterId": 7,
+      "audioMap": {
+        "2:197": "https://verses.quran.com/Alafasy/mp3/002197.mp3",
+        "2:198": "https://verses.quran.com/Alafasy/mp3/002198.mp3",
+        "2:199": "https://verses.quran.com/Alafasy/mp3/002199.mp3",
+        "2:200": "https://verses.quran.com/Alafasy/mp3/002200.mp3",
+        "2:201": "https://verses.quran.com/Alafasy/mp3/002201.mp3",
+        "2:202": "https://verses.quran.com/Alafasy/mp3/002202.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1125,6 +1217,17 @@
       "page": 32,
       "surahTitle": "Al-Baqarah",
       "surahAr": "البقرة",
+      "reciterId": 7,
+      "audioMap": {
+        "2:203": "https://verses.quran.com/Alafasy/mp3/002203.mp3",
+        "2:204": "https://verses.quran.com/Alafasy/mp3/002204.mp3",
+        "2:205": "https://verses.quran.com/Alafasy/mp3/002205.mp3",
+        "2:206": "https://verses.quran.com/Alafasy/mp3/002206.mp3",
+        "2:207": "https://verses.quran.com/Alafasy/mp3/002207.mp3",
+        "2:208": "https://verses.quran.com/Alafasy/mp3/002208.mp3",
+        "2:209": "https://verses.quran.com/Alafasy/mp3/002209.mp3",
+        "2:210": "https://verses.quran.com/Alafasy/mp3/002210.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1237,6 +1340,14 @@
       "page": 33,
       "surahTitle": "Al-Baqarah",
       "surahAr": "البقرة",
+      "reciterId": 7,
+      "audioMap": {
+        "2:211": "https://verses.quran.com/Alafasy/mp3/002211.mp3",
+        "2:212": "https://verses.quran.com/Alafasy/mp3/002212.mp3",
+        "2:213": "https://verses.quran.com/Alafasy/mp3/002213.mp3",
+        "2:214": "https://verses.quran.com/Alafasy/mp3/002214.mp3",
+        "2:215": "https://verses.quran.com/Alafasy/mp3/002215.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1349,6 +1460,13 @@
       "page": 34,
       "surahTitle": "Al-Baqarah",
       "surahAr": "البقرة",
+      "reciterId": 7,
+      "audioMap": {
+        "2:216": "https://verses.quran.com/Alafasy/mp3/002216.mp3",
+        "2:217": "https://verses.quran.com/Alafasy/mp3/002217.mp3",
+        "2:218": "https://verses.quran.com/Alafasy/mp3/002218.mp3",
+        "2:219": "https://verses.quran.com/Alafasy/mp3/002219.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1461,6 +1579,14 @@
       "page": 35,
       "surahTitle": "Al-Baqarah",
       "surahAr": "البقرة",
+      "reciterId": 7,
+      "audioMap": {
+        "2:220": "https://verses.quran.com/Alafasy/mp3/002220.mp3",
+        "2:221": "https://verses.quran.com/Alafasy/mp3/002221.mp3",
+        "2:222": "https://verses.quran.com/Alafasy/mp3/002222.mp3",
+        "2:223": "https://verses.quran.com/Alafasy/mp3/002223.mp3",
+        "2:224": "https://verses.quran.com/Alafasy/mp3/002224.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1573,6 +1699,15 @@
       "page": 36,
       "surahTitle": "Al-Baqarah",
       "surahAr": "البقرة",
+      "reciterId": 7,
+      "audioMap": {
+        "2:225": "https://verses.quran.com/Alafasy/mp3/002225.mp3",
+        "2:226": "https://verses.quran.com/Alafasy/mp3/002226.mp3",
+        "2:227": "https://verses.quran.com/Alafasy/mp3/002227.mp3",
+        "2:228": "https://verses.quran.com/Alafasy/mp3/002228.mp3",
+        "2:229": "https://verses.quran.com/Alafasy/mp3/002229.mp3",
+        "2:230": "https://verses.quran.com/Alafasy/mp3/002230.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1685,6 +1820,12 @@
       "page": 37,
       "surahTitle": "Al-Baqarah",
       "surahAr": "البقرة",
+      "reciterId": 7,
+      "audioMap": {
+        "2:231": "https://verses.quran.com/Alafasy/mp3/002231.mp3",
+        "2:232": "https://verses.quran.com/Alafasy/mp3/002232.mp3",
+        "2:233": "https://verses.quran.com/Alafasy/mp3/002233.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1797,6 +1938,13 @@
       "page": 38,
       "surahTitle": "Al-Baqarah",
       "surahAr": "البقرة",
+      "reciterId": 7,
+      "audioMap": {
+        "2:234": "https://verses.quran.com/Alafasy/mp3/002234.mp3",
+        "2:235": "https://verses.quran.com/Alafasy/mp3/002235.mp3",
+        "2:236": "https://verses.quran.com/Alafasy/mp3/002236.mp3",
+        "2:237": "https://verses.quran.com/Alafasy/mp3/002237.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1909,6 +2057,17 @@
       "page": 39,
       "surahTitle": "Al-Baqarah",
       "surahAr": "البقرة",
+      "reciterId": 7,
+      "audioMap": {
+        "2:238": "https://verses.quran.com/Alafasy/mp3/002238.mp3",
+        "2:239": "https://verses.quran.com/Alafasy/mp3/002239.mp3",
+        "2:240": "https://verses.quran.com/Alafasy/mp3/002240.mp3",
+        "2:241": "https://verses.quran.com/Alafasy/mp3/002241.mp3",
+        "2:242": "https://verses.quran.com/Alafasy/mp3/002242.mp3",
+        "2:243": "https://verses.quran.com/Alafasy/mp3/002243.mp3",
+        "2:244": "https://verses.quran.com/Alafasy/mp3/002244.mp3",
+        "2:245": "https://verses.quran.com/Alafasy/mp3/002245.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -2021,6 +2180,12 @@
       "page": 40,
       "surahTitle": "Al-Baqarah",
       "surahAr": "البقرة",
+      "reciterId": 7,
+      "audioMap": {
+        "2:246": "https://verses.quran.com/Alafasy/mp3/002246.mp3",
+        "2:247": "https://verses.quran.com/Alafasy/mp3/002247.mp3",
+        "2:248": "https://verses.quran.com/Alafasy/mp3/002248.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -2133,6 +2298,13 @@
       "page": 41,
       "surahTitle": "Al-Baqarah",
       "surahAr": "البقرة",
+      "reciterId": 7,
+      "audioMap": {
+        "2:249": "https://verses.quran.com/Alafasy/mp3/002249.mp3",
+        "2:250": "https://verses.quran.com/Alafasy/mp3/002250.mp3",
+        "2:251": "https://verses.quran.com/Alafasy/mp3/002251.mp3",
+        "2:252": "https://verses.quran.com/Alafasy/mp3/002252.mp3"
+      },
       "lines": [
         {
           "line": 1,

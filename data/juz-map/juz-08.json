@@ -1,10 +1,22 @@
 {
   "juz": 8,
+  "reciterId": 7,
   "pages": [
     {
       "page": 142,
       "surahTitle": "Al-An'am",
       "surahAr": "الأنعام",
+      "reciterId": 7,
+      "audioMap": {
+        "6:111": "https://verses.quran.com/Alafasy/mp3/006111.mp3",
+        "6:112": "https://verses.quran.com/Alafasy/mp3/006112.mp3",
+        "6:113": "https://verses.quran.com/Alafasy/mp3/006113.mp3",
+        "6:114": "https://verses.quran.com/Alafasy/mp3/006114.mp3",
+        "6:115": "https://verses.quran.com/Alafasy/mp3/006115.mp3",
+        "6:116": "https://verses.quran.com/Alafasy/mp3/006116.mp3",
+        "6:117": "https://verses.quran.com/Alafasy/mp3/006117.mp3",
+        "6:118": "https://verses.quran.com/Alafasy/mp3/006118.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -117,6 +129,15 @@
       "page": 143,
       "surahTitle": "Al-An'am",
       "surahAr": "الأنعام",
+      "reciterId": 7,
+      "audioMap": {
+        "6:119": "https://verses.quran.com/Alafasy/mp3/006119.mp3",
+        "6:120": "https://verses.quran.com/Alafasy/mp3/006120.mp3",
+        "6:121": "https://verses.quran.com/Alafasy/mp3/006121.mp3",
+        "6:122": "https://verses.quran.com/Alafasy/mp3/006122.mp3",
+        "6:123": "https://verses.quran.com/Alafasy/mp3/006123.mp3",
+        "6:124": "https://verses.quran.com/Alafasy/mp3/006124.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -229,6 +250,16 @@
       "page": 144,
       "surahTitle": "Al-An'am",
       "surahAr": "الأنعام",
+      "reciterId": 7,
+      "audioMap": {
+        "6:125": "https://verses.quran.com/Alafasy/mp3/006125.mp3",
+        "6:126": "https://verses.quran.com/Alafasy/mp3/006126.mp3",
+        "6:127": "https://verses.quran.com/Alafasy/mp3/006127.mp3",
+        "6:128": "https://verses.quran.com/Alafasy/mp3/006128.mp3",
+        "6:129": "https://verses.quran.com/Alafasy/mp3/006129.mp3",
+        "6:130": "https://verses.quran.com/Alafasy/mp3/006130.mp3",
+        "6:131": "https://verses.quran.com/Alafasy/mp3/006131.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -341,6 +372,15 @@
       "page": 145,
       "surahTitle": "Al-An'am",
       "surahAr": "الأنعام",
+      "reciterId": 7,
+      "audioMap": {
+        "6:132": "https://verses.quran.com/Alafasy/mp3/006132.mp3",
+        "6:133": "https://verses.quran.com/Alafasy/mp3/006133.mp3",
+        "6:134": "https://verses.quran.com/Alafasy/mp3/006134.mp3",
+        "6:135": "https://verses.quran.com/Alafasy/mp3/006135.mp3",
+        "6:136": "https://verses.quran.com/Alafasy/mp3/006136.mp3",
+        "6:137": "https://verses.quran.com/Alafasy/mp3/006137.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -453,6 +493,14 @@
       "page": 146,
       "surahTitle": "Al-An'am",
       "surahAr": "الأنعام",
+      "reciterId": 7,
+      "audioMap": {
+        "6:138": "https://verses.quran.com/Alafasy/mp3/006138.mp3",
+        "6:139": "https://verses.quran.com/Alafasy/mp3/006139.mp3",
+        "6:140": "https://verses.quran.com/Alafasy/mp3/006140.mp3",
+        "6:141": "https://verses.quran.com/Alafasy/mp3/006141.mp3",
+        "6:142": "https://verses.quran.com/Alafasy/mp3/006142.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -565,6 +613,13 @@
       "page": 147,
       "surahTitle": "Al-An'am",
       "surahAr": "الأنعام",
+      "reciterId": 7,
+      "audioMap": {
+        "6:143": "https://verses.quran.com/Alafasy/mp3/006143.mp3",
+        "6:144": "https://verses.quran.com/Alafasy/mp3/006144.mp3",
+        "6:145": "https://verses.quran.com/Alafasy/mp3/006145.mp3",
+        "6:146": "https://verses.quran.com/Alafasy/mp3/006146.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -677,6 +732,14 @@
       "page": 148,
       "surahTitle": "Al-An'am",
       "surahAr": "الأنعام",
+      "reciterId": 7,
+      "audioMap": {
+        "6:147": "https://verses.quran.com/Alafasy/mp3/006147.mp3",
+        "6:148": "https://verses.quran.com/Alafasy/mp3/006148.mp3",
+        "6:149": "https://verses.quran.com/Alafasy/mp3/006149.mp3",
+        "6:150": "https://verses.quran.com/Alafasy/mp3/006150.mp3",
+        "6:151": "https://verses.quran.com/Alafasy/mp3/006151.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -789,6 +852,15 @@
       "page": 149,
       "surahTitle": "Al-An'am",
       "surahAr": "الأنعام",
+      "reciterId": 7,
+      "audioMap": {
+        "6:152": "https://verses.quran.com/Alafasy/mp3/006152.mp3",
+        "6:153": "https://verses.quran.com/Alafasy/mp3/006153.mp3",
+        "6:154": "https://verses.quran.com/Alafasy/mp3/006154.mp3",
+        "6:155": "https://verses.quran.com/Alafasy/mp3/006155.mp3",
+        "6:156": "https://verses.quran.com/Alafasy/mp3/006156.mp3",
+        "6:157": "https://verses.quran.com/Alafasy/mp3/006157.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -901,6 +973,17 @@
       "page": 150,
       "surahTitle": "Al-An'am",
       "surahAr": "الأنعام",
+      "reciterId": 7,
+      "audioMap": {
+        "6:158": "https://verses.quran.com/Alafasy/mp3/006158.mp3",
+        "6:159": "https://verses.quran.com/Alafasy/mp3/006159.mp3",
+        "6:160": "https://verses.quran.com/Alafasy/mp3/006160.mp3",
+        "6:161": "https://verses.quran.com/Alafasy/mp3/006161.mp3",
+        "6:162": "https://verses.quran.com/Alafasy/mp3/006162.mp3",
+        "6:163": "https://verses.quran.com/Alafasy/mp3/006163.mp3",
+        "6:164": "https://verses.quran.com/Alafasy/mp3/006164.mp3",
+        "6:165": "https://verses.quran.com/Alafasy/mp3/006165.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1013,6 +1096,20 @@
       "page": 151,
       "surahTitle": "Al-A'raf",
       "surahAr": "الأعراف",
+      "reciterId": 7,
+      "audioMap": {
+        "7:1": "https://verses.quran.com/Alafasy/mp3/007001.mp3",
+        "7:2": "https://verses.quran.com/Alafasy/mp3/007002.mp3",
+        "7:3": "https://verses.quran.com/Alafasy/mp3/007003.mp3",
+        "7:4": "https://verses.quran.com/Alafasy/mp3/007004.mp3",
+        "7:5": "https://verses.quran.com/Alafasy/mp3/007005.mp3",
+        "7:6": "https://verses.quran.com/Alafasy/mp3/007006.mp3",
+        "7:7": "https://verses.quran.com/Alafasy/mp3/007007.mp3",
+        "7:8": "https://verses.quran.com/Alafasy/mp3/007008.mp3",
+        "7:9": "https://verses.quran.com/Alafasy/mp3/007009.mp3",
+        "7:10": "https://verses.quran.com/Alafasy/mp3/007010.mp3",
+        "7:11": "https://verses.quran.com/Alafasy/mp3/007011.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1121,6 +1218,20 @@
       "page": 152,
       "surahTitle": "Al-A'raf",
       "surahAr": "الأعراف",
+      "reciterId": 7,
+      "audioMap": {
+        "7:12": "https://verses.quran.com/Alafasy/mp3/007012.mp3",
+        "7:13": "https://verses.quran.com/Alafasy/mp3/007013.mp3",
+        "7:14": "https://verses.quran.com/Alafasy/mp3/007014.mp3",
+        "7:15": "https://verses.quran.com/Alafasy/mp3/007015.mp3",
+        "7:16": "https://verses.quran.com/Alafasy/mp3/007016.mp3",
+        "7:17": "https://verses.quran.com/Alafasy/mp3/007017.mp3",
+        "7:18": "https://verses.quran.com/Alafasy/mp3/007018.mp3",
+        "7:19": "https://verses.quran.com/Alafasy/mp3/007019.mp3",
+        "7:20": "https://verses.quran.com/Alafasy/mp3/007020.mp3",
+        "7:21": "https://verses.quran.com/Alafasy/mp3/007021.mp3",
+        "7:22": "https://verses.quran.com/Alafasy/mp3/007022.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1233,6 +1344,17 @@
       "page": 153,
       "surahTitle": "Al-A'raf",
       "surahAr": "الأعراف",
+      "reciterId": 7,
+      "audioMap": {
+        "7:23": "https://verses.quran.com/Alafasy/mp3/007023.mp3",
+        "7:24": "https://verses.quran.com/Alafasy/mp3/007024.mp3",
+        "7:25": "https://verses.quran.com/Alafasy/mp3/007025.mp3",
+        "7:26": "https://verses.quran.com/Alafasy/mp3/007026.mp3",
+        "7:27": "https://verses.quran.com/Alafasy/mp3/007027.mp3",
+        "7:28": "https://verses.quran.com/Alafasy/mp3/007028.mp3",
+        "7:29": "https://verses.quran.com/Alafasy/mp3/007029.mp3",
+        "7:30": "https://verses.quran.com/Alafasy/mp3/007030.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1345,6 +1467,16 @@
       "page": 154,
       "surahTitle": "Al-A'raf",
       "surahAr": "الأعراف",
+      "reciterId": 7,
+      "audioMap": {
+        "7:31": "https://verses.quran.com/Alafasy/mp3/007031.mp3",
+        "7:32": "https://verses.quran.com/Alafasy/mp3/007032.mp3",
+        "7:33": "https://verses.quran.com/Alafasy/mp3/007033.mp3",
+        "7:34": "https://verses.quran.com/Alafasy/mp3/007034.mp3",
+        "7:35": "https://verses.quran.com/Alafasy/mp3/007035.mp3",
+        "7:36": "https://verses.quran.com/Alafasy/mp3/007036.mp3",
+        "7:37": "https://verses.quran.com/Alafasy/mp3/007037.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1457,6 +1589,15 @@
       "page": 155,
       "surahTitle": "Al-A'raf",
       "surahAr": "الأعراف",
+      "reciterId": 7,
+      "audioMap": {
+        "7:38": "https://verses.quran.com/Alafasy/mp3/007038.mp3",
+        "7:39": "https://verses.quran.com/Alafasy/mp3/007039.mp3",
+        "7:40": "https://verses.quran.com/Alafasy/mp3/007040.mp3",
+        "7:41": "https://verses.quran.com/Alafasy/mp3/007041.mp3",
+        "7:42": "https://verses.quran.com/Alafasy/mp3/007042.mp3",
+        "7:43": "https://verses.quran.com/Alafasy/mp3/007043.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1569,6 +1710,17 @@
       "page": 156,
       "surahTitle": "Al-A'raf",
       "surahAr": "الأعراف",
+      "reciterId": 7,
+      "audioMap": {
+        "7:44": "https://verses.quran.com/Alafasy/mp3/007044.mp3",
+        "7:45": "https://verses.quran.com/Alafasy/mp3/007045.mp3",
+        "7:46": "https://verses.quran.com/Alafasy/mp3/007046.mp3",
+        "7:47": "https://verses.quran.com/Alafasy/mp3/007047.mp3",
+        "7:48": "https://verses.quran.com/Alafasy/mp3/007048.mp3",
+        "7:49": "https://verses.quran.com/Alafasy/mp3/007049.mp3",
+        "7:50": "https://verses.quran.com/Alafasy/mp3/007050.mp3",
+        "7:51": "https://verses.quran.com/Alafasy/mp3/007051.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1681,6 +1833,15 @@
       "page": 157,
       "surahTitle": "Al-A'raf",
       "surahAr": "الأعراف",
+      "reciterId": 7,
+      "audioMap": {
+        "7:52": "https://verses.quran.com/Alafasy/mp3/007052.mp3",
+        "7:53": "https://verses.quran.com/Alafasy/mp3/007053.mp3",
+        "7:54": "https://verses.quran.com/Alafasy/mp3/007054.mp3",
+        "7:55": "https://verses.quran.com/Alafasy/mp3/007055.mp3",
+        "7:56": "https://verses.quran.com/Alafasy/mp3/007056.mp3",
+        "7:57": "https://verses.quran.com/Alafasy/mp3/007057.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1793,6 +1954,19 @@
       "page": 158,
       "surahTitle": "Al-A'raf",
       "surahAr": "الأعراف",
+      "reciterId": 7,
+      "audioMap": {
+        "7:58": "https://verses.quran.com/Alafasy/mp3/007058.mp3",
+        "7:59": "https://verses.quran.com/Alafasy/mp3/007059.mp3",
+        "7:60": "https://verses.quran.com/Alafasy/mp3/007060.mp3",
+        "7:61": "https://verses.quran.com/Alafasy/mp3/007061.mp3",
+        "7:62": "https://verses.quran.com/Alafasy/mp3/007062.mp3",
+        "7:63": "https://verses.quran.com/Alafasy/mp3/007063.mp3",
+        "7:64": "https://verses.quran.com/Alafasy/mp3/007064.mp3",
+        "7:65": "https://verses.quran.com/Alafasy/mp3/007065.mp3",
+        "7:66": "https://verses.quran.com/Alafasy/mp3/007066.mp3",
+        "7:67": "https://verses.quran.com/Alafasy/mp3/007067.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1905,6 +2079,15 @@
       "page": 159,
       "surahTitle": "Al-A'raf",
       "surahAr": "الأعراف",
+      "reciterId": 7,
+      "audioMap": {
+        "7:68": "https://verses.quran.com/Alafasy/mp3/007068.mp3",
+        "7:69": "https://verses.quran.com/Alafasy/mp3/007069.mp3",
+        "7:70": "https://verses.quran.com/Alafasy/mp3/007070.mp3",
+        "7:71": "https://verses.quran.com/Alafasy/mp3/007071.mp3",
+        "7:72": "https://verses.quran.com/Alafasy/mp3/007072.mp3",
+        "7:73": "https://verses.quran.com/Alafasy/mp3/007073.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -2017,6 +2200,17 @@
       "page": 160,
       "surahTitle": "Al-A'raf",
       "surahAr": "الأعراف",
+      "reciterId": 7,
+      "audioMap": {
+        "7:74": "https://verses.quran.com/Alafasy/mp3/007074.mp3",
+        "7:75": "https://verses.quran.com/Alafasy/mp3/007075.mp3",
+        "7:76": "https://verses.quran.com/Alafasy/mp3/007076.mp3",
+        "7:77": "https://verses.quran.com/Alafasy/mp3/007077.mp3",
+        "7:78": "https://verses.quran.com/Alafasy/mp3/007078.mp3",
+        "7:79": "https://verses.quran.com/Alafasy/mp3/007079.mp3",
+        "7:80": "https://verses.quran.com/Alafasy/mp3/007080.mp3",
+        "7:81": "https://verses.quran.com/Alafasy/mp3/007081.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -2129,6 +2323,15 @@
       "page": 161,
       "surahTitle": "Al-A'raf",
       "surahAr": "الأعراف",
+      "reciterId": 7,
+      "audioMap": {
+        "7:82": "https://verses.quran.com/Alafasy/mp3/007082.mp3",
+        "7:83": "https://verses.quran.com/Alafasy/mp3/007083.mp3",
+        "7:84": "https://verses.quran.com/Alafasy/mp3/007084.mp3",
+        "7:85": "https://verses.quran.com/Alafasy/mp3/007085.mp3",
+        "7:86": "https://verses.quran.com/Alafasy/mp3/007086.mp3",
+        "7:87": "https://verses.quran.com/Alafasy/mp3/007087.mp3"
+      },
       "lines": [
         {
           "line": 1,

@@ -1,10 +1,17 @@
 {
   "juz": 5,
+  "reciterId": 7,
   "pages": [
     {
       "page": 82,
       "surahTitle": "An-Nisa",
       "surahAr": "النساء",
+      "reciterId": 7,
+      "audioMap": {
+        "4:24": "https://verses.quran.com/Alafasy/mp3/004024.mp3",
+        "4:25": "https://verses.quran.com/Alafasy/mp3/004025.mp3",
+        "4:26": "https://verses.quran.com/Alafasy/mp3/004026.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -117,6 +124,16 @@
       "page": 83,
       "surahTitle": "An-Nisa",
       "surahAr": "النساء",
+      "reciterId": 7,
+      "audioMap": {
+        "4:27": "https://verses.quran.com/Alafasy/mp3/004027.mp3",
+        "4:28": "https://verses.quran.com/Alafasy/mp3/004028.mp3",
+        "4:29": "https://verses.quran.com/Alafasy/mp3/004029.mp3",
+        "4:30": "https://verses.quran.com/Alafasy/mp3/004030.mp3",
+        "4:31": "https://verses.quran.com/Alafasy/mp3/004031.mp3",
+        "4:32": "https://verses.quran.com/Alafasy/mp3/004032.mp3",
+        "4:33": "https://verses.quran.com/Alafasy/mp3/004033.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -229,6 +246,13 @@
       "page": 84,
       "surahTitle": "An-Nisa",
       "surahAr": "النساء",
+      "reciterId": 7,
+      "audioMap": {
+        "4:34": "https://verses.quran.com/Alafasy/mp3/004034.mp3",
+        "4:35": "https://verses.quran.com/Alafasy/mp3/004035.mp3",
+        "4:36": "https://verses.quran.com/Alafasy/mp3/004036.mp3",
+        "4:37": "https://verses.quran.com/Alafasy/mp3/004037.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -341,6 +365,16 @@
       "page": 85,
       "surahTitle": "An-Nisa",
       "surahAr": "النساء",
+      "reciterId": 7,
+      "audioMap": {
+        "4:38": "https://verses.quran.com/Alafasy/mp3/004038.mp3",
+        "4:39": "https://verses.quran.com/Alafasy/mp3/004039.mp3",
+        "4:40": "https://verses.quran.com/Alafasy/mp3/004040.mp3",
+        "4:41": "https://verses.quran.com/Alafasy/mp3/004041.mp3",
+        "4:42": "https://verses.quran.com/Alafasy/mp3/004042.mp3",
+        "4:43": "https://verses.quran.com/Alafasy/mp3/004043.mp3",
+        "4:44": "https://verses.quran.com/Alafasy/mp3/004044.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -453,6 +487,16 @@
       "page": 86,
       "surahTitle": "An-Nisa",
       "surahAr": "النساء",
+      "reciterId": 7,
+      "audioMap": {
+        "4:45": "https://verses.quran.com/Alafasy/mp3/004045.mp3",
+        "4:46": "https://verses.quran.com/Alafasy/mp3/004046.mp3",
+        "4:47": "https://verses.quran.com/Alafasy/mp3/004047.mp3",
+        "4:48": "https://verses.quran.com/Alafasy/mp3/004048.mp3",
+        "4:49": "https://verses.quran.com/Alafasy/mp3/004049.mp3",
+        "4:50": "https://verses.quran.com/Alafasy/mp3/004050.mp3",
+        "4:51": "https://verses.quran.com/Alafasy/mp3/004051.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -565,6 +609,17 @@
       "page": 87,
       "surahTitle": "An-Nisa",
       "surahAr": "النساء",
+      "reciterId": 7,
+      "audioMap": {
+        "4:52": "https://verses.quran.com/Alafasy/mp3/004052.mp3",
+        "4:53": "https://verses.quran.com/Alafasy/mp3/004053.mp3",
+        "4:54": "https://verses.quran.com/Alafasy/mp3/004054.mp3",
+        "4:55": "https://verses.quran.com/Alafasy/mp3/004055.mp3",
+        "4:56": "https://verses.quran.com/Alafasy/mp3/004056.mp3",
+        "4:57": "https://verses.quran.com/Alafasy/mp3/004057.mp3",
+        "4:58": "https://verses.quran.com/Alafasy/mp3/004058.mp3",
+        "4:59": "https://verses.quran.com/Alafasy/mp3/004059.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -677,6 +732,15 @@
       "page": 88,
       "surahTitle": "An-Nisa",
       "surahAr": "النساء",
+      "reciterId": 7,
+      "audioMap": {
+        "4:60": "https://verses.quran.com/Alafasy/mp3/004060.mp3",
+        "4:61": "https://verses.quran.com/Alafasy/mp3/004061.mp3",
+        "4:62": "https://verses.quran.com/Alafasy/mp3/004062.mp3",
+        "4:63": "https://verses.quran.com/Alafasy/mp3/004063.mp3",
+        "4:64": "https://verses.quran.com/Alafasy/mp3/004064.mp3",
+        "4:65": "https://verses.quran.com/Alafasy/mp3/004065.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -789,6 +853,18 @@
       "page": 89,
       "surahTitle": "An-Nisa",
       "surahAr": "النساء",
+      "reciterId": 7,
+      "audioMap": {
+        "4:66": "https://verses.quran.com/Alafasy/mp3/004066.mp3",
+        "4:67": "https://verses.quran.com/Alafasy/mp3/004067.mp3",
+        "4:68": "https://verses.quran.com/Alafasy/mp3/004068.mp3",
+        "4:69": "https://verses.quran.com/Alafasy/mp3/004069.mp3",
+        "4:70": "https://verses.quran.com/Alafasy/mp3/004070.mp3",
+        "4:71": "https://verses.quran.com/Alafasy/mp3/004071.mp3",
+        "4:72": "https://verses.quran.com/Alafasy/mp3/004072.mp3",
+        "4:73": "https://verses.quran.com/Alafasy/mp3/004073.mp3",
+        "4:74": "https://verses.quran.com/Alafasy/mp3/004074.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -901,6 +977,14 @@
       "page": 90,
       "surahTitle": "An-Nisa",
       "surahAr": "النساء",
+      "reciterId": 7,
+      "audioMap": {
+        "4:75": "https://verses.quran.com/Alafasy/mp3/004075.mp3",
+        "4:76": "https://verses.quran.com/Alafasy/mp3/004076.mp3",
+        "4:77": "https://verses.quran.com/Alafasy/mp3/004077.mp3",
+        "4:78": "https://verses.quran.com/Alafasy/mp3/004078.mp3",
+        "4:79": "https://verses.quran.com/Alafasy/mp3/004079.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1013,6 +1097,16 @@
       "page": 91,
       "surahTitle": "An-Nisa",
       "surahAr": "النساء",
+      "reciterId": 7,
+      "audioMap": {
+        "4:80": "https://verses.quran.com/Alafasy/mp3/004080.mp3",
+        "4:81": "https://verses.quran.com/Alafasy/mp3/004081.mp3",
+        "4:82": "https://verses.quran.com/Alafasy/mp3/004082.mp3",
+        "4:83": "https://verses.quran.com/Alafasy/mp3/004083.mp3",
+        "4:84": "https://verses.quran.com/Alafasy/mp3/004084.mp3",
+        "4:85": "https://verses.quran.com/Alafasy/mp3/004085.mp3",
+        "4:86": "https://verses.quran.com/Alafasy/mp3/004086.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1125,6 +1219,14 @@
       "page": 92,
       "surahTitle": "An-Nisa",
       "surahAr": "النساء",
+      "reciterId": 7,
+      "audioMap": {
+        "4:87": "https://verses.quran.com/Alafasy/mp3/004087.mp3",
+        "4:88": "https://verses.quran.com/Alafasy/mp3/004088.mp3",
+        "4:89": "https://verses.quran.com/Alafasy/mp3/004089.mp3",
+        "4:90": "https://verses.quran.com/Alafasy/mp3/004090.mp3",
+        "4:91": "https://verses.quran.com/Alafasy/mp3/004091.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1237,6 +1339,12 @@
       "page": 93,
       "surahTitle": "An-Nisa",
       "surahAr": "النساء",
+      "reciterId": 7,
+      "audioMap": {
+        "4:92": "https://verses.quran.com/Alafasy/mp3/004092.mp3",
+        "4:93": "https://verses.quran.com/Alafasy/mp3/004093.mp3",
+        "4:94": "https://verses.quran.com/Alafasy/mp3/004094.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1349,6 +1457,16 @@
       "page": 94,
       "surahTitle": "An-Nisa",
       "surahAr": "النساء",
+      "reciterId": 7,
+      "audioMap": {
+        "4:95": "https://verses.quran.com/Alafasy/mp3/004095.mp3",
+        "4:96": "https://verses.quran.com/Alafasy/mp3/004096.mp3",
+        "4:97": "https://verses.quran.com/Alafasy/mp3/004097.mp3",
+        "4:98": "https://verses.quran.com/Alafasy/mp3/004098.mp3",
+        "4:99": "https://verses.quran.com/Alafasy/mp3/004099.mp3",
+        "4:100": "https://verses.quran.com/Alafasy/mp3/004100.mp3",
+        "4:101": "https://verses.quran.com/Alafasy/mp3/004101.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1461,6 +1579,13 @@
       "page": 95,
       "surahTitle": "An-Nisa",
       "surahAr": "النساء",
+      "reciterId": 7,
+      "audioMap": {
+        "4:102": "https://verses.quran.com/Alafasy/mp3/004102.mp3",
+        "4:103": "https://verses.quran.com/Alafasy/mp3/004103.mp3",
+        "4:104": "https://verses.quran.com/Alafasy/mp3/004104.mp3",
+        "4:105": "https://verses.quran.com/Alafasy/mp3/004105.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1573,6 +1698,17 @@
       "page": 96,
       "surahTitle": "An-Nisa",
       "surahAr": "النساء",
+      "reciterId": 7,
+      "audioMap": {
+        "4:106": "https://verses.quran.com/Alafasy/mp3/004106.mp3",
+        "4:107": "https://verses.quran.com/Alafasy/mp3/004107.mp3",
+        "4:108": "https://verses.quran.com/Alafasy/mp3/004108.mp3",
+        "4:109": "https://verses.quran.com/Alafasy/mp3/004109.mp3",
+        "4:110": "https://verses.quran.com/Alafasy/mp3/004110.mp3",
+        "4:111": "https://verses.quran.com/Alafasy/mp3/004111.mp3",
+        "4:112": "https://verses.quran.com/Alafasy/mp3/004112.mp3",
+        "4:113": "https://verses.quran.com/Alafasy/mp3/004113.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1685,6 +1821,17 @@
       "page": 97,
       "surahTitle": "An-Nisa",
       "surahAr": "النساء",
+      "reciterId": 7,
+      "audioMap": {
+        "4:114": "https://verses.quran.com/Alafasy/mp3/004114.mp3",
+        "4:115": "https://verses.quran.com/Alafasy/mp3/004115.mp3",
+        "4:116": "https://verses.quran.com/Alafasy/mp3/004116.mp3",
+        "4:117": "https://verses.quran.com/Alafasy/mp3/004117.mp3",
+        "4:118": "https://verses.quran.com/Alafasy/mp3/004118.mp3",
+        "4:119": "https://verses.quran.com/Alafasy/mp3/004119.mp3",
+        "4:120": "https://verses.quran.com/Alafasy/mp3/004120.mp3",
+        "4:121": "https://verses.quran.com/Alafasy/mp3/004121.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1797,6 +1944,15 @@
       "page": 98,
       "surahTitle": "An-Nisa",
       "surahAr": "النساء",
+      "reciterId": 7,
+      "audioMap": {
+        "4:122": "https://verses.quran.com/Alafasy/mp3/004122.mp3",
+        "4:123": "https://verses.quran.com/Alafasy/mp3/004123.mp3",
+        "4:124": "https://verses.quran.com/Alafasy/mp3/004124.mp3",
+        "4:125": "https://verses.quran.com/Alafasy/mp3/004125.mp3",
+        "4:126": "https://verses.quran.com/Alafasy/mp3/004126.mp3",
+        "4:127": "https://verses.quran.com/Alafasy/mp3/004127.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -1909,6 +2065,16 @@
       "page": 99,
       "surahTitle": "An-Nisa",
       "surahAr": "النساء",
+      "reciterId": 7,
+      "audioMap": {
+        "4:128": "https://verses.quran.com/Alafasy/mp3/004128.mp3",
+        "4:129": "https://verses.quran.com/Alafasy/mp3/004129.mp3",
+        "4:130": "https://verses.quran.com/Alafasy/mp3/004130.mp3",
+        "4:131": "https://verses.quran.com/Alafasy/mp3/004131.mp3",
+        "4:132": "https://verses.quran.com/Alafasy/mp3/004132.mp3",
+        "4:133": "https://verses.quran.com/Alafasy/mp3/004133.mp3",
+        "4:134": "https://verses.quran.com/Alafasy/mp3/004134.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -2021,6 +2187,15 @@
       "page": 100,
       "surahTitle": "An-Nisa",
       "surahAr": "النساء",
+      "reciterId": 7,
+      "audioMap": {
+        "4:135": "https://verses.quran.com/Alafasy/mp3/004135.mp3",
+        "4:136": "https://verses.quran.com/Alafasy/mp3/004136.mp3",
+        "4:137": "https://verses.quran.com/Alafasy/mp3/004137.mp3",
+        "4:138": "https://verses.quran.com/Alafasy/mp3/004138.mp3",
+        "4:139": "https://verses.quran.com/Alafasy/mp3/004139.mp3",
+        "4:140": "https://verses.quran.com/Alafasy/mp3/004140.mp3"
+      },
       "lines": [
         {
           "line": 1,
@@ -2133,6 +2308,16 @@
       "page": 101,
       "surahTitle": "An-Nisa",
       "surahAr": "النساء",
+      "reciterId": 7,
+      "audioMap": {
+        "4:141": "https://verses.quran.com/Alafasy/mp3/004141.mp3",
+        "4:142": "https://verses.quran.com/Alafasy/mp3/004142.mp3",
+        "4:143": "https://verses.quran.com/Alafasy/mp3/004143.mp3",
+        "4:144": "https://verses.quran.com/Alafasy/mp3/004144.mp3",
+        "4:145": "https://verses.quran.com/Alafasy/mp3/004145.mp3",
+        "4:146": "https://verses.quran.com/Alafasy/mp3/004146.mp3",
+        "4:147": "https://verses.quran.com/Alafasy/mp3/004147.mp3"
+      },
       "lines": [
         {
           "line": 1,
