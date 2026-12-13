@@ -7,8 +7,8 @@
   "scope": "/loveQuran/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#cfe9f7",
-  "theme_color": "#7cb342",
+  "background_color": "#F3ECE1",
+  "theme_color": "#071739",
   "icons": [
     {
       "src": "icon-192.png",
