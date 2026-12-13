@@ -411,22 +411,29 @@ const pad2 = n => String(n).padStart(2, '0');
 const pad3 = n => String(n).padStart(3, '0');
 const AVATAR_OPTIONS = ["👦", "👧", "🧕", "👳‍♂️", "🧔", "🧒", "🌟", "📖"];
 
+// 1. Normalisasi standar (Fathah berdiri -> Alif)
 function normalizeArabic(text) {
   return (text || '')
-    // Tangani penulisan Rasm Utsmani 'وٰ' (seperti الصلوٰة -> الصلاة -> الصلاه)
     .replace(/و\u0670/g, 'ا')
-    // Ubah Fathah berdiri (Alif Khanjariyah) menjadi Alif biasa 'ا'
     .replace(/\u0670/g, 'ا')
-    // Samakan semua variasi Alif
     .replace(/[إأآٱ]/g, 'ا')
     .replace(/ى/g, 'ي')
     .replace(/ؤ/g, 'و')
     .replace(/ئ/g, 'ي')
     .replace(/ة/g, 'ه')
-    // Hapus sisa harakat & tanda waqaf
     .replace(/[\u0610-\u061A\u064B-\u065F\u06D6-\u06ED\u0640]/g, '')
     .replace(/[^\u0621-\u064A\s]/g, '')
     .trim();
+}
+
+// 2. Rangka konsonan (hapus Alif di tengah/akhir kata agar الرحمن == الرحمان & العلمين == العالمين)
+function getConsonantSkeleton(normWord) {
+  if (!normWord || normWord.length <= 2) return normWord;
+  // Pertahankan huruf pertama (atau awalan 'ال'), lalu buang huruf 'ا' di sisa kata
+  if (normWord.startsWith('ال') && normWord.length > 3) {
+    return 'ال' + normWord.slice(2).replace(/ا/g, '');
+  }
+  return normWord[0] + normWord.slice(1).replace(/ا/g, '');
 }
 
 const app = {
@@ -814,13 +821,19 @@ const app = {
 
       for (const spoken of spokenWords) {
         if (ar.cursor >= ar.tokens.length) break;
-        const targetNorm = normalizeArabic(ar.tokens[ar.cursor].text);
 
-        if (
+        const targetNorm = normalizeArabic(ar.tokens[ar.cursor].text);
+        const spokenSkel = getConsonantSkeleton(spoken);
+        const targetSkel = getConsonantSkeleton(targetNorm);
+
+        const isMatch =
           spoken === targetNorm ||
+          spokenSkel === targetSkel ||
           (targetNorm.length >= 3 && spoken.includes(targetNorm)) ||
-          (spoken.length >= 3 && targetNorm.includes(spoken))
-        ) {
+          (spoken.length >= 3 && targetNorm.includes(spoken)) ||
+          (targetSkel.length >= 3 && spokenSkel.includes(targetSkel));
+
+        if (isMatch) {
           ar.tokens[ar.cursor].revealed = true;
           ar.cursor++;
           advanced = true;
