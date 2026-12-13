@@ -1,42 +1,50 @@
 {
   "id": 1,
   "name": "Al-Fatihah",
-  "ar": "سُورَةُ الْفَاتِحَةِ",
+  "ar": "سُورَةُ الفاتحة",
+  "reciterId": 7,
   "ayat": [
     {
       "n": 1,
-      "ar": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
-      "id": "Dengan nama Allah Yang Maha Pengasih lagi Maha Penyayang"
+      "ar": "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ",
+      "id": "Dengan nama Allah Yang Maha Pengasih, Maha Penyayang.",
+      "audio": "https://verses.quran.com/Alafasy/mp3/001001.mp3"
     },
     {
       "n": 2,
-      "ar": "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ",
-      "id": "Segala puji bagi Allah Tuhan seluruh alam"
+      "ar": "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ",
+      "id": "Segala puji bagi Allah, Tuhan seluruh alam,",
+      "audio": "https://verses.quran.com/Alafasy/mp3/001002.mp3"
     },
     {
       "n": 3,
-      "ar": "ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
-      "id": "Yang Maha Pengasih lagi Maha Penyayang"
+      "ar": "ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ",
+      "id": "Yang Maha Pengasih, Maha Penyayang,",
+      "audio": "https://verses.quran.com/Alafasy/mp3/001003.mp3"
     },
     {
       "n": 4,
-      "ar": "مَٰلِكِ يَوْمِ ٱلدِّينِ",
-      "id": "Pemilik hari pembalasan"
+      "ar": "مَـٰلِكِ يَوْمِ ٱلدِّينِ",
+      "id": "Pemilik hari pembalasan.",
+      "audio": "https://verses.quran.com/Alafasy/mp3/001004.mp3"
     },
     {
       "n": 5,
-      "ar": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
-      "id": "Hanya kepada Engkaulah kami menyembah dan hanya kepada Engkaulah kami mohon pertolongan"
+      "ar": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+      "id": "Hanya kepada Engkaulah kami menyembah dan hanya kepada Engkaulah kami mohon pertolongan.",
+      "audio": "https://verses.quran.com/Alafasy/mp3/001005.mp3"
     },
     {
       "n": 6,
-      "ar": "ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ",
-      "id": "Tunjukilah kami jalan yang lurus"
+      "ar": "ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ",
+      "id": "Tunjukilah kami jalan yang lurus,",
+      "audio": "https://verses.quran.com/Alafasy/mp3/001006.mp3"
     },
     {
       "n": 7,
-      "ar": "صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ",
-      "id": "Yaitu jalan orang-orang yang telah Engkau beri nikmat kepadanya bukan jalan mereka yang dimurkai dan bukan pula jalan mereka yang sesat"
+      "ar": "صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ",
+      "id": "(yaitu) jalan orang-orang yang telah Engkau beri nikmat kepadanya; bukan (jalan) mereka yang dimurkai, dan bukan (pula jalan) mereka yang sesat.",
+      "audio": "https://verses.quran.com/Alafasy/mp3/001007.mp3"
     }
   ]
 }
