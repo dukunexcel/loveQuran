@@ -203,7 +203,7 @@
       box-shadow: 0 4px 14px rgba(7, 23, 57, 0.22);
     }
 
-    /* VIEW HOME & FLOATING WHEEL PICKER JUZ */
+    /* VIEW HOME & LOCKED NEXT/PREV + BORDERLESS WHEEL PICKER JUZ */
     .monument-header { text-align: center; margin: 2px 0 12px; position: relative; }
     .monument-sign {
       display: inline-flex; align-items: center; gap: 6px;
@@ -214,73 +214,115 @@
       border: 1px solid rgba(200, 159, 132, 0.65);
       margin-bottom: 8px;
     }
-    .juz-row { display: flex; align-items: center; justify-content: center; gap: 18px; }
+    .juz-row {
+      display: grid;
+      grid-template-columns: 38px minmax(0, 1fr) 38px;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
     .juz-trigger-box {
       cursor: pointer;
-      padding: 2px 12px;
+      padding: 2px 6px;
       border-radius: 14px;
-      transition: background 0.15s;
+      min-width: 0;
+      text-align: center;
+      transition: opacity 0.15s;
     }
-    .juz-trigger-box:active { background: rgba(7, 23, 57, 0.06); }
-    .juz-title { font-size: 1.85rem; font-weight: 800; letter-spacing: -0.5px; color: var(--navy-deep); display: inline-flex; align-items: center; gap: 6px; }
+    .juz-trigger-box:active { opacity: 0.72; }
+    .juz-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--navy-deep);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      line-height: 1.15;
+    }
     .juz-caret { font-size: 0.78rem; color: var(--slate-blue); }
-    .surah-sub { font-size: 0.86rem; font-weight: 600; color: var(--slate-blue); margin-top: 1px; }
+    .surah-sub {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--slate-blue);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
+    /* WHEEL MELAYANG TANPA KOTAK — ELEGANT & MODERN */
     .juz-wheel-popover {
       position: absolute;
       left: 50%;
       top: calc(100% + 4px);
       transform: translateX(-50%);
-      width: min(300px, 88vw);
-      background: var(--surface);
-      border: 1.5px solid var(--navy-deep);
-      border-radius: 18px;
-      box-shadow: 0 14px 32px rgba(7, 23, 57, 0.22);
+      width: min(320px, 90vw);
       z-index: 30;
-      padding: 8px 10px 10px;
+      padding: 4px 0 8px;
+      pointer-events: auto;
     }
-    .juz-wheel-header {
+    .juz-wheel-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.76rem;
+      padding: 0 8px 4px;
+      font-size: 0.72rem;
       font-weight: 800;
+      letter-spacing: 0.6px;
       color: var(--slate-blue);
-      margin-bottom: 6px;
-      padding: 0 4px;
+      text-transform: uppercase;
     }
     .juz-wheel-apply {
       background: var(--navy-deep);
       color: #fff;
       border: none;
       border-radius: 99px;
-      padding: 3px 12px;
+      padding: 4px 13px;
       font-family: inherit;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 800;
       cursor: pointer;
+      box-shadow: 0 4px 12px rgba(7, 23, 57, 0.22);
+    }
+    .juz-wheel-wrap {
+      position: relative;
+      height: 168px;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.45) 22%, #000 42%, #000 58%, rgba(0,0,0,0.45) 78%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.45) 22%, #000 42%, #000 58%, rgba(0,0,0,0.45) 78%, transparent 100%);
+    }
+    .juz-wheel-line-top {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      top: 63px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(110, 62, 34, 0.45), transparent);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .juz-wheel-line-bottom {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      top: 105px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(110, 62, 34, 0.45), transparent);
+      pointer-events: none;
+      z-index: 2;
     }
     .juz-wheel-stage {
-      position: relative;
-      height: 150px;
+      height: 100%;
       overflow-y: auto;
       scroll-snap-type: y mandatory;
       -webkit-overflow-scrolling: touch;
-      padding: 54px 0;
-      border-radius: 12px;
-      background: var(--cream);
-      border: 1px solid var(--mist-gray);
+      scrollbar-width: none;
     }
     .juz-wheel-stage::-webkit-scrollbar { display: none; }
-    .juz-wheel-indicator {
-      position: sticky;
-      top: 54px;
-      height: 42px;
-      margin-top: -42px;
-      pointer-events: none;
-      border-top: 1.5px solid var(--terracotta);
-      border-bottom: 1.5px solid var(--terracotta);
-      background: rgba(227, 195, 157, 0.22);
+    .juz-wheel-spacer {
+      height: 63px;
+      flex-shrink: 0;
     }
     .juz-wheel-item {
       height: 42px;
@@ -289,22 +331,23 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      font-size: 0.92rem;
-      font-weight: 700;
+      font-size: 0.9rem;
+      font-weight: 600;
       color: var(--slate-blue);
       cursor: pointer;
-      transition: transform 0.14s, color 0.14s;
+      transition: transform 0.14s ease, color 0.14s ease, font-weight 0.14s ease;
+      padding: 0 12px;
     }
     .juz-wheel-item.selected {
       color: var(--navy-deep);
       font-weight: 800;
-      font-size: 1rem;
-      transform: scale(1.03);
+      font-size: 1.04rem;
+      transform: scale(1.04);
     }
     .juz-wheel-sub {
       font-size: 0.72rem;
-      opacity: 0.78;
-      max-width: 130px;
+      opacity: 0.75;
+      max-width: 150px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -741,15 +784,20 @@
           <button class="icon-btn" onclick="app.changeJuz(1)" title="Juz Berikutnya">›</button>
         </div>
 
-        <!-- FLOATING WHEEL PICKER JUZ (ALA ANDROID) -->
+        <!-- WHEEL JUZ MELAYANG TANPA KOTAK -->
         <div class="juz-wheel-popover hidden" id="juzWheelPopover" onclick="event.stopPropagation()">
-          <div class="juz-wheel-header">
-            <span>Pilih Juz</span>
+          <div class="juz-wheel-bar">
+            <span>Gulir Pilihan Juz</span>
             <button class="juz-wheel-apply" onclick="app.applyWheelJuz()">Pilih</button>
           </div>
-          <div class="juz-wheel-stage" id="juzWheelStage" onscroll="app.onJuzWheelScroll()">
-            <div class="juz-wheel-indicator"></div>
-            <div id="juzWheelItems"></div>
+          <div class="juz-wheel-wrap">
+            <div class="juz-wheel-line-top"></div>
+            <div class="juz-wheel-line-bottom"></div>
+            <div class="juz-wheel-stage" id="juzWheelStage" onscroll="app.onJuzWheelScroll()">
+              <div class="juz-wheel-spacer"></div>
+              <div id="juzWheelItems"></div>
+              <div class="juz-wheel-spacer"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -999,6 +1047,7 @@ const app = {
     juzMapCache: {},
     juzIndex: 0,
     wheelDraftIndex: 0,
+    wheelRafId: null,
     level: 1,
     gameMode: 'ayat',
 
@@ -1098,9 +1147,9 @@ const app = {
         this.requestWakeLock();
       }
     });
-    const reacquireOnGesture = () => {
+    const reacquireOnGesture = (event) => {
       if (!this.state.wakeLock) this.requestWakeLock();
-      this.closeJuzWheelIfOutside(null);
+      this.closeJuzWheelIfOutside(event);
     };
     document.addEventListener('pointerdown', reacquireOnGesture, { passive: true });
     document.addEventListener('touchstart', reacquireOnGesture, { passive: true });
@@ -1438,7 +1487,7 @@ const app = {
   },
 
   /* =========================================================
-     FLOATING WHEEL PICKER JUZ (ALA ANDROID)
+     BORDERLESS FLOATING WHEEL PICKER JUZ
      ========================================================= */
   toggleJuzWheel(event) {
     if (event) event.stopPropagation();
@@ -1461,17 +1510,26 @@ const app = {
     `).join('');
 
     pop.classList.remove('hidden');
-    const stage = document.getElementById('juzWheelStage');
-    stage.scrollTop = this.state.juzIndex * WHEEL_ITEM_HEIGHT;
+    requestAnimationFrame(() => {
+      const stage = document.getElementById('juzWheelStage');
+      if (stage) {
+        stage.scrollTop = this.state.juzIndex * WHEEL_ITEM_HEIGHT;
+      }
+    });
   },
 
   onJuzWheelScroll() {
-    const stage = document.getElementById('juzWheelStage');
-    if (!stage) return;
-    const idx = Math.max(0, Math.min(this.state.juzList.length - 1, Math.round(stage.scrollTop / WHEEL_ITEM_HEIGHT)));
-    this.state.wheelDraftIndex = idx;
-    const items = stage.querySelectorAll('.juz-wheel-item');
-    items.forEach((el, i) => el.classList.toggle('selected', i === idx));
+    if (this.state.wheelRafId) return;
+    this.state.wheelRafId = requestAnimationFrame(() => {
+      this.state.wheelRafId = null;
+      const stage = document.getElementById('juzWheelStage');
+      if (!stage) return;
+      const maxIdx = Math.max(0, this.state.juzList.length - 1);
+      const idx = Math.max(0, Math.min(maxIdx, Math.round(stage.scrollTop / WHEEL_ITEM_HEIGHT)));
+      this.state.wheelDraftIndex = idx;
+      const items = stage.querySelectorAll('.juz-wheel-item');
+      items.forEach((el, i) => el.classList.toggle('selected', i === idx));
+    });
   },
 
   selectWheelItem(idx) {
@@ -1480,7 +1538,11 @@ const app = {
     if (stage) {
       stage.scrollTo({ top: idx * WHEEL_ITEM_HEIGHT, behavior: 'smooth' });
     }
-    this.applyWheelJuz();
+    this.state.juzIndex = idx;
+    setTimeout(() => {
+      document.getElementById('juzWheelPopover').classList.add('hidden');
+      this.renderHome();
+    }, 140);
   },
 
   applyWheelJuz() {
