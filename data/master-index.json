@@ -1,0 +1,33 @@
+{
+  "juzList": [
+    {
+      "juz": 1,
+      "surahNum": 1,
+      "surahName": "Al-Fatihah — Al-Baqarah",
+      "surahAr": "الفاتحة - البقرة",
+      "startPage": 1,
+      "totalPages": 21
+    },
+    {
+      "juz": 2,
+      "surahNum": 2,
+      "surahName": "Al-Baqarah",
+      "surahAr": "البقرة",
+      "startPage": 22,
+      "totalPages": 20
+    },
+    {
+      "juz": 30,
+      "surahNum": 78,
+      "surahName": "An-Naba' — An-Nas",
+      "surahAr": "جزء عمّ",
+      "startPage": 582,
+      "totalPages": 23
+    }
+  ],
+  "surahList": [
+    { "id": 1, "name": "Al-Fatihah", "ar": "الفاتحة", "ayatCount": 7, "file": "001.json" },
+    { "id": 2, "name": "Al-Baqarah", "ar": "البقرة", "ayatCount": 286, "file": "002.json" },
+    { "id": 114, "name": "An-Nas", "ar": "الناس", "ayatCount": 6, "file": "114.json" }
+  ]
+}
