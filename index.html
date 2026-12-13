@@ -61,7 +61,7 @@
     .circle-btn {
       width: 46px; height: 46px; border-radius: 50%; background: #fff; border: none;
       border-bottom: 4px solid #d5dfe5; display: inline-flex; align-items: center; justify-content: center;
-      font-size: 1.2rem; font-weight: 700; color: var(--text-dark); cursor: pointer; flex-shrink: 0;
+      font-size: 1.25rem; font-weight: 700; color: var(--text-dark); cursor: pointer; flex-shrink: 0;
     }
     .circle-btn:active { transform: translateY(3px); border-bottom-width: 1px; }
 
@@ -132,9 +132,7 @@
     .page-tile.current-new .pt-hal { color: rgba(255,255,255,0.92); }
     .total-stars-pill { background: #fff; border-bottom: 4px solid #d5dfe5; padding: 7px 20px; border-radius: 99px; display: inline-flex; align-items: center; gap: 8px; font-size: 1.2rem; font-weight: 700; }
 
-    /* =========================================================
-       LEMBARAN MUSHAF MADINAH 15 BARIS PRESISI
-       ========================================================= */
+    /* MUSHAF MADINAH 15 BARIS */
     .arena-header { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; }
     .arena-title-center { text-align: center; flex: 1; line-height: 1.15; }
     .arena-surah-hal { font-size: 1rem; font-weight: 700; }
@@ -145,61 +143,18 @@
     .mini-coin-pill { background: #fff; border-bottom: 3px solid #d5dfe5; padding: 4px 12px; border-radius: 99px; font-size: 0.95rem; font-weight: 700; }
 
     .mushaf-15-frame {
-      background: var(--mushaf-bg);
-      border: 2px solid #dfd6c1;
-      border-radius: 20px;
-      padding: 10px 12px;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
-      flex: 1;
-      max-height: 49vh;
-      overflow-y: auto;
-      margin-bottom: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
+      background: var(--mushaf-bg); border: 2px solid #dfd6c1; border-radius: 20px; padding: 10px 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08); flex: 1; max-height: 49vh; overflow-y: auto;
+      margin-bottom: 10px; display: flex; flex-direction: column; gap: 2px;
     }
-
-    /* Setiap baris dari 1 s.d. 15 memiliki tinggi konsisten & garis pembatas halus */
     .mushaf-line-row {
-      min-height: 44px;
-      border-bottom: 1px solid #ede7d5;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      direction: rtl;
-      padding: 2px 4px;
-      font-size: 1.62rem;
-      line-height: 1.85;
-      text-align: justify;
+      min-height: 44px; border-bottom: 1px solid #ede7d5; display: flex; align-items: center;
+      justify-content: space-between; direction: rtl; padding: 2px 4px; font-size: 1.62rem; line-height: 1.85;
     }
     .mushaf-line-row:last-child { border-bottom: none; }
-
-    /* Baris Header Surah & Bismillah di dalam 15 Baris */
-    .mushaf-line-header {
-      background: linear-gradient(90deg, #e8f5e9, #c8e6c9, #e8f5e9);
-      border: 1.5px solid #81c784;
-      border-radius: 10px;
-      justify-content: center;
-      font-weight: 700;
-      color: #2e7d32;
-      font-size: 1.45rem;
-    }
-    .mushaf-line-bismillah {
-      justify-content: center;
-      color: var(--text-dark);
-      font-size: 1.45rem;
-    }
-
-    /* Mode Susun Arti per Halaman */
-    .mushaf-15-frame.arti-mode .mushaf-line-row {
-      direction: ltr;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.02rem;
-      line-height: 1.7;
-      justify-content: flex-start;
-      flex-wrap: wrap;
-      gap: 4px;
-    }
+    .mushaf-line-header { background: linear-gradient(90deg, #e8f5e9, #c8e6c9, #e8f5e9); border: 1.5px solid #81c784; border-radius: 10px; justify-content: center; font-weight: 700; color: #2e7d32; font-size: 1.45rem; }
+    .mushaf-line-bismillah { justify-content: center; color: var(--text-dark); font-size: 1.45rem; }
+    .mushaf-15-frame.arti-mode .mushaf-line-row { direction: ltr; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.02rem; line-height: 1.7; justify-content: flex-start; flex-wrap: wrap; gap: 4px; }
 
     .m-word { display: inline-block; padding: 0 4px; border-radius: 7px; transition: all 0.15s; }
     .m-word.ghost { color: var(--ghost-text); }
@@ -208,14 +163,8 @@
     .m-word.active-cursor.ghost { color: #9c7400; }
     .m-word.active-cursor.blind { color: transparent; min-width: 48px; }
     .m-word.revealed { color: var(--text-dark) !important; border-bottom: none; animation: popIn 0.2s ease-out; }
+    .ayah-end-mark { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--lime-btn); color: #fff; font-size: 0.85rem; margin: 0 3px; }
 
-    .ayah-end-mark {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 26px; height: 26px; border-radius: 50%;
-      background: var(--lime-btn); color: #fff; font-size: 0.85rem; margin: 0 3px;
-    }
-
-    /* DOCK KEPINGAN BAWAH */
     .bottom-dock { background: #eef5e8; border-radius: 22px 22px 16px 16px; padding: 10px 10px 14px; }
     .dock-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; padding: 0 4px; }
     .dock-hint-text { font-size: 0.94rem; font-weight: 700; }
@@ -225,7 +174,7 @@
     .tiles-grid.ltr-grid { direction: ltr; }
     .word-tile {
       background: var(--tile-bg); border: 1.5px solid #e6d5c3; border-bottom: 5px solid var(--tile-shadow);
-      border-radius: 14px; padding: 6px 4px; font-size: 1.6rem; color: var(--text-dark);
+      border-radius: 14px; padding: 6px 6px; font-size: 1.6rem; color: var(--text-dark);
       text-align: center; cursor: pointer; display: flex; align-items: center; justify-content: center; min-height: 54px;
     }
     .tiles-grid.ltr-grid .word-tile { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.94rem; font-weight: 700; }
@@ -239,7 +188,7 @@
     .matrix-seq-box { background: #eef5e8; border: 2px solid #c5d8b2; border-radius: 12px; padding: 5px 2px; text-align: center; }
     .m-seq-num { font-size: 0.92rem; font-weight: 700; color: var(--lime-shadow); display: block; }
     .m-hal-num { font-size: 0.72rem; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; color: var(--text-muted); display: block; }
-    .matrix-cell { font-size: 1.4rem; line-height: 1.8; padding: 6px 8px; border-radius: 12px; text-align: right; min-height: 50px; display: flex; align-items: center; justify-content: flex-end; }
+    .matrix-cell { font-size: 1.38rem; line-height: 1.8; padding: 6px 8px; border-radius: 12px; text-align: right; min-height: 50px; display: flex; align-items: center; justify-content: flex-end; }
     .matrix-cell.filled { background: #f5f9fc; }
     .matrix-cell.blank-slot { border: 2.5px dashed #b0c4de; background: #fff; cursor: pointer; color: var(--text-muted); font-family: 'Fredoka', sans-serif; font-size: 0.88rem; justify-content: center; }
     .matrix-cell.blank-slot.selected-slot { border-color: var(--orange-card); background: #fff8e1; color: #e65100; }
@@ -300,12 +249,12 @@
     </div>
 
     <div id="homeContentArea">
-      <div class="prompt-banner">Pilih Juz yang kamu mau di sini 👇</div>
+      <div class="prompt-banner">Pilih Juz dengan tombol kiri & kanan 👇</div>
 
       <div class="juz-selector">
-        <button class="circle-btn" onclick="app.changeJuz(-1)">‹</button>
+        <button class="circle-btn" onclick="app.changeJuz(-1)" title="Juz Sebelumnya">‹</button>
         <div class="juz-title" id="homeJuzTitle">Juz -</div>
-        <button class="circle-btn" onclick="app.changeJuz(1)">›</button>
+        <button class="circle-btn" onclick="app.changeJuz(1)" title="Juz Berikutnya">›</button>
       </div>
       <div class="surah-subtitle" id="homeSurahSubtitle">-</div>
 
@@ -386,16 +335,20 @@
     </div>
   </section>
 
-  <!-- VIEW 3: SAMBUNG HALAMAN -->
+  <!-- VIEW 3: SAMBUNG HALAMAN (DIPERBAIKI AGAR TIDAK NULL) -->
   <section id="view-sambung" class="hidden" style="flex:1;display:flex;flex-direction:column;">
     <div class="arena-header">
       <button class="circle-btn" onclick="app.showView('home')">✕</button>
+      <button class="circle-btn" onclick="app.stepSambungJuz(-1)" title="Juz Sebelumnya">‹</button>
       <div class="arena-title-center">
         <div class="arena-surah-hal" id="sambungHeaderTitle">Sambung Halaman</div>
         <div class="arena-surah-ar arabic" id="sambungHeaderAr">-</div>
       </div>
+      <button class="circle-btn" onclick="app.stepSambungJuz(1)" title="Juz Berikutnya">›</button>
       <button class="btn-reset-pill" style="padding:7px 12px;" onclick="app.resetSambungHalaman()">↻ Reset</button>
     </div>
+
+    <div id="sambungErrorArea" class="hidden"></div>
 
     <div id="sambungBodyArea" style="flex:1;display:flex;flex-direction:column;">
       <div class="matrix-header">
@@ -416,11 +369,8 @@
 </main>
 
 <script>
-const ARABIC_NUMS = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
-const toArabicNum = n => String(n).split('').map(d => ARABIC_NUMS[d]).join('');
 const pad2 = n => String(n).padStart(2, '0');
 const pad3 = n => String(n).padStart(3, '0');
-
 const AVATAR_OPTIONS = ["👦", "👧", "🧕", "👳‍♂️", "🧔", "🧒", "🌟", "📖"];
 
 const app = {
@@ -430,11 +380,11 @@ const app = {
     selectedAvatar: AVATAR_OPTIONS[0],
 
     juzList: [],
-    surahCache: {},   // Cache JSON surah yang sudah pernah di-fetch
-    juzMapCache: {},  // Cache JSON juz-map yang sudah pernah di-fetch
+    surahCache: {},
+    juzMapCache: {},
     juzIndex: 0,
     level: 1,
-    gameMode: 'ayat', // 'ayat' | 'arti'
+    gameMode: 'ayat',
     soundOn: true,
 
     arena: null,
@@ -543,11 +493,11 @@ const app = {
   },
 
   /* =========================================================
-     FETCH DATA JSON SESUAI STRUKTUR FOLDER ANDA
+     FETCH JSON (ANTI-CACHE)
      ========================================================= */
   async fetchMasterIndex() {
     try {
-      const res = await fetch('data/master-index.json');
+      const res = await fetch(`data/master-index.json?v=${Date.now()}`, { cache: 'no-store' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const data = await res.json();
       this.state.juzList = data.juzList || [];
@@ -559,7 +509,7 @@ const app = {
   async getJuzMap(juzNum) {
     const key = pad2(juzNum);
     if (this.state.juzMapCache[key]) return this.state.juzMapCache[key];
-    const res = await fetch(`data/juz-map/juz-${key}.json`);
+    const res = await fetch(`data/juz-map/juz-${key}.json?v=${Date.now()}`, { cache: 'no-store' });
     if (!res.ok) throw new Error(`File data/juz-map/juz-${key}.json belum tersedia`);
     const json = await res.json();
     this.state.juzMapCache[key] = json;
@@ -569,7 +519,7 @@ const app = {
   async getSurahData(surahNum) {
     const key = pad3(surahNum);
     if (this.state.surahCache[key]) return this.state.surahCache[key];
-    const res = await fetch(`data/surah/${key}.json`);
+    const res = await fetch(`data/surah/${key}.json?v=${Date.now()}`, { cache: 'no-store' });
     if (!res.ok) throw new Error(`File data/surah/${key}.json belum tersedia`);
     const json = await res.json();
     this.state.surahCache[key] = json;
@@ -677,7 +627,7 @@ const app = {
   },
 
   /* =========================================================
-     ARENA MUSHAF MADINAH 15 BARIS (juz-map + surah)
+     ARENA MUSHAF MADINAH 15 BARIS
      ========================================================= */
   async openPageArena(seqNum, pageNum) {
     const juzObj = this.state.juzList[this.state.juzIndex];
@@ -699,7 +649,6 @@ const app = {
       let renderedLines = [];
 
       if (this.state.gameMode === 'ayat') {
-        // MODE 1: SUSUN AYAT MUSHAF MADINAH 15 BARIS PRESISI
         renderedLines = pageEntry.lines.map(ln => {
           if (ln.type === 'header' || ln.type === 'bismillah') {
             return { line: ln.line, type: ln.type, text: ln.text, wordIndices: [] };
@@ -707,7 +656,6 @@ const app = {
           const rawWords = (ln.text || '').trim().split(/\s+/).filter(Boolean);
           const wordIndices = [];
           rawWords.forEach(w => {
-            // Deteksi tanda akhir ayat (misal ۝١٤٦) agar tetap tampil sebagai ornamen nomor ayat
             if (w.startsWith('۝')) {
               wordIndices.push({ isOrnament: true, text: w });
             } else {
@@ -719,7 +667,6 @@ const app = {
           return { line: ln.line, type: 'text', wordIndices };
         });
       } else {
-        // MODE 2: SUSUN ARTI (Mengambil terjemahan dari data/surah/XXX.json berdasarkan ayat yang ada di halaman ini)
         const ayatRefs = [];
         pageEntry.lines.forEach(ln => {
           if (ln.s && ln.a && !ayatRefs.some(r => r.s === ln.s && r.a === ln.a)) {
@@ -744,12 +691,7 @@ const app = {
         }
       }
 
-      this.state.arena = {
-        seqNum, pageNum, juzObj,
-        renderedLines, tokens,
-        cursor: 0, hearts: 5, hints: 3
-      };
-
+      this.state.arena = { seqNum, pageNum, juzObj, renderedLines, tokens, cursor: 0, hearts: 5, hints: 3 };
       this.restoreDock();
       this.renderArena();
     } catch (err) {
@@ -805,24 +747,16 @@ const app = {
     const frame = document.getElementById('mushafCard');
     frame.classList.toggle('arti-mode', isArti);
 
-    // Render presisi 15 baris Mushaf Madinah
     frame.innerHTML = ar.renderedLines.map(ln => {
-      if (ln.type === 'header') {
-        return `<div class="mushaf-line-row mushaf-line-header arabic">${ln.text}</div>`;
-      }
-      if (ln.type === 'bismillah') {
-        return `<div class="mushaf-line-row mushaf-line-bismillah arabic">${ln.text}</div>`;
-      }
+      if (ln.type === 'header') return `<div class="mushaf-line-row mushaf-line-header arabic">${ln.text}</div>`;
+      if (ln.type === 'bismillah') return `<div class="mushaf-line-row mushaf-line-bismillah arabic">${ln.text}</div>`;
 
       const wordsHtml = ln.wordIndices.map(item => {
-        if (item.isOrnament) {
-          return `<span class="ayah-end-mark">${item.text.replace('۝', '')}</span>`;
-        }
+        if (item.isOrnament) return `<span class="ayah-end-mark">${item.text.replace('۝', '')}</span>`;
         const tok = ar.tokens[item.tokenIdx];
         let cls = `m-word ${hideStyle} `;
         if (tok.revealed) cls += 'revealed';
         else if (item.tokenIdx === ar.cursor) cls += 'active-cursor';
-
         return `<span id="aw-${item.tokenIdx}" class="${cls}">${tok.text}</span>`;
       }).join(' ');
 
@@ -873,7 +807,6 @@ const app = {
       return;
     }
 
-    // Pilihan jawaban menyusut habis seiring kata yang tersisa
     const remaining = ar.tokens.slice(ar.cursor);
     const uniqueChoices = [];
     for (const tok of remaining) {
@@ -913,8 +846,13 @@ const app = {
   },
 
   /* =========================================================
-     SAMBUNG HALAMAN (data/sambung-halaman/sh-juz-XX.json)
+     SAMBUNG HALAMAN (SUDAH BEBAS BUG NULL)
      ========================================================= */
+  stepSambungJuz(delta) {
+    this.changeJuz(delta);
+    this.openSambungHalaman();
+  },
+
   async openSambungHalaman() {
     const juzObj = this.state.juzList[this.state.juzIndex];
     if (!juzObj) return;
@@ -924,21 +862,34 @@ const app = {
     document.getElementById('sambungHeaderTitle').textContent = `Sambung Halaman • Juz ${juzObj.juz}`;
     document.getElementById('sambungHeaderAr').textContent = juzObj.surahAr;
 
+    const errBox = document.getElementById('sambungErrorArea');
+    const bodyBox = document.getElementById('sambungBodyArea');
+
     try {
-      const res = await fetch(`data/sambung-halaman/sh-juz-${key}.json`);
+      const res = await fetch(`data/sambung-halaman/sh-juz-${key}.json?v=${Date.now()}`, { cache: 'no-store' });
       if (!res.ok) throw new Error(`File data/sambung-halaman/sh-juz-${key}.json belum tersedia`);
       const data = await res.json();
 
-      const rows = (data.rows || []).map((r, idx) => ({
+      if (!data.rows || data.rows.length === 0) {
+        throw new Error(`Array "rows" pada sh-juz-${key}.json masih kosong`);
+      }
+
+      const rows = data.rows.map((r, idx) => ({
         p: r.p, awal: r.awal, akhir: r.akhir,
         hideSide: idx % 2 === 0 ? 'akhir' : 'awal',
         solved: false
       }));
 
+      // Tampilkan kembali bodyBox dan sembunyikan errBox
+      errBox.classList.add('hidden');
+      bodyBox.classList.remove('hidden');
+
       this.state.sambung = { juzObj, rows, selectedRowIdx: 0 };
       this.renderSambungHalaman();
     } catch (err) {
-      document.getElementById('sambungBodyArea').innerHTML = `
+      bodyBox.classList.add('hidden');
+      errBox.classList.remove('hidden');
+      errBox.innerHTML = `
         <div class="json-notice">
           <h3 style="color:var(--red-reset);margin-bottom:6px;">File Sambung Halaman Belum Tersedia</h3>
           <p style="font-size:0.88rem;font-family:'Plus Jakarta Sans',sans-serif;color:var(--text-muted);">${err.message}</p>
