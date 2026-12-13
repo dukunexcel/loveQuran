@@ -4,14 +4,29 @@
   "ar": "سُورَةُ الْبَقَرَةِ",
   "ayat": [
     {
-      "n": 146,
-      "ar": "ٱلَّذِينَ ءَاتَيْنَٰهُمُ ٱلْكِتَٰبَ يَعْرِفُونَهُۥ كَمَا يَعْرِفُونَ أَبْنَآءَهُمْ ۖ وَإِنَّ فَرِيقًا مِّنْهُمْ لَيَكْتُمُونَ ٱلْحَقَّ وَهُمْ يَعْلَمُونَ",
-      "id": "Orang-orang yang telah Kami beri Kitab mengenalnya seperti mereka mengenal anak-anaknya sendiri dan sesungguhnya sebagian di antara mereka menyembunyikan kebenaran padahal mereka mengetahui"
+      "n": 1,
+      "ar": "الٓمٓ",
+      "id": "Alif Lam Mim"
     },
     {
-      "n": 147,
-      "ar": "ٱلْحَقُّ مِن رَّبِّكَ ۖ فَلَا تَكُونَنَّ مِنَ ٱلْمُمْتَرِينَ",
-      "id": "Kebenaran itu dari Tuhanmu maka janganlah sekali-kali engkau termasuk orang-orang yang ragu"
+      "n": 2,
+      "ar": "ذَٰلِكَ ٱلْكِتَٰبُ لَا رَيْبَ ۛ فِيهِ ۛ هُدًى لِّلْمُتَّقِينَ",
+      "id": "Kitab Al-Quran ini tidak ada keraguan padanya petunjuk bagi mereka yang bertakwa"
+    },
+    {
+      "n": 3,
+      "ar": "ٱلَّذِينَ يُؤْمِنُونَ بِٱلْغَيْبِ وَيُقِيمُونَ ٱلصَّلَوٰةَ وَمِمَّا رَزَقْنَٰهُمْ يُنفِقُونَ",
+      "id": "Yaitu mereka yang beriman kepada yang gaib melaksanakan salat dan menginfakkan sebagian rezeki yang Kami berikan kepada mereka"
+    },
+    {
+      "n": 4,
+      "ar": "وَٱلَّذِينَ يُؤْمِنُونَ بِمَآ أُنزِلَ إِلَيْكَ وَمَآ أُنزِلَ مِن قَبْلِكَ وَبِٱلْءَاخِرَةِ هُمْ يُوقِنُونَ",
+      "id": "Dan mereka yang beriman kepada Al-Quran yang diturunkan kepadamu dan kitab-kitab yang telah diturunkan sebelum engkau serta mereka yakin akan adanya akhirat"
+    },
+    {
+      "n": 5,
+      "ar": "أُو۟لَٰٓئِكَ عَلَىٰ هُدًى مِّن رَّبِّهِمْ ۖ وَأُو۟لَٰٓئِكَ هُمُ ٱلْمُفْلِحُونَ",
+      "id": "Merekalah yang mendapat petunjuk dari Tuhannya dan mereka itulah orang-orang yang beruntung"
     }
   ]
 }
