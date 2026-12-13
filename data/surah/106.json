@@ -1,0 +1,32 @@
+{
+  "id": 106,
+  "name": "Quraysh",
+  "ar": "سُورَةُ قريش",
+  "reciterId": 7,
+  "ayat": [
+    {
+      "n": 1,
+      "ar": " لِإِيلَـٰفِ قُرَيْشٍ",
+      "id": "Karena kebiasaan orang-orang Quraisy,",
+      "audio": "https://verses.quran.com/Alafasy/mp3/106001.mp3"
+    },
+    {
+      "n": 2,
+      "ar": "إِۦلَـٰفِهِمْ رِحْلَةَ ٱلشِّتَآءِ وَٱلصَّيْفِ",
+      "id": "(yaitu) kebiasaan mereka bepergian pada musim dingin dan musim panas.",
+      "audio": "https://verses.quran.com/Alafasy/mp3/106002.mp3"
+    },
+    {
+      "n": 3,
+      "ar": "فَلْيَعْبُدُوا۟ رَبَّ هَـٰذَا ٱلْبَيْتِ",
+      "id": "Maka hendaklah mereka menyembah Tuhan (pemilik) rumah ini (Ka'bah),",
+      "audio": "https://verses.quran.com/Alafasy/mp3/106003.mp3"
+    },
+    {
+      "n": 4,
+      "ar": "ٱلَّذِىٓ أَطْعَمَهُم مِّن جُوعٍ وَءَامَنَهُم مِّنْ خَوْفٍۭ",
+      "id": "yang telah memberi makanan kepada mereka untuk menghilangkan lapar dan mengamankan mereka dari rasa ketakutan.",
+      "audio": "https://verses.quran.com/Alafasy/mp3/106004.mp3"
+    }
+  ]
+}

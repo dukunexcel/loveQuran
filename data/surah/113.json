@@ -1,0 +1,38 @@
+{
+  "id": 113,
+  "name": "Al-Falaq",
+  "ar": "سُورَةُ الفلق",
+  "reciterId": 7,
+  "ayat": [
+    {
+      "n": 1,
+      "ar": " قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ",
+      "id": "Katakanlah, \"Aku berlindung kepada Tuhan yang menguasai subuh (fajar),",
+      "audio": "https://verses.quran.com/Alafasy/mp3/113001.mp3"
+    },
+    {
+      "n": 2,
+      "ar": "مِن شَرِّ مَا خَلَقَ",
+      "id": "dari kejahatan (makhluk yang) Dia ciptakan,",
+      "audio": "https://verses.quran.com/Alafasy/mp3/113002.mp3"
+    },
+    {
+      "n": 3,
+      "ar": "وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ",
+      "id": "dan dari kejahatan malam apabila telah gelap gulita,",
+      "audio": "https://verses.quran.com/Alafasy/mp3/113003.mp3"
+    },
+    {
+      "n": 4,
+      "ar": "وَمِن شَرِّ ٱلنَّفَّـٰثَـٰتِ فِى ٱلْعُقَدِ",
+      "id": "dan dari kejahatan (perempuan-perempuan) penyihir yang meniup pada buhul-buhul (talinya),",
+      "audio": "https://verses.quran.com/Alafasy/mp3/113004.mp3"
+    },
+    {
+      "n": 5,
+      "ar": "وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+      "id": "dan dari kejahatan orang yang dengki apabila dia dengki.\"",
+      "audio": "https://verses.quran.com/Alafasy/mp3/113005.mp3"
+    }
+  ]
+}

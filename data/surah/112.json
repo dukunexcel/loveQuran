@@ -1,12 +1,32 @@
 {
   "id": 112,
   "name": "Al-Ikhlas",
-  "ar": "سُورَةُ الْإِخْلَاصِ",
-  "bismillah": true,
+  "ar": "سُورَةُ الإخلاص",
+  "reciterId": 7,
   "ayat": [
-    { "n": 1, "t": "قُلْ هُوَ ٱللَّهُ أَحَدٌ" },
-    { "n": 2, "t": "ٱللَّهُ ٱلصَّمَدُ" },
-    { "n": 3, "t": "لَمْ يَلِدْ وَلَمْ يُولَدْ" },
-    { "n": 4, "t": "وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ" }
+    {
+      "n": 1,
+      "ar": " قُلْ هُوَ ٱللَّهُ أَحَدٌ",
+      "id": "Katakanlah (Muhammad), \"Dialah Allah, Yang Maha Esa.",
+      "audio": "https://verses.quran.com/Alafasy/mp3/112001.mp3"
+    },
+    {
+      "n": 2,
+      "ar": "ٱللَّهُ ٱلصَّمَدُ",
+      "id": "Allah tempat meminta segala sesuatu.",
+      "audio": "https://verses.quran.com/Alafasy/mp3/112002.mp3"
+    },
+    {
+      "n": 3,
+      "ar": "لَمْ يَلِدْ وَلَمْ يُولَدْ",
+      "id": "(Allah) tidak beranak dan tidak pula diperanakkan.",
+      "audio": "https://verses.quran.com/Alafasy/mp3/112003.mp3"
+    },
+    {
+      "n": 4,
+      "ar": "وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ",
+      "id": "Dan tidak ada sesuatu yang setara dengan Dia.\"",
+      "audio": "https://verses.quran.com/Alafasy/mp3/112004.mp3"
+    }
   ]
 }

@@ -1,0 +1,26 @@
+{
+  "id": 103,
+  "name": "Al-'Asr",
+  "ar": "سُورَةُ العصر",
+  "reciterId": 7,
+  "ayat": [
+    {
+      "n": 1,
+      "ar": " وَٱلْعَصْرِ",
+      "id": "Demi masa.",
+      "audio": "https://verses.quran.com/Alafasy/mp3/103001.mp3"
+    },
+    {
+      "n": 2,
+      "ar": "إِنَّ ٱلْإِنسَـٰنَ لَفِى خُسْرٍ",
+      "id": "Sungguh, manusia berada dalam kerugian,",
+      "audio": "https://verses.quran.com/Alafasy/mp3/103002.mp3"
+    },
+    {
+      "n": 3,
+      "ar": "إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ",
+      "id": "kecuali orang-orang yang beriman dan mengerjakan kebajikan serta saling menasihati untuk kebenaran dan saling menasihati untuk kesabaran.",
+      "audio": "https://verses.quran.com/Alafasy/mp3/103003.mp3"
+    }
+  ]
+}

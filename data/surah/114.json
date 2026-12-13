@@ -1,0 +1,44 @@
+{
+  "id": 114,
+  "name": "An-Nas",
+  "ar": "سُورَةُ الناس",
+  "reciterId": 7,
+  "ayat": [
+    {
+      "n": 1,
+      "ar": " قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ",
+      "id": "Katakanlah, \"Aku berlindung kepada Tuhannya manusia,",
+      "audio": "https://verses.quran.com/Alafasy/mp3/114001.mp3"
+    },
+    {
+      "n": 2,
+      "ar": "مَلِكِ ٱلنَّاسِ",
+      "id": "Raja manusia,",
+      "audio": "https://verses.quran.com/Alafasy/mp3/114002.mp3"
+    },
+    {
+      "n": 3,
+      "ar": "إِلَـٰهِ ٱلنَّاسِ",
+      "id": "sembahan manusia,",
+      "audio": "https://verses.quran.com/Alafasy/mp3/114003.mp3"
+    },
+    {
+      "n": 4,
+      "ar": "مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ",
+      "id": "dari kejahatan (bisikan) setan yang bersembunyi,",
+      "audio": "https://verses.quran.com/Alafasy/mp3/114004.mp3"
+    },
+    {
+      "n": 5,
+      "ar": "ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ",
+      "id": "yang membisikkan (kejahatan) ke dalam dada manusia,",
+      "audio": "https://verses.quran.com/Alafasy/mp3/114005.mp3"
+    },
+    {
+      "n": 6,
+      "ar": "مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ",
+      "id": "dari (golongan) jin dan manusia.\"",
+      "audio": "https://verses.quran.com/Alafasy/mp3/114006.mp3"
+    }
+  ]
+}

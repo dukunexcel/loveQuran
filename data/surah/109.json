@@ -1,0 +1,44 @@
+{
+  "id": 109,
+  "name": "Al-Kafirun",
+  "ar": "سُورَةُ الكافرون",
+  "reciterId": 7,
+  "ayat": [
+    {
+      "n": 1,
+      "ar": " قُلْ يَـٰٓأَيُّهَا ٱلْكَـٰفِرُونَ",
+      "id": "Katakanlah (Muhammad), \"Wahai orang-orang kafir!",
+      "audio": "https://verses.quran.com/Alafasy/mp3/109001.mp3"
+    },
+    {
+      "n": 2,
+      "ar": "لَآ أَعْبُدُ مَا تَعْبُدُونَ",
+      "id": "aku tidak akan menyembah apa yang kamu sembah,",
+      "audio": "https://verses.quran.com/Alafasy/mp3/109002.mp3"
+    },
+    {
+      "n": 3,
+      "ar": "وَلَآ أَنتُمْ عَـٰبِدُونَ مَآ أَعْبُدُ",
+      "id": "dan kamu bukan penyembah apa yang aku sembah,",
+      "audio": "https://verses.quran.com/Alafasy/mp3/109003.mp3"
+    },
+    {
+      "n": 4,
+      "ar": "وَلَآ أَنَا۠ عَابِدٌ مَّا عَبَدتُّمْ",
+      "id": "dan aku tidak pernah menjadi penyembah apa yang kamu sembah,",
+      "audio": "https://verses.quran.com/Alafasy/mp3/109004.mp3"
+    },
+    {
+      "n": 5,
+      "ar": "وَلَآ أَنتُمْ عَـٰبِدُونَ مَآ أَعْبُدُ",
+      "id": "dan kamu tidak pernah (pula) menjadi penyembah apa yang aku sembah.",
+      "audio": "https://verses.quran.com/Alafasy/mp3/109005.mp3"
+    },
+    {
+      "n": 6,
+      "ar": "لَكُمْ دِينُكُمْ وَلِىَ دِينِ",
+      "id": "Untukmu agamamu, dan untukku agamaku.\"",
+      "audio": "https://verses.quran.com/Alafasy/mp3/109006.mp3"
+    }
+  ]
+}
