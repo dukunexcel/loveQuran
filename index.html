@@ -6,13 +6,13 @@
   <meta name="theme-color" content="#071739" />
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="icon-192.png" />
-  <title>Tahfidz MH — Langgar Betengan</title>
+  <title>Play Tahfidh — BUQ Betengan</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      /* PALET LANGGAR BETENGAN (WARM) */
+      /* PALET BUQ BETENGAN (WARM) */
       --cream: #F3ECE1;
       --surface: #FAF6F0;
       --terracotta: #C89F84;
@@ -611,7 +611,7 @@
 
     <div id="homeContentArea">
       <div class="monument-header">
-        <div class="monument-sign">🕌 LANGGAR BETENGAN</div>
+        <div class="monument-sign">🕌 BUQ BETENGAN</div>
         <div class="juz-row">
           <button class="icon-btn" onclick="app.changeJuz(-1)" title="Juz Sebelumnya">‹</button>
           <div>
@@ -713,7 +713,7 @@
       <button class="icon-btn" onclick="app.showView('home')">✕</button>
       <button class="icon-btn" onclick="app.stepSambungJuz(-1)" title="Juz Sebelumnya">‹</button>
       <div class="arena-title-center">
-        <div class="arena-surah-hal" id="sambungHeaderTitle">Nadhom Sambung Halaman</div>
+        <div class="arena-surah-hal" id="sambungHeaderTitle">Ayat Sambung Halaman</div>
         <div class="arena-surah-ar arabic" id="sambungHeaderAr">-</div>
       </div>
       <button class="icon-btn" onclick="app.stepSambungJuz(1)" title="Juz Berikutnya">›</button>
@@ -725,17 +725,17 @@
     <div id="sambungBodyArea" style="flex:1;min-height:0;display:flex;flex-direction:column;">
       <div class="nadhom-sheet">
         <div class="nadhom-caption">
-          <div>← AKHIR BAIT</div>
-          <div>BAIT</div>
-          <div>AWAL BAIT →</div>
+          <div>← Akhir Halaman</div>
+          <div>Hal</div>
+          <div>Awal Halaman →</div>
         </div>
         <div id="matrixBody" style="display:flex;flex-direction:column;gap:3px;"></div>
       </div>
 
       <div class="bottom-dock">
         <div class="dock-top">
-          <div class="dock-hint-text" id="sambungPromptLabel">Pilih sambungan bait aktif:</div>
-          <button class="bulb-pill" onclick="app.useSambungHint()" title="Buka bait aktif">💡 ∞</button>
+          <div class="dock-hint-text" id="sambungPromptLabel">Pilih sambungan halaman aktif:</div>
+          <button class="bulb-pill" onclick="app.useSambungHint()" title="Buka halaman aktif">💡 ∞</button>
         </div>
         <div class="tiles-grid" id="sambungChoicesGrid"></div>
       </div>
@@ -1838,7 +1838,7 @@ const app = {
     const label = document.getElementById('sambungPromptLabel');
 
     if (sb.activeRowIdx >= total) {
-      label.textContent = "🎉 MasyaAllah! Seluruh bait nadhom lengkap!";
+      label.textContent = "🎉 MasyaAllah! Halaman Seluruh Juz Lengkap!";
       pool.innerHTML = `
         <button class="btn-reset-pill" style="padding:9px;justify-content:center;grid-column:span 1;" onclick="app.resetSambungHalaman()">↻ Ulangi</button>
         <button class="btn-primary-navy" style="padding:9px;font-size:0.86rem;grid-column:span 2;" onclick="app.showView('home')">Menu Utama</button>
@@ -1848,13 +1848,13 @@ const app = {
 
     const activeRow = sb.rows[sb.activeRowIdx];
     const sideName = activeRow.hideSide === 'awal' ? 'AWAL (Kanan)' : 'AKHIR (Kiri)';
-    label.textContent = `Bait ${sb.activeRowIdx + 1}/${total} • Lengkapi ${sideName}:`;
+    label.textContent = `Ayat ${sb.activeRowIdx + 1}/${total} • Lengkapi ${sideName}:`;
 
     const correctKey = activeRow.hideSide === 'awal' ? 'awalFull' : 'akhirFull';
     const correctShortKey = activeRow.hideSide === 'awal' ? 'awalShort' : 'akhirShort';
     const correctFull = activeRow[correctKey];
 
-    // Kendalikan opsi agar selalu maksimal 6 keping (2 baris x 3 kolom) dari bait terdekat
+    // Kendalikan opsi agar selalu maksimal 6 keping (2 baris x 3 kolom) dari ayat terdekat
     const optionMap = new Map();
     optionMap.set(correctFull, activeRow[correctShortKey]);
 
