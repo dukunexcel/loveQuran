@@ -3,39 +3,40 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
-  <meta name="theme-color" content="#6E3E22" />
+  <meta name="theme-color" content="#071739" />
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="icon-192.png" />
-  <title>Tahfidz MH — Langgar Betengan Edition</title>
+  <title>Tahfidz MH — Langgar Betengan</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      /* PALET WARNA LANGGAR BETENGAN */
-      --cream-wall: #F3ECE1;
-      --terracotta-wood: #C89F84;
-      --teak-dark: #6E3E22;
-      --paving-gray: #8A8E91;
-      --stone-taupe: #A5978B;
+      /* PALET LANGGAR BETENGAN (WARM) */
+      --cream: #F3ECE1;
+      --surface: #FAF6F0;
+      --terracotta: #C89F84;
+      --sand-gold: #E3C39D;
+      --teak: #6E3E22;
+      --taupe: #A5978B;
 
-      /* TURUNAN FUNGSIONAL */
-      --teak-deep: #4e2a15;
-      --cream-card: #faf6ef;
-      --terracotta-soft: #e2c7b3;
-      --cursor-gold: #f5d08a;
-      --ghost-text: #c2b6aa;
-      --red-alert: #b83a2d;
-      --red-shadow: #7f2218;
-      --voice-accent: #6E3E22;
+      /* AKSEN DASHBOARD (COOL CONTRAST) */
+      --navy-deep: #071739;
+      --slate-blue: #4B6382;
+      --steel-blue: #A4B5C4;
+      --mist-gray: #CDD5DB;
+
+      /* FUNGSIONAL */
+      --red-alert: #c0392b;
+      --red-shadow: #922b21;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
 
     body {
-      font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
-      background-color: var(--cream-wall);
-      color: var(--teak-dark);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--cream);
+      color: var(--navy-deep);
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
@@ -44,75 +45,26 @@
       overflow-x: hidden;
     }
 
-    /* =========================================================
-       SILUET ARSITEKTUR LANGGAR BETENGAN (CSS MURNI)
-       ========================================================= */
-    .bg-landscape {
+    /* LATAR BELAKANG LENGKUNGAN MIHRAB HALUS */
+    .mihrab-bg {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 0;
-      overflow: hidden;
-      background: linear-gradient(180deg, #e8dccb 0%, var(--cream-wall) 68%, var(--paving-gray) 68%, #777b7e 100%);
+      display: flex;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 0%, #FFFFFF 0%, var(--cream) 78%);
     }
-
-    /* Dinding & Pilar Garis Horizontal Khas Fasad */
-    .arch-facade {
-      position: absolute;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(560px, 100%);
-      height: 68%;
-      background:
-        repeating-linear-gradient(
-          180deg,
-          rgba(200, 159, 132, 0.22) 0px,
-          rgba(200, 159, 132, 0.22) 14px,
-          rgba(243, 236, 225, 0.55) 14px,
-          rgba(243, 236, 225, 0.55) 28px
-        );
-      border-left: 10px solid rgba(200, 159, 132, 0.35);
-      border-right: 10px solid rgba(200, 159, 132, 0.35);
-    }
-
-    /* Lengkungan Plengkung Tengah Fasad */
-    .arch-dome-outline {
-      position: absolute;
-      top: 46px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 68%;
-      height: 220px;
-      border: 4px solid rgba(200, 159, 132, 0.42);
+    .mihrab-arch {
+      width: min(520px, 94vw);
+      height: 90vh;
+      margin-top: 12px;
+      border: 1.5px solid rgba(164, 181, 196, 0.45);
       border-bottom: none;
-      border-radius: 160px 160px 0 0;
-      background: rgba(243, 236, 225, 0.45);
-    }
-
-    /* Undakan Tangga & Pelataran Paving Abu-abu */
-    .arch-steps {
-      position: absolute;
-      bottom: 32%;
-      left: 0;
-      right: 0;
-      height: 16px;
-      background: linear-gradient(180deg, var(--terracotta-wood) 0%, var(--cream-wall) 45%, var(--stone-taupe) 100%);
-      border-top: 2px solid rgba(110, 62, 34, 0.3);
-      border-bottom: 3px solid rgba(78, 42, 21, 0.45);
-    }
-
-    .paving-court-lines {
-      position: absolute;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(540px, 96%);
-      height: 32%;
-      border-left: 2px solid rgba(243, 236, 225, 0.45);
-      border-right: 2px solid rgba(243, 236, 225, 0.45);
-      background-image: radial-gradient(rgba(243, 236, 225, 0.14) 1px, transparent 1px);
-      background-size: 16px 16px;
+      border-radius: 260px 260px 0 0;
+      box-shadow:
+        inset 0 0 0 6px rgba(243, 236, 225, 0.6),
+        inset 0 0 0 7.5px rgba(200, 159, 132, 0.3);
     }
 
     .arabic { font-family: 'Amiri Quran', 'Traditional Arabic', serif; direction: rtl; }
@@ -120,245 +72,240 @@
     main {
       position: relative;
       z-index: 1;
-      max-width: 560px;
+      max-width: 520px;
       width: 100%;
       margin: 0 auto;
-      padding: 8px 10px 10px;
+      padding: 8px 12px 10px;
       height: 100dvh;
       display: flex;
       flex-direction: column;
       overflow: hidden;
     }
 
-    #view-home, #view-profile { overflow-y: auto; flex: 1; padding-bottom: 16px; }
+    #view-home, #view-profile { overflow-y: auto; flex: 1; padding-bottom: 18px; }
 
-    /* =========================================================
-       TOP BAR & TOMBOL KAYU / MARMER
-       ========================================================= */
-    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
+    /* TOP BAR & BUTTONS */
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-shrink: 0; }
 
-    .circle-btn {
-      width: 44px; height: 44px; border-radius: 50%;
-      background: var(--cream-card);
-      border: 1.5px solid var(--terracotta-wood);
-      border-bottom: 4px solid var(--teak-dark);
+    .icon-btn {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--mist-gray);
+      color: var(--navy-deep);
+      font-size: 1.1rem; font-weight: 800;
       display: inline-flex; align-items: center; justify-content: center;
-      font-size: 1.18rem; font-weight: 700; color: var(--teak-dark); cursor: pointer; flex-shrink: 0;
+      cursor: pointer; flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(7, 23, 57, 0.05);
+      transition: transform 0.12s;
     }
-    .circle-btn:active { transform: translateY(3px); border-bottom-width: 1px; }
+    .icon-btn:active { transform: scale(0.94); }
 
-    .profile-pill-btn, .coin-pill {
-      background: var(--cream-card);
-      border: 1.5px solid var(--terracotta-wood);
-      border-bottom: 4px solid var(--teak-dark);
+    .pill {
+      background: var(--surface);
+      border: 1px solid var(--mist-gray);
       padding: 6px 14px; border-radius: 99px;
-      display: inline-flex; align-items: center; gap: 8px;
-      font-family: 'Fredoka', sans-serif; font-size: 0.98rem; font-weight: 600; color: var(--teak-dark); cursor: pointer;
+      font-size: 0.88rem; font-weight: 700; color: var(--navy-deep);
+      display: inline-flex; align-items: center; gap: 7px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(7, 23, 57, 0.05);
+    }
+    .pill-coin {
+      background: linear-gradient(135deg, #FAF6F0 0%, #F3E5D0 100%);
+      border-color: var(--terracotta);
+      color: var(--teak);
+      cursor: default;
     }
 
-    .coin-icon {
-      width: 23px; height: 23px; border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #f5d08a, var(--terracotta-wood));
-      border: 2px solid var(--teak-dark);
-      display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; color: var(--teak-dark);
-    }
-
-    /* =========================================================
-       VIEW PROFIL
-       ========================================================= */
-    .white-card {
-      background: var(--cream-card);
-      border: 2px solid var(--terracotta-wood);
-      border-radius: 22px; padding: 18px 16px;
-      border-bottom: 5px solid var(--teak-dark);
+    /* VIEW PROFIL */
+    .clean-card {
+      background: var(--surface);
+      border: 1.5px solid var(--mist-gray);
+      border-radius: 20px; padding: 18px 16px;
+      box-shadow: 0 6px 20px rgba(7, 23, 57, 0.06);
       margin-bottom: 14px;
     }
-    .card-heading { font-size: 1.32rem; text-align: center; margin-bottom: 4px; color: var(--teak-dark); }
-    .card-sub { font-size: 0.88rem; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; color: var(--stone-taupe); text-align: center; margin-bottom: 14px; }
+    .card-heading { font-size: 1.25rem; font-weight: 800; text-align: center; color: var(--navy-deep); margin-bottom: 4px; }
+    .card-sub { font-size: 0.85rem; font-weight: 600; color: var(--slate-blue); text-align: center; margin-bottom: 14px; }
     .profiles-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
     .prof-item {
-      background: var(--cream-wall);
-      border: 2px solid var(--terracotta-soft);
-      border-bottom: 5px solid var(--stone-taupe);
-      border-radius: 18px; padding: 12px 8px; text-align: center; cursor: pointer;
+      background: var(--cream);
+      border: 1.5px solid var(--mist-gray);
+      border-radius: 16px; padding: 12px 8px; text-align: center; cursor: pointer;
+      transition: 0.15s;
     }
-    .prof-item.active { border-color: var(--teak-dark); border-bottom-color: var(--teak-deep); background: #efe4d4; }
+    .prof-item.active { border-color: var(--navy-deep); background: #EDF2F7; box-shadow: 0 4px 12px rgba(7, 23, 57, 0.08); }
     .prof-avatar-big {
-      width: 56px; height: 56px; border-radius: 50%;
-      background: var(--cream-card); border: 2.5px solid var(--terracotta-wood);
-      font-size: 1.9rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 6px;
+      width: 54px; height: 54px; border-radius: 50%;
+      background: var(--surface); border: 1.5px solid var(--terracotta);
+      font-size: 1.85rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 6px;
     }
     .input-name {
-      width: 100%; padding: 12px 16px;
-      border: 2px solid var(--terracotta-wood); border-radius: 14px;
-      background: #fff; color: var(--teak-dark);
-      font-family: 'Fredoka', sans-serif; font-size: 1.02rem; margin-bottom: 12px; outline: none;
+      width: 100%; padding: 12px 14px;
+      border: 1.5px solid var(--steel-blue); border-radius: 14px;
+      background: #fff; color: var(--navy-deep);
+      font-family: inherit; font-size: 0.98rem; font-weight: 600; margin-bottom: 12px; outline: none;
     }
-    .avatar-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+    .input-name:focus { border-color: var(--navy-deep); }
+    .avatar-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
     .avatar-choice {
-      height: 54px; border-radius: 14px;
-      background: var(--cream-wall); border: 2px solid var(--terracotta-soft); border-bottom-width: 4px;
-      font-size: 1.75rem; display: flex; align-items: center; justify-content: center; cursor: pointer;
+      height: 52px; border-radius: 14px;
+      background: var(--cream); border: 1.5px solid var(--mist-gray);
+      font-size: 1.7rem; display: flex; align-items: center; justify-content: center; cursor: pointer;
     }
-    .avatar-choice.selected { border-color: var(--teak-dark); background: #e8d8c3; }
-    .btn-primary-3d {
-      width: 100%; background: var(--teak-dark); color: var(--cream-wall);
-      border: none; border-bottom: 5px solid var(--teak-deep);
-      padding: 13px; border-radius: 16px;
-      font-family: 'Fredoka', sans-serif; font-size: 1.08rem; font-weight: 700; cursor: pointer;
-    }
-
-    /* =========================================================
-       VIEW HOME (PLAKAT LANGGAR BETENGAN & PILIHAN JUZ)
-       ========================================================= */
-    .monument-plaque {
-      background: var(--cream-card);
-      border: 2px solid var(--terracotta-wood);
-      border-bottom: 4px solid var(--teak-dark);
-      border-radius: 14px;
-      padding: 5px 14px;
-      margin: 0 auto 6px;
-      width: fit-content;
-      text-align: center;
-      box-shadow: 0 2px 6px rgba(110, 62, 34, 0.12);
-    }
-    .monument-title {
-      font-size: 0.76rem;
-      letter-spacing: 1.6px;
-      font-weight: 800;
-      color: var(--teak-dark);
-      text-transform: uppercase;
-    }
-    .prompt-banner {
-      background: rgba(250, 246, 239, 0.94);
-      border: 1px solid var(--terracotta-wood);
-      padding: 4px 12px; border-radius: 99px;
-      font-size: 0.8rem; font-weight: 700; color: var(--teak-dark);
-      margin: 0 auto 8px; width: fit-content; text-align: center;
+    .avatar-choice.selected { border-color: var(--navy-deep); background: #EDF2F7; }
+    .btn-primary-navy {
+      width: 100%; background: var(--navy-deep); color: #fff;
+      border: none; padding: 13px; border-radius: 14px;
+      font-family: inherit; font-size: 0.98rem; font-weight: 800; cursor: pointer;
+      box-shadow: 0 4px 14px rgba(7, 23, 57, 0.22);
     }
 
-    .juz-selector { display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 2px; }
-    .juz-title {
-      font-size: 2.1rem; font-weight: 700; color: var(--teak-dark);
-      text-shadow: 0 2px 0 var(--terracotta-wood), -1.5px -1.5px 0 var(--cream-card), 1.5px -1.5px 0 var(--cream-card);
+    /* VIEW HOME */
+    .monument-header { text-align: center; margin: 2px 0 12px; }
+    .monument-sign {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.68rem; font-weight: 800; letter-spacing: 2.2px;
+      color: var(--teak);
+      background: rgba(227, 195, 157, 0.26);
+      padding: 4px 15px; border-radius: 99px;
+      border: 1px solid rgba(200, 159, 132, 0.65);
+      margin-bottom: 8px;
     }
-    .surah-subtitle { text-align: center; font-size: 1rem; font-weight: 700; color: var(--teak-dark); margin-bottom: 8px; }
-    .section-label { text-align: center; font-size: 0.92rem; font-weight: 700; color: var(--teak-dark); margin-bottom: 5px; }
+    .juz-row { display: flex; align-items: center; justify-content: center; gap: 18px; }
+    .juz-title { font-size: 1.85rem; font-weight: 800; letter-spacing: -0.5px; color: var(--navy-deep); }
+    .surah-sub { font-size: 0.86rem; font-weight: 600; color: var(--slate-blue); margin-top: 1px; }
 
-    .level-box {
-      background: var(--cream-card);
-      border: 1.5px solid var(--terracotta-wood);
-      padding: 5px; border-radius: 16px; border-bottom: 4px solid var(--teak-dark);
-      display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px;
+    /* SEGMENTED LEVEL */
+    .segmented {
+      background: rgba(205, 213, 219, 0.45);
+      border: 1px solid rgba(164, 181, 196, 0.4);
+      padding: 4px; border-radius: 14px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 12px;
     }
-    .level-card { padding: 8px 8px; border-radius: 12px; text-align: center; cursor: pointer; color: var(--teak-dark); }
-    .level-card.active { background: var(--teak-dark); color: var(--cream-wall); box-shadow: 0 3px 0 var(--teak-deep); }
-    .level-card h4 { font-size: 0.98rem; }
-    .level-card span { font-size: 0.76rem; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; display: block; opacity: 0.88; }
+    .seg-item {
+      padding: 8px 8px; border-radius: 10px; text-align: center;
+      cursor: pointer; color: var(--slate-blue); transition: 0.2s;
+    }
+    .seg-item.active {
+      background: var(--navy-deep); color: #fff;
+      box-shadow: 0 3px 10px rgba(7, 23, 57, 0.2);
+    }
+    .seg-item strong { display: block; font-size: 0.86rem; font-weight: 800; }
+    .seg-item span { font-size: 0.7rem; opacity: 0.85; font-weight: 600; }
 
-    /* GRID 2x2 UNTUK 4 MODE PERMAINAN */
-    .mode-cards-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
-    .game-mode-card {
-      background: var(--cream-card);
-      border-radius: 16px; padding: 9px 10px;
-      border: 2px solid var(--terracotta-soft);
-      border-bottom: 5px solid var(--stone-taupe);
-      cursor: pointer; position: relative; min-height: 84px;
-      display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.1s;
+    /* GRID 4 MODE DENGAN LENCANA WARNA HIDUP */
+    .modes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 12px; }
+    .mode-card {
+      background: var(--surface);
+      border: 1.5px solid var(--mist-gray);
+      border-radius: 16px; padding: 11px;
+      cursor: pointer; position: relative; transition: all 0.18s;
+      box-shadow: 0 3px 10px rgba(7, 23, 57, 0.04);
     }
-    .game-mode-card:active { transform: scale(0.97); }
-    .game-mode-card.active {
-      border-color: var(--teak-dark);
-      border-bottom-color: var(--teak-deep);
-      background: linear-gradient(135deg, #f3e5d3 0%, var(--cream-card) 100%);
+    .mode-card:active { transform: scale(0.98); }
+    .mode-card.active {
+      border-color: var(--slate-blue);
+      background: linear-gradient(145deg, #FFFFFF 0%, #EDF2F7 100%);
+      box-shadow: 0 6px 16px rgba(75, 99, 130, 0.14);
     }
-    .active-tag {
-      display: none; position: absolute; top: -9px; left: 10px;
-      background: var(--teak-dark); color: var(--cream-wall); font-size: 0.64rem; font-weight: 700;
-      padding: 2px 8px; border-radius: 99px; box-shadow: 0 2px 0 var(--teak-deep);
+    .mode-check {
+      position: absolute; top: 10px; right: 10px;
+      font-size: 0.62rem; font-weight: 800; padding: 2px 7px; border-radius: 99px;
+      background: var(--navy-deep); color: #fff; display: none;
     }
-    .game-mode-card.active .active-tag { display: inline-block; }
-    .gm-title { font-size: 1.02rem; font-weight: 700; line-height: 1.15; color: var(--teak-dark); z-index: 1; margin-top: 2px; }
-    .gm-desc {
-      background: rgba(243, 236, 225, 0.92);
-      border: 1px solid rgba(200, 159, 132, 0.45);
-      padding: 4px 7px; border-radius: 8px;
-      font-size: 0.7rem; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700;
-      color: var(--teak-deep); line-height: 1.2; z-index: 1;
+    .mode-card.active .mode-check { display: inline-block; }
+
+    .mode-icon-box {
+      width: 32px; height: 32px; border-radius: 10px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 1.05rem; margin-bottom: 6px;
     }
-    .gm-emoji { position: absolute; right: 8px; top: 8px; font-size: 1.65rem; opacity: 0.92; }
+    .ic-navy { background: rgba(75, 99, 130, 0.14); }
+    .ic-terracotta { background: rgba(200, 159, 132, 0.24); }
+    .ic-steel { background: rgba(164, 181, 196, 0.26); }
+    .ic-gold { background: rgba(227, 195, 157, 0.34); }
+
+    .mode-card h4 { font-size: 0.92rem; font-weight: 800; color: var(--navy-deep); margin-bottom: 2px; }
+    .mode-card p { font-size: 0.7rem; color: var(--slate-blue); font-weight: 600; line-height: 1.3; }
 
     /* STRIP SURAH & GRID HALAMAN */
-    .surah-strip {
-      background: var(--cream-card);
-      border: 1.5px solid var(--terracotta-wood);
-      border-radius: 99px; padding: 6px 14px; border-bottom: 4px solid var(--teak-dark);
-      display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 8px;
+    .surah-bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 8px 12px;
+      background: var(--surface);
+      border: 1px solid var(--terracotta);
+      border-radius: 14px; margin-bottom: 10px;
     }
-    .surah-strip-name { font-size: 0.94rem; font-weight: 700; color: var(--teak-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .surah-bar .title { font-weight: 800; font-size: 0.88rem; color: var(--navy-deep); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .surah-bar .ar { font-size: 1.25rem; color: var(--teak); font-weight: 700; }
+
     .btn-reset-pill {
-      background: var(--red-alert); color: #fff; border: none; border-bottom: 3px solid var(--red-shadow);
-      padding: 5px 12px; border-radius: 99px; font-family: 'Fredoka', sans-serif; font-size: 0.8rem; font-weight: 600;
+      background: rgba(192, 57, 43, 0.1);
+      color: var(--red-alert);
+      border: 1px solid rgba(192, 57, 43, 0.35);
+      padding: 4px 10px; border-radius: 99px;
+      font-family: inherit; font-size: 0.75rem; font-weight: 700;
       cursor: pointer; display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
     }
-    .surah-strip-ar { font-size: 1.25rem; font-weight: 700; color: var(--teak-dark); }
+    .btn-reset-pill:active { background: var(--red-alert); color: #fff; }
 
     .pages-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
-    .page-tile {
-      background: var(--cream-card);
-      border: 1.5px solid var(--terracotta-soft);
-      border-radius: 15px; border-bottom: 5px solid var(--stone-taupe);
-      padding: 8px 4px 7px; text-align: center; cursor: pointer; color: var(--teak-dark);
+    .page-card {
+      background: var(--surface);
+      border: 1px solid var(--mist-gray);
+      border-radius: 14px; padding: 9px 4px; text-align: center; cursor: pointer;
+      transition: transform 0.12s;
     }
-    .page-tile.current-new {
-      background: linear-gradient(180deg, var(--terracotta-wood) 0%, #b38365 100%);
-      border-color: var(--teak-dark);
-      border-bottom-color: var(--teak-dark);
+    .page-card:active { transform: scale(0.96); }
+    .page-card.completed {
+      background: #F6EFE6;
+      border-color: var(--terracotta);
+    }
+    .page-card.completed .stars { color: var(--teak); }
+    .page-card.current-new {
+      background: linear-gradient(180deg, var(--slate-blue) 0%, var(--navy-deep) 100%);
       color: #fff;
+      border-color: var(--navy-deep);
+      box-shadow: 0 5px 14px rgba(7, 23, 57, 0.24);
     }
-    .page-tile.completed {
-      background: #efe3d2;
-      border-color: var(--terracotta-wood);
-      border-bottom-color: var(--teak-dark);
-    }
-    .pt-num { font-size: 1.38rem; font-weight: 700; line-height: 1.1; }
-    .pt-stars { font-size: 0.7rem; letter-spacing: 1px; margin: 2px 0; color: var(--stone-taupe); }
-    .page-tile.completed .pt-stars { color: var(--teak-dark); }
-    .pt-new-badge { font-size: 0.68rem; font-weight: 800; color: #fff; letter-spacing: 0.5px; }
-    .pt-hal { font-size: 0.73rem; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; color: var(--stone-taupe); }
-    .page-tile.current-new .pt-hal { color: rgba(255,255,255,0.95); }
+    .page-card .num { font-size: 1.25rem; font-weight: 800; line-height: 1.1; }
+    .page-card .stars { font-size: 0.66rem; margin: 2px 0; letter-spacing: 1px; color: var(--mist-gray); }
+    .page-card .new-tag { font-size: 0.64rem; font-weight: 800; color: var(--sand-gold); margin: 2px 0; letter-spacing: 0.6px; }
+    .page-card .hal { font-size: 0.7rem; opacity: 0.78; font-weight: 600; }
 
     .total-stars-pill {
-      background: var(--cream-card);
-      border: 1.5px solid var(--terracotta-wood);
-      border-bottom: 4px solid var(--teak-dark);
+      background: var(--surface);
+      border: 1px solid var(--terracotta);
       padding: 6px 18px; border-radius: 99px;
-      display: inline-flex; align-items: center; gap: 8px; font-size: 1.12rem; font-weight: 700; color: var(--teak-dark);
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 0.96rem; font-weight: 800; color: var(--teak);
+      box-shadow: 0 2px 8px rgba(110, 62, 34, 0.08);
     }
 
     /* =========================================================
-       ARENA MUSHAF MADINAH 15 BARIS (NUANSA KAYU & MARMER KREM)
+       ARENA MUSHAF MADINAH 15 BARIS UTUH
        ========================================================= */
     .arena-header { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 4px; flex-shrink: 0; }
-    .arena-header .circle-btn { width: 38px; height: 38px; font-size: 1.05rem; }
-    .arena-title-center { text-align: center; flex: 1; line-height: 1.05; }
-    .arena-surah-hal { font-size: 0.92rem; font-weight: 700; color: var(--teak-dark); }
-    .arena-surah-ar { font-size: 1.22rem; font-weight: 700; color: var(--teak-dark); }
+    .arena-header .icon-btn { width: 36px; height: 36px; font-size: 0.98rem; }
+    .arena-title-center { text-align: center; flex: 1; line-height: 1.1; }
+    .arena-surah-hal { font-size: 0.88rem; font-weight: 800; color: var(--navy-deep); }
+    .arena-surah-ar { font-size: 1.18rem; font-weight: 700; color: var(--teak); }
 
     .arena-status-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px; flex-shrink: 0; }
-    .hearts-box { font-size: 1rem; letter-spacing: 0px; }
+    .hearts-box { font-size: 0.95rem; letter-spacing: 0px; }
     .mini-coin-pill {
-      background: var(--cream-card); border: 1px solid var(--terracotta-wood);
-      border-bottom: 3px solid var(--teak-dark); padding: 3px 10px; border-radius: 99px;
-      font-size: 0.86rem; font-weight: 700; color: var(--teak-dark);
+      background: linear-gradient(135deg, #FAF6F0 0%, #F3E5D0 100%);
+      border: 1px solid var(--terracotta);
+      padding: 3px 10px; border-radius: 99px;
+      font-size: 0.82rem; font-weight: 800; color: var(--teak);
     }
 
     .mushaf-15-frame {
-      background: var(--cream-wall);
-      border: 2.5px solid var(--terracotta-wood);
+      background: var(--surface);
+      border: 1.5px solid var(--terracotta);
       border-radius: 16px;
       padding: 6px 8px;
-      box-shadow: 0 5px 16px rgba(110, 62, 34, 0.14), inset 0 0 0 2px rgba(255, 255, 255, 0.65);
+      box-shadow: 0 6px 20px rgba(7, 23, 57, 0.07);
       flex: 1;
       min-height: 0;
       margin-bottom: 7px;
@@ -371,102 +318,110 @@
     .mushaf-line-row {
       flex: 1;
       min-height: 0;
-      border-bottom: 1px dashed rgba(165, 151, 139, 0.45);
+      border-bottom: 1px solid rgba(164, 181, 196, 0.35);
       display: flex;
       align-items: center;
       justify-content: space-between;
       direction: rtl;
       padding: 0 2px;
-      font-size: clamp(0.95rem, 3.6vw, 1.26rem);
+      font-size: clamp(0.94rem, 3.6vw, 1.24rem);
       line-height: 1.25;
       white-space: nowrap;
+      color: var(--navy-deep);
     }
     .mushaf-line-row:last-child { border-bottom: none; }
 
     .mushaf-line-header {
-      background: linear-gradient(90deg, #ead8c3, #dfc4a8, #ead8c3);
-      border: 1.5px solid var(--terracotta-wood);
+      background: linear-gradient(90deg, rgba(227,195,157,0.22), rgba(200,159,132,0.38), rgba(227,195,157,0.22));
+      border: 1px solid rgba(200, 159, 132, 0.65);
       border-radius: 8px;
       justify-content: center;
       font-weight: 700;
-      color: var(--teak-dark);
-      font-size: 1.12rem;
+      color: var(--teak);
+      font-size: 1.1rem;
     }
-    .mushaf-line-bismillah { justify-content: center; color: var(--teak-dark); font-size: 1.12rem; }
+    .mushaf-line-bismillah { justify-content: center; color: var(--navy-deep); font-size: 1.1rem; }
 
     .mushaf-15-frame.arti-mode { overflow-y: auto; justify-content: flex-start; gap: 4px; }
     .mushaf-15-frame.arti-mode .mushaf-line-row {
       flex: none; direction: ltr; font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.95rem; line-height: 1.55; justify-content: flex-start; flex-wrap: wrap; white-space: normal; gap: 4px;
+      font-size: 0.92rem; line-height: 1.55; justify-content: flex-start; flex-wrap: wrap; white-space: normal; gap: 4px;
     }
 
     .m-word { display: inline-block; padding: 0 2px; border-radius: 5px; transition: all 0.15s; }
-    .m-word.ghost { color: var(--ghost-text); }
-    .m-word.blind { color: transparent; border-bottom: 1.5px dashed var(--stone-taupe); min-width: 24px; }
-    .m-word.active-cursor { background: var(--cursor-gold); box-shadow: 0 0 0 1.5px var(--terracotta-wood); border-bottom: none; }
-    .m-word.active-cursor.ghost { color: var(--teak-dark); }
+    .m-word.ghost { color: var(--mist-gray); }
+    .m-word.blind { color: transparent; border-bottom: 1.5px dashed var(--steel-blue); min-width: 24px; }
+    .m-word.active-cursor {
+      background: rgba(164, 181, 196, 0.36);
+      box-shadow: 0 0 0 1px var(--slate-blue);
+      border-bottom: none;
+    }
+    .m-word.active-cursor.ghost { color: var(--navy-deep); }
     .m-word.active-cursor.blind { color: transparent; min-width: 28px; }
-    .m-word.revealed { color: var(--teak-dark) !important; border-bottom: none; animation: popIn 0.2s ease-out; }
+    .m-word.revealed { color: var(--navy-deep) !important; border-bottom: none; animation: popIn 0.2s ease-out; }
+
     .ayah-end-mark {
       display: inline-flex; align-items: center; justify-content: center;
       width: 19px; height: 19px; border-radius: 50%;
-      background: var(--teak-dark); color: var(--cream-wall);
-      border: 1px solid var(--terracotta-wood);
+      background: rgba(75, 99, 130, 0.12);
+      border: 1px solid var(--slate-blue);
+      color: var(--navy-deep);
       font-size: 0.68rem; margin: 0 1px; flex-shrink: 0;
     }
 
     /* =========================================================
-       DOCK BAWAH & KEPINGAN PANEL KAYU JATI
+       DOCK BAWAH RAMPING & KEPINGAN PILIHAN
        ========================================================= */
     .bottom-dock {
-      background: rgba(243, 236, 225, 0.96);
-      border: 1.5px solid var(--terracotta-wood);
+      background: var(--surface);
+      border: 1px solid var(--mist-gray);
       border-radius: 18px 18px 14px 14px;
       padding: 6px 8px 8px;
       flex-shrink: 0;
-      box-shadow: 0 -2px 10px rgba(78, 42, 21, 0.12);
+      box-shadow: 0 -2px 12px rgba(7, 23, 57, 0.05);
     }
     .dock-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; padding: 0 2px; gap: 4px; }
-    .dock-hint-text { font-size: 0.84rem; font-weight: 700; color: var(--teak-dark); white-space: nowrap; }
+    .dock-hint-text { font-size: 0.8rem; font-weight: 700; color: var(--slate-blue); white-space: nowrap; }
     .dock-actions { display: flex; gap: 5px; align-items: center; }
 
     .bulb-pill {
-      background: var(--cream-card); border: 1px solid var(--terracotta-wood);
-      border-bottom: 2.5px solid var(--teak-dark);
-      padding: 3px 9px; border-radius: 99px; font-family: 'Fredoka', sans-serif;
-      font-size: 0.82rem; font-weight: 700; color: var(--teak-dark); cursor: pointer;
+      background: rgba(164, 181, 196, 0.22);
+      border: 1px solid var(--steel-blue);
+      color: var(--navy-deep);
+      padding: 3px 9px; border-radius: 99px; font-family: inherit;
+      font-size: 0.76rem; font-weight: 700; cursor: pointer;
       display: inline-flex; align-items: center; gap: 3px;
     }
-    .bulb-pill:active { transform: translateY(2px); }
-    .qari-pill { background: #ead8c3; color: var(--teak-dark); border-color: var(--terracotta-wood); }
-    .qari-pill.playing { background: var(--teak-dark); color: var(--cream-wall); }
+    .bulb-pill:active { transform: scale(0.95); }
+    .qari-pill.playing { background: var(--navy-deep); color: #fff; border-color: var(--navy-deep); }
 
     .tiles-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; direction: rtl; }
     .tiles-grid.ltr-grid { direction: ltr; }
     .word-tile {
-      background: var(--cream-card);
-      border: 1.5px solid var(--terracotta-wood);
-      border-bottom: 4px solid var(--teak-dark);
-      border-radius: 12px; padding: 2px 4px; font-size: 1.3rem; color: var(--teak-dark);
+      background: var(--cream);
+      border: 1px solid var(--steel-blue);
+      border-bottom: 3px solid var(--slate-blue);
+      border-radius: 11px; padding: 2px 4px; font-size: 1.28rem; color: var(--navy-deep);
       text-align: center; cursor: pointer; display: flex; align-items: center; justify-content: center;
-      min-height: 40px; line-height: 1.35;
+      min-height: 39px; line-height: 1.35;
     }
-    .tiles-grid.ltr-grid .word-tile { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.88rem; font-weight: 700; }
-    .word-tile:active { transform: translateY(2px); border-bottom-width: 2px; }
-    .word-tile.shake-wrong { background: #fbe9e7; border-color: var(--red-alert); animation: shake 0.35s; }
+    .tiles-grid.ltr-grid .word-tile { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.84rem; font-weight: 700; }
+    .word-tile:active { transform: translateY(2px); border-bottom-width: 1px; }
+    .word-tile.shake-wrong { background: #fadbd8; border-color: var(--red-alert); color: var(--red-alert); animation: shake 0.35s; }
 
     /* PANEL VOICE TASMI' */
     .voice-panel { text-align: center; padding: 2px; }
     .mic-btn-big {
-      width: 100%; background: var(--teak-dark); color: var(--cream-wall);
-      border: 1.5px solid var(--terracotta-wood); border-bottom: 4px solid var(--teak-deep);
-      padding: 10px 14px; border-radius: 14px; font-family: 'Fredoka', sans-serif; font-size: 1rem; font-weight: 700;
+      width: 100%; background: var(--navy-deep); color: #fff;
+      border: none; padding: 10px 14px; border-radius: 12px;
+      font-family: inherit; font-size: 0.92rem; font-weight: 800;
       cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      box-shadow: 0 3px 10px rgba(7, 23, 57, 0.2);
     }
-    .mic-btn-big.listening { background: var(--red-alert); border-color: #ffab91; border-bottom-color: var(--red-shadow); animation: pulseMic 1.2s infinite; }
+    .mic-btn-big.listening { background: var(--red-alert); animation: pulseMic 1.2s infinite; }
     .live-transcript-box {
-      background: #fff; border: 1.5px solid var(--terracotta-wood); border-radius: 11px; padding: 5px 10px;
-      margin-top: 6px; min-height: 36px; font-size: 1.15rem; color: var(--teak-dark);
+      background: var(--cream); border: 1px solid var(--mist-gray); border-radius: 10px; padding: 5px 10px;
+      margin-top: 6px; min-height: 34px; font-size: 1.12rem; color: var(--navy-deep);
       display: flex; align-items: center; justify-content: center;
     }
 
@@ -475,148 +430,139 @@
        ========================================================= */
     .matrix-header {
       display: grid; grid-template-columns: 1fr 74px 1fr; gap: 6px;
-      background: var(--teak-dark); color: var(--cream-wall);
-      border-bottom: 3px solid var(--terracotta-wood);
-      padding: 9px 8px; border-radius: 16px 16px 0 0; font-size: 0.82rem; font-weight: 700; text-align: center; flex-shrink: 0;
+      background: var(--navy-deep); color: #fff;
+      padding: 9px 8px; border-radius: 14px 14px 0 0; font-size: 0.78rem; font-weight: 800; text-align: center; flex-shrink: 0;
     }
     .matrix-body {
-      background: var(--cream-card);
-      border-left: 1.5px solid var(--terracotta-wood);
-      border-right: 1.5px solid var(--terracotta-wood);
-      border-radius: 0 0 16px 16px; border-bottom: 5px solid var(--teak-dark);
+      background: var(--surface);
+      border: 1px solid var(--mist-gray);
+      border-top: none;
+      border-radius: 0 0 14px 14px;
       flex: 1; min-height: 0; overflow-y: auto; margin-bottom: 8px;
     }
-    .matrix-row { display: grid; grid-template-columns: 1fr 74px 1fr; gap: 6px; align-items: center; padding: 8px; border-bottom: 1.5px solid var(--terracotta-soft); }
-    .matrix-seq-box { background: var(--cream-wall); border: 1.5px solid var(--terracotta-wood); border-radius: 12px; padding: 5px 2px; text-align: center; }
-    .m-seq-num { font-size: 0.92rem; font-weight: 700; color: var(--teak-dark); display: block; }
-    .m-hal-num { font-size: 0.72rem; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; color: var(--stone-taupe); display: block; }
-    .matrix-cell { font-size: 1.32rem; line-height: 1.75; padding: 5px 8px; border-radius: 12px; text-align: right; min-height: 46px; display: flex; align-items: center; justify-content: flex-end; color: var(--teak-dark); }
-    .matrix-cell.filled { background: var(--cream-wall); }
-    .matrix-cell.blank-slot { border: 2px dashed var(--stone-taupe); background: #fff; cursor: pointer; color: var(--stone-taupe); font-family: 'Fredoka', sans-serif; font-size: 0.85rem; justify-content: center; }
-    .matrix-cell.blank-slot.selected-slot { border-color: var(--teak-dark); background: #f3e5d3; color: var(--teak-dark); font-weight: 700; }
-    .matrix-cell.solved-slot { background: #ead8c3; border: 1.5px solid var(--teak-dark); color: var(--teak-dark); }
+    .matrix-row { display: grid; grid-template-columns: 1fr 74px 1fr; gap: 6px; align-items: center; padding: 8px; border-bottom: 1px solid var(--mist-gray); }
+    .matrix-seq-box { background: var(--cream); border: 1px solid var(--terracotta); border-radius: 10px; padding: 5px 2px; text-align: center; }
+    .m-seq-num { font-size: 0.86rem; font-weight: 800; color: var(--teak); display: block; }
+    .m-hal-num { font-size: 0.68rem; font-weight: 700; color: var(--slate-blue); display: block; }
+    .matrix-cell { font-size: 1.28rem; line-height: 1.75; padding: 5px 8px; border-radius: 11px; text-align: right; min-height: 44px; display: flex; align-items: center; justify-content: flex-end; color: var(--navy-deep); }
+    .matrix-cell.filled { background: var(--cream); }
+    .matrix-cell.blank-slot { border: 1.5px dashed var(--steel-blue); background: #fff; cursor: pointer; color: var(--slate-blue); font-family: inherit; font-size: 0.8rem; font-weight: 700; justify-content: center; }
+    .matrix-cell.blank-slot.selected-slot { border-color: var(--navy-deep); background: #EDF2F7; color: var(--navy-deep); }
+    .matrix-cell.solved-slot { background: #F6EFE6; border: 1px solid var(--terracotta); color: var(--teak); }
 
-    .json-notice { background: var(--cream-card); border: 2px solid var(--terracotta-wood); border-radius: 20px; padding: 20px 16px; text-align: center; border-bottom: 5px solid var(--teak-dark); margin: 10px 0; }
-    .json-notice code { display: inline-block; background: var(--cream-wall); color: var(--teak-dark); padding: 4px 10px; border-radius: 8px; font-size: 0.86rem; margin: 6px 0; }
+    .json-notice { background: var(--surface); border: 1.5px solid var(--mist-gray); border-radius: 18px; padding: 20px 16px; text-align: center; margin: 10px 0; }
+    .json-notice code { display: inline-block; background: var(--cream); color: var(--navy-deep); padding: 4px 10px; border-radius: 8px; font-size: 0.84rem; margin: 6px 0; border: 1px solid var(--mist-gray); }
 
-    @keyframes popIn { 0% { transform: scale(0.82); opacity: 0.4; } 100% { transform: scale(1); opacity: 1; } }
+    @keyframes popIn { 0% { transform: scale(0.84); opacity: 0.4; } 100% { transform: scale(1); opacity: 1; } }
     @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
-    @keyframes pulseMic { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.02); } }
+    @keyframes pulseMic { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.015); } }
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
 
-<!-- LATAR ARSITEKTUR LANGGAR BETENGAN -->
-<div class="bg-landscape">
-  <div class="arch-facade">
-    <div class="arch-dome-outline"></div>
-  </div>
-  <div class="arch-steps"></div>
-  <div class="paving-court-lines"></div>
-</div>
+<div class="mihrab-bg"><div class="mihrab-arch"></div></div>
 
 <main>
   <!-- VIEW 0: PROFIL -->
   <section id="view-profile" class="hidden">
     <div class="top-bar">
-      <button class="circle-btn" id="closeProfileBtn" onclick="app.showView('home')">‹</button>
-      <div style="font-size:1.2rem;font-weight:700;color:var(--teak-dark);">Profil Santri</div>
-      <div style="width:44px;"></div>
+      <button class="icon-btn" id="closeProfileBtn" onclick="app.showView('home')">‹</button>
+      <div style="font-size:1.1rem;font-weight:800;color:var(--navy-deep);">Profil Santri</div>
+      <div style="width:40px;"></div>
     </div>
 
-    <div class="white-card" id="existingProfilesCard">
+    <div class="clean-card" id="existingProfilesCard">
       <h2 class="card-heading">Pilih Profil Kamu</h2>
       <p class="card-sub">Koin dan bintang hafalan tersimpan terpisah untuk setiap santri.</p>
       <div class="profiles-list" id="profilesList"></div>
     </div>
 
-    <div class="white-card">
+    <div class="clean-card">
       <h2 class="card-heading">+ Buat Profil Baru</h2>
       <p class="card-sub">Ketik nama kamu dan pilih karakter avatar.</p>
       <input type="text" id="profileNameInput" class="input-name" placeholder="Ketik nama kamu di sini..." maxlength="18" />
       <div class="avatar-grid" id="avatarGrid"></div>
-      <button class="btn-primary-3d" onclick="app.createProfile()">Simpan & Mulai Belajar</button>
+      <button class="btn-primary-navy" onclick="app.createProfile()">Simpan & Mulai Belajar</button>
     </div>
   </section>
 
   <!-- VIEW 1: HOME -->
   <section id="view-home" class="hidden">
     <div class="top-bar">
-      <button class="profile-pill-btn" onclick="app.openProfilePage()">
-        <span id="topAvatar" style="font-size:1.25rem;">👦</span>
+      <button class="pill" onclick="app.openProfilePage()">
+        <span id="topAvatar" style="font-size:1.15rem;">👦</span>
         <span id="topProfileName">Profil</span>
       </button>
-      <div class="coin-pill">
+      <div class="pill pill-coin">
+        <span>★</span>
         <span id="totalCoins">0</span>
-        <span class="coin-icon">★</span>
       </div>
-      <button class="circle-btn" id="soundToggleBtn" onclick="app.toggleSound()">🔊</button>
+      <button class="icon-btn" id="soundToggleBtn" onclick="app.toggleSound()">🔊</button>
     </div>
 
     <div id="homeContentArea">
-      <div class="monument-plaque">
-        <div class="monument-title">🕌 LANGGAR BETENGAN</div>
+      <div class="monument-header">
+        <div class="monument-sign">🕌 LANGGAR BETENGAN</div>
+        <div class="juz-row">
+          <button class="icon-btn" onclick="app.changeJuz(-1)" title="Juz Sebelumnya">‹</button>
+          <div>
+            <div class="juz-title" id="homeJuzTitle">Juz -</div>
+            <div class="surah-sub" id="homeSurahSubtitle">-</div>
+          </div>
+          <button class="icon-btn" onclick="app.changeJuz(1)" title="Juz Berikutnya">›</button>
+        </div>
       </div>
-      <div class="prompt-banner" id="modeStatusBanner">Mode aktif: Susun Ayat — Ketuk kotak halaman di bawah 👇</div>
 
-      <div class="juz-selector">
-        <button class="circle-btn" onclick="app.changeJuz(-1)" title="Juz Sebelumnya">‹</button>
-        <div class="juz-title" id="homeJuzTitle">Juz -</div>
-        <button class="circle-btn" onclick="app.changeJuz(1)" title="Juz Berikutnya">›</button>
-      </div>
-      <div class="surah-subtitle" id="homeSurahSubtitle">-</div>
-
-      <div class="section-label">Pilih level</div>
-      <div class="level-box">
-        <div class="level-card active" id="lvl1Card" onclick="app.setLevel(1)">
-          <h4>⛅ Level 1</h4>
+      <div class="segmented">
+        <div class="seg-item active" id="lvl1Card" onclick="app.setLevel(1)">
+          <strong>⛅ Level 1</strong>
           <span>Dengan bayangan ayat</span>
         </div>
-        <div class="level-card" id="lvl2Card" onclick="app.setLevel(2)">
-          <h4>🌙 Level 2</h4>
+        <div class="seg-item" id="lvl2Card" onclick="app.setLevel(2)">
+          <strong>🌙 Level 2</strong>
           <span>Tanpa bayangan ayat</span>
         </div>
       </div>
 
-      <!-- 4 MODE PERMAINAN (2x2 GRID) -->
-      <div class="mode-cards-row">
-        <div class="game-mode-card active" id="modeAyatCard" onclick="app.setGameMode('ayat')">
-          <span class="active-tag">✓ AKTIF</span>
-          <span class="gm-emoji">👦</span>
-          <div class="gm-title">Susun Ayat</div>
-          <div class="gm-desc">Ketuk kata di Mushaf 15 Baris</div>
+      <!-- 4 MODE PERMAINAN -->
+      <div class="modes-grid">
+        <div class="mode-card active" id="modeAyatCard" onclick="app.setGameMode('ayat')">
+          <span class="mode-check">AKTIF</span>
+          <div class="mode-icon-box ic-navy">📖</div>
+          <h4>Susun Ayat</h4>
+          <p>Rangkai kata pada mushaf 15 baris</p>
         </div>
-        <div class="game-mode-card" id="modeSuaraCard" onclick="app.setGameMode('suara')">
-          <span class="active-tag">✓ AKTIF</span>
-          <span class="gm-emoji">🎤</span>
-          <div class="gm-title">Tasmi' Suara</div>
-          <div class="gm-desc">Setor hafalan lewat mikrofon</div>
+        <div class="mode-card" id="modeSuaraCard" onclick="app.setGameMode('suara')">
+          <span class="mode-check">AKTIF</span>
+          <div class="mode-icon-box ic-terracotta">🎙️</div>
+          <h4>Tasmi' Suara</h4>
+          <p>Setor hafalan langsung via mikrofon</p>
         </div>
-        <div class="game-mode-card" id="modeArtiCard" onclick="app.setGameMode('arti')">
-          <span class="active-tag">✓ AKTIF</span>
-          <span class="gm-emoji">📖</span>
-          <div class="gm-title">Susun Arti</div>
-          <div class="gm-desc">Terjemah per halaman</div>
+        <div class="mode-card" id="modeArtiCard" onclick="app.setGameMode('arti')">
+          <span class="mode-check">AKTIF</span>
+          <div class="mode-icon-box ic-steel">🌿</div>
+          <h4>Susun Arti</h4>
+          <p>Pahami terjemah ayat per halaman</p>
         </div>
-        <div class="game-mode-card" id="modeSambungCard" onclick="app.openSambungHalaman()">
-          <span class="gm-emoji">🔗</span>
-          <div class="gm-title">Sambung Hal.</div>
-          <div class="gm-desc">Awal & akhir 1/20–20/20</div>
+        <div class="mode-card" id="modeSambungCard" onclick="app.openSambungHalaman()">
+          <div class="mode-icon-box ic-gold">🔗</div>
+          <h4>Sambung Hal.</h4>
+          <p>Uji awal & akhir halaman 1–20</p>
         </div>
       </div>
 
-      <div class="surah-strip">
-        <span class="surah-strip-name" id="stripSurahName">-</span>
+      <div class="surah-bar">
+        <span class="title" id="stripSurahName">-</span>
         <button class="btn-reset-pill" onclick="app.resetJuzProgress()">↻ Reset</button>
-        <span class="surah-strip-ar arabic" id="stripSurahAr">-</span>
+        <span class="ar arabic" id="stripSurahAr">-</span>
       </div>
 
       <div class="pages-grid" id="pagesGrid"></div>
 
       <div style="text-align:center;">
         <div class="total-stars-pill">
-          <span class="coin-icon">★</span>
+          <span>★</span>
           <span id="juzStarsCounter">0/60</span>
         </div>
       </div>
@@ -626,20 +572,20 @@
   <!-- VIEW 2: ARENA MUSHAF MADINAH 15 BARIS -->
   <section id="view-arena" class="hidden" style="flex:1;min-height:0;display:flex;flex-direction:column;">
     <div class="arena-header">
-      <button class="circle-btn" onclick="app.exitArena()">✕</button>
-      <button class="circle-btn" onclick="app.stepPage(-1)">‹</button>
+      <button class="icon-btn" onclick="app.exitArena()">✕</button>
+      <button class="icon-btn" onclick="app.stepPage(-1)">‹</button>
       <div class="arena-title-center">
         <div class="arena-surah-hal" id="arenaHeaderTitle">-</div>
         <div class="arena-surah-ar arabic" id="arenaHeaderAr">-</div>
       </div>
-      <button class="circle-btn" onclick="app.stepPage(1)">›</button>
-      <button class="circle-btn" id="arenaSoundBtn" onclick="app.toggleSound()">🔊</button>
+      <button class="icon-btn" onclick="app.stepPage(1)">›</button>
+      <button class="icon-btn" id="arenaSoundBtn" onclick="app.toggleSound()">🔊</button>
     </div>
 
     <div class="arena-status-row">
       <div class="hearts-box" id="heartsDisplay">❤️❤️❤️❤️❤️</div>
-      <div class="mini-coin-pill"><span id="arenaCoins">0</span> ⭐</div>
-      <button class="btn-reset-pill" style="padding:5px 11px;" onclick="app.resetCurrentPage()">↻ Reset surah</button>
+      <div class="mini-coin-pill">★ <span id="arenaCoins">0</span></div>
+      <button class="btn-reset-pill" onclick="app.resetCurrentPage()">↻ Reset</button>
     </div>
 
     <div class="mushaf-15-frame" id="mushafCard"></div>
@@ -650,14 +596,14 @@
   <!-- VIEW 3: SAMBUNG HALAMAN -->
   <section id="view-sambung" class="hidden" style="flex:1;min-height:0;display:flex;flex-direction:column;">
     <div class="arena-header">
-      <button class="circle-btn" onclick="app.showView('home')">✕</button>
-      <button class="circle-btn" onclick="app.stepSambungJuz(-1)" title="Juz Sebelumnya">‹</button>
+      <button class="icon-btn" onclick="app.showView('home')">✕</button>
+      <button class="icon-btn" onclick="app.stepSambungJuz(-1)" title="Juz Sebelumnya">‹</button>
       <div class="arena-title-center">
         <div class="arena-surah-hal" id="sambungHeaderTitle">Sambung Halaman</div>
         <div class="arena-surah-ar arabic" id="sambungHeaderAr">-</div>
       </div>
-      <button class="circle-btn" onclick="app.stepSambungJuz(1)" title="Juz Berikutnya">›</button>
-      <button class="btn-reset-pill" style="padding:6px 11px;" onclick="app.resetSambungHalaman()">↻ Reset</button>
+      <button class="icon-btn" onclick="app.stepSambungJuz(1)" title="Juz Berikutnya">›</button>
+      <button class="btn-reset-pill" onclick="app.resetSambungHalaman()">↻ Reset</button>
     </div>
 
     <div id="sambungErrorArea" class="hidden"></div>
@@ -685,16 +631,19 @@ const pad2 = n => String(n).padStart(2, '0');
 const pad3 = n => String(n).padStart(3, '0');
 const AVATAR_OPTIONS = ["👦", "👧", "🧕", "👳‍♂️", "🧔", "🧒", "🌟", "📖"];
 
+// 1. Bypass tanda waqaf / ornamen mushaf (ۛ ۖ ۗ ۚ ۙ ۜ ۞ ۩ ۝)
 function isWaqafOrOrnament(word) {
   const clean = (word || '')
     .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640\u0660-\u0669\s]/g, '');
   return clean.length === 0 || !/[\u0621-\u064A]/.test(clean);
 }
 
+// 2. Ringkas vokal panjang saat membaca mad 6 harakat (لاااام -> لام)
 function collapseStretchedVowels(text) {
   return (text || '').replace(/([اوي])\1+/g, '$1');
 }
 
+// 3. Normalisasi standar teks Arab (Rasm Utsmani <-> Imla'i)
 function normalizeArabic(text) {
   const base = (text || '')
     .replace(/و\u0670/g, 'ا')
@@ -710,6 +659,7 @@ function normalizeArabic(text) {
   return collapseStretchedVowels(base);
 }
 
+// 4. Rangka konsonan (الرحمن == الرحمان & العلمين == العالمين)
 function getConsonantSkeleton(normWord) {
   if (!normWord || normWord.length <= 2) return normWord;
   if (normWord.startsWith('ال') && normWord.length > 3) {
@@ -718,6 +668,7 @@ function getConsonantSkeleton(normWord) {
   return normWord[0] + normWord.slice(1).replace(/ا/g, '');
 }
 
+// 5. Kamus pelafalan 14 Huruf Muqatta'at
 const MUQATTAAT_MAP = {
   'الم': ['الف لام ميم', 'الم', 'الفلامميم'],
   'المص': ['الف لام ميم صاد', 'المص'],
@@ -820,8 +771,8 @@ const app = {
         return `
           <div class="prof-item ${p.id === this.state.activeProfileId ? 'active' : ''}" onclick="app.selectProfile('${p.id}')">
             <div class="prof-avatar-big">${p.avatar}</div>
-            <div style="font-size:1.05rem;font-weight:700;">${p.name}</div>
-            <div style="font-size:0.8rem;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;color:var(--teak-dark);">${p.coins} ★ • ${totalStars} Bintang</div>
+            <div style="font-size:0.96rem;font-weight:800;color:var(--navy-deep);">${p.name}</div>
+            <div style="font-size:0.76rem;font-weight:700;color:var(--teak);">★ ${p.coins} • ${totalStars} Bintang</div>
           </div>
         `;
       }).join('');
@@ -936,14 +887,6 @@ const app = {
     document.getElementById('modeAyatCard').classList.toggle('active', mode === 'ayat');
     document.getElementById('modeSuaraCard').classList.toggle('active', mode === 'suara');
     document.getElementById('modeArtiCard').classList.toggle('active', mode === 'arti');
-
-    const labels = {
-      ayat: "Mode aktif: Susun Ayat — Ketuk kotak halaman di bawah 👇",
-      suara: "Mode aktif: Tasmi' Suara 🎤 — Ketuk kotak halaman di bawah untuk mulai membaca!",
-      arti: "Mode aktif: Susun Arti 📖 — Ketuk kotak halaman di bawah!"
-    };
-    const banner = document.getElementById('modeStatusBanner');
-    if (banner) banner.textContent = labels[mode] || labels.ayat;
   },
 
   resetJuzProgress() {
@@ -964,9 +907,7 @@ const app = {
       container.innerHTML = `
         <div class="json-notice">
           <h3 style="margin-bottom:6px;">Menunggu File Master Index</h3>
-          <p style="font-size:0.9rem;font-family:'Plus Jakarta Sans',sans-serif;color:var(--stone-taupe);">
-            Siapkan file daftar juz dan surah di:
-          </p>
+          <p style="font-size:0.86rem;color:var(--slate-blue);">Siapkan file daftar juz dan surah di:</p>
           <code>data/master-index.json</code>
         </div>
       `;
@@ -996,14 +937,14 @@ const app = {
 
       const cardClass = isNewCard ? 'current-new' : (stars > 0 ? 'completed' : '');
       const middleContent = isNewCard
-        ? `<div class="pt-new-badge">NEW!</div>`
-        : `<div class="pt-stars">${'★'.repeat(stars)}${'★'.repeat(3 - stars).replace(/★/g, '<span style="opacity:0.35">★</span>')}</div>`;
+        ? `<div class="new-tag">MULAI</div>`
+        : `<div class="stars">${'★'.repeat(stars)}${'★'.repeat(3 - stars).replace(/★/g, '<span style="opacity:0.4">★</span>')}</div>`;
 
       gridHtml += `
-        <div class="page-tile ${cardClass}" onclick="app.openPageArena(${seqNum}, ${pageNum})">
-          <div class="pt-num">${seqNum}</div>
+        <div class="page-card ${cardClass}" onclick="app.openPageArena(${seqNum}, ${pageNum})">
+          <div class="num">${seqNum}</div>
           ${middleContent}
-          <div class="pt-hal">hal ${pageNum}</div>
+          <div class="hal">hal ${pageNum}</div>
         </div>
       `;
     }
@@ -1078,7 +1019,7 @@ const app = {
     const micBtn = document.getElementById('micToggleBtn');
     if (micBtn) {
       micBtn.classList.remove('listening');
-      micBtn.innerHTML = '🎤 Mulai Baca Halaman Ini';
+      micBtn.innerHTML = '🎙️ Mulai Baca Halaman Ini';
     }
   },
 
@@ -1217,7 +1158,7 @@ const app = {
 
     document.getElementById('arenaHeaderTitle').textContent = `${juzObj.surahName} • hal ${pageNum}`;
     document.getElementById('arenaHeaderAr').textContent = juzObj.surahAr;
-    document.getElementById('mushafCard').innerHTML = `<div style="text-align:center;padding:40px 10px;font-family:'Plus Jakarta Sans',sans-serif;color:var(--stone-taupe);">Memuat mushaf 15 baris...</div>`;
+    document.getElementById('mushafCard').innerHTML = `<div style="text-align:center;padding:40px 10px;color:var(--slate-blue);font-weight:600;">Memuat mushaf 15 baris...</div>`;
 
     try {
       const juzMap = await this.getJuzMap(juzObj.juz);
@@ -1298,9 +1239,9 @@ const app = {
       this.renderArena();
     } catch (err) {
       document.getElementById('mushafCard').innerHTML = `
-        <div class="json-notice" style="font-family:'Plus Jakarta Sans',sans-serif;">
+        <div class="json-notice">
           <h3 style="color:var(--red-alert);margin-bottom:6px;">Data Halaman Belum Lengkap</h3>
-          <p style="font-size:0.88rem;color:var(--stone-taupe);">${err.message}</p>
+          <p style="font-size:0.86rem;color:var(--slate-blue);">${err.message}</p>
         </div>
       `;
       document.getElementById('bottomDock').innerHTML = '';
@@ -1331,21 +1272,21 @@ const app = {
     if (this.state.gameMode === 'suara') {
       dock.innerHTML = `
         <div class="dock-top">
-          <div class="dock-hint-text">🎤 Bacalah ayat yang disorot</div>
+          <div class="dock-hint-text">🎙️ Bacalah ayat yang disorot</div>
           <div class="dock-actions">
             <button class="bulb-pill qari-pill" id="qariPlayBtn" onclick="app.playCurrentAyahAudio()">🔊 Dengar</button>
             <button class="bulb-pill" id="hintBtn" onclick="app.useHint()">💡 <span id="hintCount">3</span></button>
           </div>
         </div>
         <div class="voice-panel">
-          <button class="mic-btn-big" id="micToggleBtn" onclick="app.toggleVoiceRecognition()">🎤 Mulai Baca Halaman Ini</button>
+          <button class="mic-btn-big" id="micToggleBtn" onclick="app.toggleVoiceRecognition()">🎙️ Mulai Baca Halaman Ini</button>
           <div class="live-transcript-box arabic" id="liveTranscriptBox">...</div>
         </div>
       `;
     } else {
       dock.innerHTML = `
         <div class="dock-top">
-          <div class="dock-hint-text">👆 Ketuk kata berikutnya</div>
+          <div class="dock-hint-text">Pilih kata yang disorot:</div>
           <div class="dock-actions">
             <button class="bulb-pill qari-pill" id="qariPlayBtn" onclick="app.playCurrentAyahAudio()">🔊 Dengar</button>
             <button class="bulb-pill" id="hintBtn" onclick="app.useHint()">💡 <span id="hintCount">3</span></button>
@@ -1377,7 +1318,7 @@ const app = {
 
       const wordsHtml = ln.wordIndices.map(item => {
         if (item.isOrnament) {
-          if (item.isWaqaf) return `<span style="color:var(--terracotta-wood);margin:0 1px;">${item.text}</span>`;
+          if (item.isWaqaf) return `<span style="color:var(--terracotta);margin:0 1px;">${item.text}</span>`;
           return `<span class="ayah-end-mark">${item.text.replace('۝', '')}</span>`;
         }
         const tok = ar.tokens[item.tokenIdx];
@@ -1405,8 +1346,8 @@ const app = {
       this.stopVoiceRecognition();
       document.getElementById('bottomDock').innerHTML = `
         <div style="text-align:center;padding:8px;">
-          <div style="font-size:1.05rem;font-weight:700;color:var(--red-alert);margin-bottom:8px;">💔 Nyawa habis! Yuk coba ulangi lagi.</div>
-          <button class="btn-reset-pill" style="padding:9px 20px;font-size:0.92rem;" onclick="app.resetCurrentPage()">↻ Ulangi Halaman Ini</button>
+          <div style="font-size:0.98rem;font-weight:800;color:var(--red-alert);margin-bottom:8px;">💔 Nyawa habis! Yuk coba ulangi lagi.</div>
+          <button class="btn-reset-pill" style="padding:8px 18px;font-size:0.86rem;" onclick="app.resetCurrentPage()">↻ Ulangi Halaman Ini</button>
         </div>
       `;
       return;
@@ -1426,11 +1367,11 @@ const app = {
 
       document.getElementById('bottomDock').innerHTML = `
         <div style="text-align:center;padding:4px;">
-          <div style="font-size:1.12rem;font-weight:700;color:var(--teak-dark);margin-bottom:3px;">🎉 MasyaAllah! Halaman ${ar.pageNum} Selesai!</div>
-          <div style="font-size:1.15rem;margin-bottom:6px;">${'⭐'.repeat(earnedStars)} (+25 Koin)</div>
+          <div style="font-size:1.05rem;font-weight:800;color:var(--navy-deep);margin-bottom:3px;">🎉 MasyaAllah! Halaman ${ar.pageNum} Selesai!</div>
+          <div style="font-size:1.1rem;margin-bottom:6px;">${'⭐'.repeat(earnedStars)} (+25 Koin)</div>
           <div style="display:flex;gap:8px;justify-content:center;">
-            <button class="btn-reset-pill" style="padding:8px 14px;" onclick="app.resetCurrentPage()">↻ Ulangi</button>
-            <button class="btn-reset-pill" style="background:var(--teak-dark);border-bottom-color:var(--teak-deep);padding:8px 16px;" onclick="app.stepPage(1)">Halaman Berikutnya ›</button>
+            <button class="btn-reset-pill" style="padding:7px 14px;" onclick="app.resetCurrentPage()">↻ Ulangi</button>
+            <button class="btn-primary-navy" style="width:auto;padding:7px 16px;font-size:0.84rem;" onclick="app.stepPage(1)">Halaman Berikutnya ›</button>
           </div>
         </div>
       `;
@@ -1529,7 +1470,7 @@ const app = {
       errBox.innerHTML = `
         <div class="json-notice">
           <h3 style="color:var(--red-alert);margin-bottom:6px;">File Sambung Halaman Belum Tersedia</h3>
-          <p style="font-size:0.88rem;font-family:'Plus Jakarta Sans',sans-serif;color:var(--stone-taupe);">${err.message}</p>
+          <p style="font-size:0.86rem;color:var(--slate-blue);">${err.message}</p>
         </div>
       `;
     }
@@ -1587,8 +1528,8 @@ const app = {
       if (p) { p.coins += 50; this.saveProfilesToStorage(); }
       label.textContent = "🎉 MasyaAllah! Semua halaman terhubung (+50 Koin)!";
       pool.innerHTML = `
-        <button class="btn-reset-pill" style="padding:10px;justify-content:center;" onclick="app.resetSambungHalaman()">↻ Ulangi</button>
-        <button class="btn-reset-pill" style="background:var(--teak-dark);border-bottom-color:var(--teak-deep);padding:10px;justify-content:center;" onclick="app.showView('home')">Menu Utama</button>
+        <button class="btn-reset-pill" style="padding:9px;justify-content:center;" onclick="app.resetSambungHalaman()">↻ Ulangi</button>
+        <button class="btn-primary-navy" style="padding:9px;font-size:0.86rem;" onclick="app.showView('home')">Menu Utama</button>
       `;
       return;
     }
@@ -1599,7 +1540,7 @@ const app = {
 
     const choices = unsolved.map(r => r[r.hideSide]).sort(() => Math.random() - 0.5);
     pool.innerHTML = choices.map(txt => `
-      <div class="word-tile" style="font-size:1.25rem;padding:5px 8px;" onclick="app.pickSambungChoice(this, '${txt.replace(/'/g, "\\'")}')">${txt}</div>
+      <div class="word-tile" style="font-size:1.22rem;padding:5px 8px;" onclick="app.pickSambungChoice(this, '${txt.replace(/'/g, "\\'")}')">${txt}</div>
     `).join('');
   },
 
