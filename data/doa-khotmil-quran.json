@@ -1,0 +1,13 @@
+{
+  "title": "Doa Khotmil Qur'an",
+  "titleAr": "دُعَاءُ خَتْمِ الْقُرْآنِ",
+  "lines": [
+    { "line": 1, "type": "header", "text": "دُعَاءُ خَتْمِ الْقُرْآنِ" },
+    { "line": 2, "type": "text", "text": "اللَّهُمَّ ارْحَمْنَا بِالْقُرْآنِ" },
+    { "line": 3, "type": "text", "text": "وَاجْعَلْهُ لَنَا إِمَامًا وَنُورًا وَهُدًى وَرَحْمَةً" }
+  ],
+  "artiLines": [
+    "Ya Allah, rahmatilah kami dengan Al-Qur'an.",
+    "Dan jadikanlah ia bagi kami sebagai pemimpin, cahaya, petunjuk, dan rahmat."
+  ]
+}
