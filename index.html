@@ -2200,12 +2200,13 @@ const app = {
         }
 
         if (activeMode === 'arti') {
-          const artiList = Array.isArray(doaData.artiLines) ? doaData.artiLines : [];
-          if (artiList.length === 0) {
-            throw new Error(`Terjemahan Doa Khotmil Qur'an belum ditambahkan di data/doa-khotmil-quran.json`);
+          const rawLines = Array.isArray(doaData.lines) ? doaData.lines : [];
+          const translatedLines = rawLines.filter(ln => ln.type !== 'header' && ln.arti);
+          if (translatedLines.length === 0) {
+            throw new Error(`Terjemahan per baris belum tersedia di data/doa-khotmil-quran.json`);
           }
-          artiList.forEach(txt => {
-            const words = String(txt || '').trim().split(/\s+/).filter(Boolean);
+          translatedLines.forEach(ln => {
+            const words = String(ln.arti || '').trim().split(/\s+/).filter(Boolean);
             const wordIndices = [];
             words.forEach(w => {
               const tokenIdx = tokens.length;
