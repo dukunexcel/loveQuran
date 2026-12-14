@@ -562,7 +562,16 @@
       font-size: 0.92rem; line-height: 1.55; justify-content: flex-start; flex-wrap: wrap; white-space: normal; gap: 4px;
     }
 
-    .mushaf-15-frame.doa-scroll-mode { overflow-y: auto; justify-content: flex-start; gap: 4px; }
+    .mushaf-15-frame.doa-scroll-mode {
+      overflow-y: auto;
+      justify-content: flex-start;
+      gap: 4px;
+      scrollbar-width: none;        /* Firefox */
+      -ms-overflow-style: none;     /* IE / Edge lama */
+    }
+    .mushaf-15-frame.doa-scroll-mode::-webkit-scrollbar {
+      display: none;                /* Chrome, Safari, Opera, Android WebView */
+    }
     .mushaf-15-frame.doa-scroll-mode .mushaf-line-row {
       flex: none;
       min-height: 32px;
