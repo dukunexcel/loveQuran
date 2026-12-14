@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#071739" />
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="icon-192.png" />
-  <title>Fun Tahfidh — BUQ Betengan</title>
+  <title>Play Tahfidh — BUQ Betengan</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -556,22 +556,28 @@
     }
     .mushaf-line-bismillah { justify-content: center; color: var(--navy-deep); font-size: 1.1rem; }
 
-    .mushaf-15-frame.arti-mode { overflow-y: auto; justify-content: flex-start; gap: 4px; }
+    .mushaf-15-frame.arti-mode {
+      overflow-y: auto;
+      justify-content: flex-start;
+      gap: 4px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .mushaf-15-frame.arti-mode::-webkit-scrollbar { display: none; }
     .mushaf-15-frame.arti-mode .mushaf-line-row {
       flex: none; direction: ltr; font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 0.92rem; line-height: 1.55; justify-content: flex-start; flex-wrap: wrap; white-space: normal; gap: 4px;
     }
 
+    /* MODE DOA: BISA DI-SCROLL MANUAL (MOUSE/SENTUH), SCROLLBAR DISEMBUNYIKAN, TANPA AUTO-SCROLL */
     .mushaf-15-frame.doa-scroll-mode {
       overflow-y: auto;
       justify-content: flex-start;
       gap: 4px;
-      scrollbar-width: none;        /* Firefox */
-      -ms-overflow-style: none;     /* IE / Edge lama */
+      scrollbar-width: none;
+      -ms-overflow-style: none;
     }
-    .mushaf-15-frame.doa-scroll-mode::-webkit-scrollbar {
-      display: none;                /* Chrome, Safari, Opera, Android WebView */
-    }
+    .mushaf-15-frame.doa-scroll-mode::-webkit-scrollbar { display: none; }
     .mushaf-15-frame.doa-scroll-mode .mushaf-line-row {
       flex: none;
       min-height: 32px;
@@ -1341,12 +1347,14 @@ const app = {
           };
         }
         if (!p.savedArenaByMode) {
-          p.savedArenaByMode = { ayat: {}, suara: {}, arti: {} };
+          p.savedArenaByMode = { ayat: { 1: {}, 2: {} }, suara: { 1: {}, 2: {} }, arti: { 1: {}, 2: {} } };
           if (p.savedArena) {
             Object.entries(p.savedArena).forEach(([pg, st]) => {
               const m = st.gameMode || 'ayat';
+              const lvl = st.level || 1;
               if (!p.savedArenaByMode[m]) p.savedArenaByMode[m] = {};
-              p.savedArenaByMode[m][pg] = st;
+              if (!p.savedArenaByMode[m][lvl]) p.savedArenaByMode[m][lvl] = {};
+              p.savedArenaByMode[m][lvl][pg] = st;
             });
           }
         }
@@ -1435,10 +1443,17 @@ const app = {
     return found ? found.labelPage : (sysPage - 1);
   },
 
-  getSavedPageState(sysPage, mode = this.state.gameMode) {
+  getSavedPageState(sysPage, mode = this.state.gameMode, level = this.state.level) {
     const p = this.getActiveProfile();
     if (!p || !p.savedArenaByMode || !p.savedArenaByMode[mode]) return null;
-    return p.savedArenaByMode[mode][sysPage] || null;
+    const modeBucket = p.savedArenaByMode[mode];
+    if (modeBucket[level] && modeBucket[level][sysPage]) {
+      return modeBucket[level][sysPage];
+    }
+    if (modeBucket[sysPage] && (!modeBucket[sysPage].level || modeBucket[sysPage].level === level)) {
+      return modeBucket[sysPage];
+    }
+    return null;
   },
 
   saveCurrentPageState() {
@@ -1449,23 +1464,31 @@ const app = {
     if (ar.cursor === 0 && this.state.elapsedSeconds === 0 && ar.hearts === 5) return;
 
     const mode = ar.mode || this.state.gameMode;
-    if (!p.savedArenaByMode) p.savedArenaByMode = { ayat: {}, suara: {}, arti: {} };
+    const lvl = ar.level || this.state.level;
+    if (!p.savedArenaByMode) p.savedArenaByMode = {};
     if (!p.savedArenaByMode[mode]) p.savedArenaByMode[mode] = {};
+    if (!p.savedArenaByMode[mode][lvl]) p.savedArenaByMode[mode][lvl] = {};
 
-    p.savedArenaByMode[mode][ar.pageNum] = {
+    p.savedArenaByMode[mode][lvl][ar.pageNum] = {
       cursor: ar.cursor,
       hearts: ar.hearts,
       elapsedSeconds: this.state.elapsedSeconds,
       gameMode: mode,
-      level: this.state.level
+      level: lvl
     };
     this.saveProfilesToStorage();
   },
 
-  clearSavedPageState(sysPage, mode = this.state.gameMode) {
+  clearSavedPageState(sysPage, mode = this.state.gameMode, level = this.state.level) {
     const p = this.getActiveProfile();
     if (!p || !p.savedArenaByMode || !p.savedArenaByMode[mode]) return;
-    delete p.savedArenaByMode[mode][sysPage];
+    const modeBucket = p.savedArenaByMode[mode];
+    if (modeBucket[level]) {
+      delete modeBucket[level][sysPage];
+    }
+    if (modeBucket[sysPage]) {
+      delete modeBucket[sysPage];
+    }
     this.saveProfilesToStorage();
   },
 
@@ -1546,7 +1569,7 @@ const app = {
       avatar: this.state.selectedAvatar,
       totalSeconds: 0,
       progressByMode: { ayat: {}, suara: {}, arti: {}, sambung: {} },
-      savedArenaByMode: { ayat: {}, suara: {}, arti: {} },
+      savedArenaByMode: { ayat: { 1: {}, 2: {} }, suara: { 1: {}, 2: {} }, arti: { 1: {}, 2: {} } },
       savedSambungByJuz: {}
     };
     this.state.profiles.push(newProf);
@@ -1817,6 +1840,12 @@ const app = {
     this.state.level = lvl;
     document.getElementById('lvl1Card').classList.toggle('active', lvl === 1);
     document.getElementById('lvl2Card').classList.toggle('active', lvl === 2);
+    if (this.state.arena) {
+      this.state.arena.level = lvl;
+      this.renderArena();
+    } else if (document.getElementById('view-home') && !document.getElementById('view-home').classList.contains('hidden')) {
+      this.renderHome();
+    }
   },
 
   setGameMode(mode) {
@@ -1845,7 +1874,10 @@ const app = {
     spec.pages.forEach(pgItem => {
       delete progMap[pgItem.sysPage];
       if (p.savedArenaByMode && p.savedArenaByMode[mode]) {
-        delete p.savedArenaByMode[mode][pgItem.sysPage];
+        const modeBucket = p.savedArenaByMode[mode];
+        if (modeBucket[1]) delete modeBucket[1][pgItem.sysPage];
+        if (modeBucket[2]) delete modeBucket[2][pgItem.sysPage];
+        delete modeBucket[pgItem.sysPage];
       }
     });
     if (mode === 'sambung') {
@@ -1883,6 +1915,7 @@ const app = {
     const juzObj = this.state.juzList[this.state.juzIndex];
     const p = this.getActiveProfile();
     const activeMode = this.state.gameMode;
+    const activeLevel = this.state.level;
     const progMap = this.getModeProgressMap(p, activeMode);
     const spec = this.getJuzPageSpec(juzObj);
 
@@ -1936,7 +1969,7 @@ const app = {
     spec.pages.forEach(pgItem => {
       const { seqNum, sysPage, labelPage, isDoa } = pgItem;
       const stars = progMap[sysPage] || 0;
-      const savedArena = this.getSavedPageState(sysPage, activeMode);
+      const savedArena = this.getSavedPageState(sysPage, activeMode, activeLevel);
 
       const isNewCard = (!isDoa && stars === 0 && !savedArena && !firstUncompletedFound);
       if (isNewCard) firstUncompletedFound = true;
@@ -2162,16 +2195,13 @@ const app = {
     this.requestWakeLock();
 
     const activeMode = this.state.gameMode;
+    const activeLevel = this.state.level;
     if (activeMode === 'suara' && !this.refreshOnlineFlag()) {
       this.syncConnectivityUI();
       return;
     }
 
-    const saved = this.getSavedPageState(sysPage, activeMode);
-    if (saved && saved.level) {
-      this.setLevel(saved.level);
-    }
-
+    const saved = this.getSavedPageState(sysPage, activeMode, activeLevel);
     this.resetPageTimer(saved ? (saved.elapsedSeconds || 0) : 0, 'arena');
 
     const juzObj = this.state.juzList[this.state.juzIndex];
@@ -2199,8 +2229,9 @@ const app = {
           document.getElementById('arenaHeaderAr').textContent = doaData.titleAr;
         }
 
+        const rawLines = Array.isArray(doaData.lines) ? doaData.lines : [];
+
         if (activeMode === 'arti') {
-          const rawLines = Array.isArray(doaData.lines) ? doaData.lines : [];
           const translatedLines = rawLines.filter(ln => ln.type !== 'header' && ln.arti);
           if (translatedLines.length === 0) {
             throw new Error(`Terjemahan per baris belum tersedia di data/doa-khotmil-quran.json`);
@@ -2216,7 +2247,6 @@ const app = {
             renderedLines.push({ type: 'text', wordIndices });
           });
         } else {
-          const rawLines = Array.isArray(doaData.lines) ? doaData.lines : [];
           renderedLines = rawLines.map((ln, i) => {
             const lineObj = typeof ln === 'string' ? { line: i + 1, type: 'text', text: ln } : ln;
             if (lineObj.type === 'header' || lineObj.type === 'bismillah') {
@@ -2311,6 +2341,7 @@ const app = {
 
       this.state.arena = {
         mode: activeMode,
+        level: activeLevel,
         isDoa,
         seqNum,
         pageNum: sysPage,
@@ -2356,7 +2387,7 @@ const app = {
     this.resetPageTimer(0, 'arena');
     const ar = this.state.arena;
     if (!ar) return;
-    this.clearSavedPageState(ar.pageNum, ar.mode || this.state.gameMode);
+    this.clearSavedPageState(ar.pageNum, ar.mode || this.state.gameMode, ar.level || this.state.level);
     ar.tokens.forEach(t => t.revealed = false);
     ar.cursor = 0; ar.hearts = 5;
     this.restoreDock();
@@ -2400,9 +2431,11 @@ const app = {
 
   renderArena() {
     const ar = this.state.arena;
+    if (!ar) return;
     const mode = ar.mode || this.state.gameMode;
     const isArti = mode === 'arti';
-    const hideStyle = this.state.level === 1 ? 'ghost' : 'blind';
+    const activeLevel = ar.level || this.state.level;
+    const hideStyle = activeLevel === 1 ? 'ghost' : 'blind';
     const p = this.getActiveProfile();
 
     document.getElementById('arenaStarsTop').textContent = this.getTotalStars(p);
@@ -2410,7 +2443,7 @@ const app = {
 
     const frame = document.getElementById('mushafCard');
     frame.classList.toggle('arti-mode', isArti);
-    frame.classList.toggle('doa-scroll-mode', Boolean(ar.isDoa));
+    frame.classList.toggle('doa-scroll-mode', Boolean(ar.isDoa) && !isArti);
 
     frame.innerHTML = ar.renderedLines.map(ln => {
       if (ln.type === 'header') return `<div class="mushaf-line-row mushaf-line-header arabic">${ln.text}</div>`;
@@ -2431,11 +2464,6 @@ const app = {
       return `<div class="mushaf-line-row ${isArti ? '' : 'arabic'}">${wordsHtml}</div>`;
     }).join('');
 
-    if (isArti || ar.isDoa) {
-      const activeEl = document.getElementById(`aw-${ar.cursor}`);
-      if (activeEl) activeEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-
     this.renderArenaBottomControls();
     this.syncConnectivityUI();
   },
@@ -2443,11 +2471,12 @@ const app = {
   renderArenaBottomControls() {
     const ar = this.state.arena;
     const mode = ar.mode || this.state.gameMode;
+    const lvl = ar.level || this.state.level;
 
     if (ar.hearts <= 0) {
       this.stopVoiceRecognition();
       this.stopPageTimer();
-      this.clearSavedPageState(ar.pageNum, mode);
+      this.clearSavedPageState(ar.pageNum, mode, lvl);
       document.getElementById('bottomDock').innerHTML = `
         <div style="text-align:center;padding:8px;">
           <div style="font-size:0.98rem;font-weight:800;color:var(--red-alert);margin-bottom:8px;">💔 Nyawa habis! Yuk coba ulangi lagi.</div>
@@ -2460,7 +2489,7 @@ const app = {
     if (ar.cursor >= ar.tokens.length) {
       this.stopVoiceRecognition();
       this.stopPageTimer();
-      this.clearSavedPageState(ar.pageNum, mode);
+      this.clearSavedPageState(ar.pageNum, mode, lvl);
       const finalTime = formatMMSS(this.state.elapsedSeconds);
       const earnedStars = ar.hearts >= 5 ? 3 : (ar.hearts >= 3 ? 2 : 1);
       const p = this.getActiveProfile();
@@ -2672,11 +2701,6 @@ const app = {
         </div>
       `;
     }).join('');
-
-    const activeEl = document.getElementById(`nbait-${sb.activeRowIdx}`);
-    if (activeEl) {
-      activeEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
 
     this.renderSambungChoices();
   },
