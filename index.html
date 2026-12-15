@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#071739" />
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="icon-192.png" />
-  <title>Play Tahfidh — BUQ Betengan</title>
+  <title>Fun Tahfidh — BUQ Betengan</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -448,53 +448,64 @@
       position: absolute;
       top: 8px;
       right: 8px;
+      left: auto;
       display: inline-flex;
       align-items: center;
       gap: 4px;
       z-index: 2;
     }
+
+    .mode-reset-btn,
     .mode-check {
-      font-size: 0.6rem;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 99px;
-      background: var(--navy-deep);
-      color: #fff;
-      display: none;
-    }
-    .mode-card.active .mode-check {
-      display: inline-block;
-    }
-    .mode-reset-btn {
-      background: rgba(192, 57, 43, 0.12);
-      color: var(--red-alert);
-      border: 1px solid rgba(192, 57, 43, 0.4);
-      padding: 2px 7px;
+      position: static;
+      top: auto;
+      right: auto;
+      height: 18px;
+      padding: 0 7px;
       border-radius: 99px;
       font-family: inherit;
       font-size: 0.58rem;
       font-weight: 800;
-      line-height: 1.2;
+      line-height: 1;
+      letter-spacing: 0.2px;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      box-sizing: border-box;
+    }
+
+    .mode-reset-btn {
+      background: rgba(192, 57, 43, 0.12);
+      color: var(--red-alert);
+      border: 1px solid rgba(192, 57, 43, 0.4);
       cursor: pointer;
       display: none;
     }
-    .mode-card.active .mode-reset-btn:not(.hidden) {
-      display: inline-flex;
-      align-items: center;
-      gap: 2px;
-    }
-    .mode-reset-btn:active {
-      background: var(--red-alert);
+    .mode-card.active .mode-reset-btn:not(.hidden) { display: inline-flex; gap: 2px; }
+    .mode-reset-btn:active { background: var(--red-alert); color: #fff; }
+
+    .mode-check {
+      background: var(--navy-deep);
       color: #fff;
+      border: 1px solid var(--navy-deep);
+      display: none;
     }
+    .mode-card.active .mode-check { display: inline-flex; }
 
     .btn-reset-pill {
       background: rgba(192, 57, 43, 0.1);
       color: var(--red-alert);
       border: 1px solid rgba(192, 57, 43, 0.35);
-      padding: 4px 10px; border-radius: 99px;
-      font-family: inherit; font-size: 0.74rem; font-weight: 700;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
     }
     .btn-reset-pill:active { background: var(--red-alert); color: #fff; }
 
