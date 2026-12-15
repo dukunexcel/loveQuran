@@ -1912,10 +1912,32 @@ const app = {
     this.renderHome(false);
   },
 
+  syncSelectionUI() {
+    const lvl = this.state.level;
+    const mode = this.state.gameMode;
+
+    const lvl1 = document.getElementById('lvl1Card');
+    const lvl2 = document.getElementById('lvl2Card');
+    if (lvl1) lvl1.classList.toggle('active', lvl === 1);
+    if (lvl2) lvl2.classList.toggle('active', lvl === 2);
+
+    const modeMap = {
+      ayat: 'modeAyatCard',
+      suara: 'modeSuaraCard',
+      arti: 'modeArtiCard',
+      sambung: 'modeSambungCard'
+    };
+    Object.entries(modeMap).forEach(([key, cardId]) => {
+      const card = document.getElementById(cardId);
+      if (card) card.classList.toggle('active', mode === key);
+    });
+
+    this.syncModeResetButtons();
+  },
+
   setLevel(lvl) {
     this.state.level = lvl;
-    document.getElementById('lvl1Card').classList.toggle('active', lvl === 1);
-    document.getElementById('lvl2Card').classList.toggle('active', lvl === 2);
+    this.syncSelectionUI();
 
     if (this.state.arena) {
       this.state.arena.level = lvl;
@@ -1935,12 +1957,12 @@ const app = {
       return;
     }
     this.state.gameMode = mode;
-    document.getElementById('modeAyatCard').classList.toggle('active', mode === 'ayat');
-    document.getElementById('modeSuaraCard').classList.toggle('active', mode === 'suara');
-    document.getElementById('modeArtiCard').classList.toggle('active', mode === 'arti');
-    document.getElementById('modeSambungCard').classList.toggle('active', mode === 'sambung');
-    this.syncModeResetButtons();
-    this.renderHome(true);
+    this.syncSelectionUI();
+
+    const homeEl = document.getElementById('view-home');
+    if (homeEl && !homeEl.classList.contains('hidden')) {
+      this.renderHome(true);
+    }
   },
 
   syncModeResetButtons() {
@@ -2029,7 +2051,7 @@ const app = {
   renderHome(updateOnly = false) {
     this.syncProfileUI();
     this.syncConnectivityUI();
-    this.syncModeResetButtons();
+    this.syncSelectionUI();
 
     const pop = document.getElementById('juzWheelPopover');
     const trigger = document.getElementById('juzTitleTrigger');
@@ -2078,11 +2100,12 @@ const app = {
       if (sambungJumpEl) {
         const savedSambung = this.getSavedSambungState(juzObj.juz);
         const hasPaused = savedSambung && savedSambung.activeRowIdx > 0;
+        const lvlLabel = activeLevel === 1 ? 'Level 1 (Dengan Bayangan)' : 'Level 2 (Tanpa Bayangan)';
         sambungJumpEl.classList.remove('hidden');
         sambungJumpEl.innerHTML = `
           <div class="sambung-jump-box">
             <div class="sambung-jump-juz">Juz ${juzObj.juz} • ${juzObj.surahName}</div>
-            <div class="sambung-jump-desc">${
+            <div class="sambung-jump-desc">${lvlLabel} — ${
               hasPaused
                 ? `Tersimpan jeda pada baris ke-${savedSambung.activeRowIdx + 1}. Lanjutkan atau mulai langsung ke Juz ${juzObj.juz}.`
                 : `Hubungkan akhir halaman ke awal halaman berikutnya dalam Juz ${juzObj.juz}.`
@@ -2093,7 +2116,7 @@ const app = {
           </div>
         `;
       }
-      document.getElementById('juzStarsCounter').textContent = `Sambung Hal.: ${totalStarsEarned}/${spec.pages.length * 3}`;
+      document.getElementById('juzStarsCounter').textContent = `Sambung Hal. (L${activeLevel}): ${totalStarsEarned}/${spec.pages.length * 3}`;
       return;
     }
 
@@ -2114,7 +2137,7 @@ const app = {
         cardEl.setAttribute('onclick', `app.openPageArena(${meta.seqNum}, ${meta.sysPage}, ${meta.isDoa ? 'true' : 'false'})`);
         cardEl.innerHTML = meta.innerHtml;
       });
-      document.getElementById('juzStarsCounter').textContent = `${MODE_LABELS[activeMode]}: ${totalStarsEarned}/${spec.pages.length * 3}`;
+      document.getElementById('juzStarsCounter').textContent = `${MODE_LABELS[activeMode]} (L${activeLevel}): ${totalStarsEarned}/${spec.pages.length * 3}`;
       return;
     }
 
@@ -2127,7 +2150,7 @@ const app = {
       `;
     }).join('');
 
-    document.getElementById('juzStarsCounter').textContent = `${MODE_LABELS[activeMode]}: ${totalStarsEarned}/${spec.pages.length * 3}`;
+    document.getElementById('juzStarsCounter').textContent = `${MODE_LABELS[activeMode]} (L${activeLevel}): ${totalStarsEarned}/${spec.pages.length * 3}`;
   },
 
   stopQariAudio() {
