@@ -388,60 +388,6 @@
       border-style: dashed;
       cursor: not-allowed;
     }
-    .mode-check {
-      position: absolute; top: 9px; right: 9px;
-      font-size: 0.6rem; font-weight: 800; padding: 2px 7px; border-radius: 99px;
-      background: var(--navy-deep); color: #fff; display: none;
-    }
-    .mode-card.active .mode-check { display: inline-block; }
-    .mode-offline-tag {
-      position: absolute; top: 9px; right: 9px;
-      font-size: 0.58rem; font-weight: 800; padding: 2px 6px; border-radius: 99px;
-      background: rgba(192, 57, 43, 0.14); color: var(--red-alert);
-    }
-
-    .mode-icon-box {
-      width: 28px; height: 28px; border-radius: 9px;
-      display: inline-flex; align-items: center; justify-content: center;
-      font-size: 0.98rem; margin-bottom: 4px;
-    }
-    .ic-navy { background: rgba(75, 99, 130, 0.14); }
-    .ic-terracotta { background: rgba(200, 159, 132, 0.24); }
-    .ic-steel { background: rgba(164, 181, 196, 0.26); }
-    .ic-gold { background: rgba(227, 195, 157, 0.34); }
-
-    .mode-card h4 { font-size: 0.88rem; font-weight: 800; color: var(--navy-deep); margin-bottom: 1px; }
-    .mode-card p { font-size: 0.68rem; color: var(--slate-blue); font-weight: 600; line-height: 1.25; }
-
-/* STRIP SURAH RATA TENGAH: LATIN DI ATAS, ARAB DI BAWAH */
-    .surah-bar {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 2px;
-      padding: 7px 12px;
-      background: var(--surface);
-      border: 1px solid var(--terracotta);
-      border-radius: 14px;
-      margin-bottom: 8px;
-    }
-    .surah-bar .title {
-      font-weight: 800;
-      font-size: 0.86rem;
-      color: var(--navy-deep);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 100%;
-    }
-    .surah-bar .ar {
-      font-size: 1.2rem;
-      color: var(--teak);
-      font-weight: 700;
-      line-height: 1.2;
-    }
 
     /* TOMBOL RESET DI DALAM KARTU MODE AKTIF (SEBELAH TEKS AKTIF) */
     .mode-card-badges {
@@ -481,8 +427,14 @@
       cursor: pointer;
       display: none;
     }
-    .mode-card.active .mode-reset-btn:not(.hidden) { display: inline-flex; gap: 2px; }
-    .mode-reset-btn:active { background: var(--red-alert); color: #fff; }
+    .mode-card.active .mode-reset-btn:not(.hidden) {
+      display: inline-flex;
+      gap: 2px;
+    }
+    .mode-reset-btn:active {
+      background: var(--red-alert);
+      color: #fff;
+    }
 
     .mode-check {
       background: var(--navy-deep);
@@ -490,22 +442,66 @@
       border: 1px solid var(--navy-deep);
       display: none;
     }
-    .mode-card.active .mode-check { display: inline-flex; }
+    .mode-card.active .mode-check {
+      display: inline-flex;
+    }
+
+    .mode-offline-tag {
+      position: absolute; top: 9px; right: 9px;
+      font-size: 0.58rem; font-weight: 800; padding: 2px 6px; border-radius: 99px;
+      background: rgba(192, 57, 43, 0.14); color: var(--red-alert);
+    }
+
+    .mode-icon-box {
+      width: 28px; height: 28px; border-radius: 9px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.98rem; margin-bottom: 4px;
+    }
+    .ic-navy { background: rgba(75, 99, 130, 0.14); }
+    .ic-terracotta { background: rgba(200, 159, 132, 0.24); }
+    .ic-steel { background: rgba(164, 181, 196, 0.26); }
+    .ic-gold { background: rgba(227, 195, 157, 0.34); }
+
+    .mode-card h4 { font-size: 0.88rem; font-weight: 800; color: var(--navy-deep); margin-bottom: 1px; }
+    .mode-card p { font-size: 0.68rem; color: var(--slate-blue); font-weight: 600; line-height: 1.25; }
+
+    /* STRIP SURAH RATA TENGAH: LATIN DI ATAS, ARAB DI BAWAH */
+    .surah-bar {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 2px;
+      padding: 7px 12px;
+      background: var(--surface);
+      border: 1px solid var(--terracotta);
+      border-radius: 14px;
+      margin-bottom: 8px;
+    }
+    .surah-bar .title {
+      font-weight: 800;
+      font-size: 0.86rem;
+      color: var(--navy-deep);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .surah-bar .ar {
+      font-size: 1.2rem;
+      color: var(--teak);
+      font-weight: 700;
+      line-height: 1.2;
+    }
 
     .btn-reset-pill {
       background: rgba(192, 57, 43, 0.1);
       color: var(--red-alert);
       border: 1px solid rgba(192, 57, 43, 0.35);
-      padding: 4px 10px;
-      border-radius: 99px;
-      font-family: inherit;
-      font-size: 0.74rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      flex-shrink: 0;
+      padding: 4px 10px; border-radius: 99px;
+      font-family: inherit; font-size: 0.74rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
     }
     .btn-reset-pill:active { background: var(--red-alert); color: #fff; }
 
@@ -1139,16 +1135,12 @@ function collapseStretchedVowels(text) {
 
 function normalizeArabic(text) {
   const base = (text || '')
-    // Fathah panjang / alif khanjariah (\u0670) -> alif
     .replace(/\u0670/g, 'ا')
-    // Variasi alif & hamzah -> alif
     .replace(/[إأآٱا]/g, 'ا')
-    // Alif maqshurah / ya / wau / ta marbuthah
     .replace(/ى/g, 'ي')
     .replace(/ؤ/g, 'و')
     .replace(/ئ/g, 'ي')
     .replace(/ة/g, 'ه')
-    // Hapus harakat, tanda baca, dan tanda waqaf/ornamen
     .replace(/[\u0610-\u061A\u064B-\u065F\u06D6-\u06ED\u0640]/g, '')
     .replace(/[^\u0621-\u064A\s]/g, '')
     .trim()
@@ -1201,7 +1193,6 @@ function isWordMatched(spoken, targetNorm, fullSpokenNorm) {
     if (spoken.includes(targetNorm) || targetNorm.includes(spoken)) return true;
   }
 
-  // Pencocokan tanpa huruf alif untuk menangani perbedaan fathah panjang / alif khanjariah
   const spokenNoAlif = spoken.replace(/ا/g, '');
   const targetNoAlif = targetNorm.replace(/ا/g, '');
   if (targetNoAlif.length >= 2 && spokenNoAlif.length >= 2) {
@@ -1287,7 +1278,7 @@ const app = {
       }
     }
     this.syncConnectivityUI();
-    this.renderHome();
+    this.renderHome(true);
     if (this.state.arena) this.renderArena();
   },
 
@@ -1305,7 +1296,7 @@ const app = {
         }
       }
       this.syncConnectivityUI();
-      this.renderHome();
+      this.renderHome(true);
       if (this.state.arena) this.renderArena();
     };
 
@@ -1412,7 +1403,7 @@ const app = {
     } else {
       this.syncProfileUI();
       this.showView('home');
-      this.renderHome();
+      this.renderHome(false);
     }
   },
 
@@ -1510,7 +1501,6 @@ const app = {
       pages.push({ seqNum: i + 1, sysPage, labelPage, isDoa: false });
     }
 
-    // Pintu masuk ke-24 ("Doa") di akhir Juz 30 tanpa mengubah kerangka JSON lama
     if (juzNum === 30) {
       pages.push({
         seqNum: totalPages + 1,
@@ -1664,7 +1654,7 @@ const app = {
     this.saveProfilesToStorage();
     this.syncProfileUI();
     this.showView('home');
-    this.renderHome();
+    this.renderHome(false);
   },
 
   selectProfile(id) {
@@ -1672,7 +1662,7 @@ const app = {
     this.saveProfilesToStorage();
     this.syncProfileUI();
     this.showView('home');
-    this.renderHome();
+    this.renderHome(false);
   },
 
   syncProfileUI() {
@@ -1805,7 +1795,7 @@ const app = {
 
     if (applySelection && this.state.wheelDraftIndex !== this.state.juzIndex) {
       this.state.juzIndex = this.state.wheelDraftIndex;
-      this.renderHome();
+      this.renderHome(false);
     }
   },
 
@@ -1835,7 +1825,7 @@ const app = {
     this.state.wheelDraftIndex = idx;
     this.state.juzIndex = idx;
     this.hideJuzWheel(false);
-    this.renderHome();
+    this.renderHome(false);
   },
 
   updateTopLeftBtn(btnId, isRunning) {
@@ -1919,18 +1909,23 @@ const app = {
     const len = this.state.juzList.length;
     if (len === 0) return;
     this.state.juzIndex = (this.state.juzIndex + delta + len) % len;
-    this.renderHome();
+    this.renderHome(false);
   },
 
   setLevel(lvl) {
     this.state.level = lvl;
     document.getElementById('lvl1Card').classList.toggle('active', lvl === 1);
     document.getElementById('lvl2Card').classList.toggle('active', lvl === 2);
+
     if (this.state.arena) {
       this.state.arena.level = lvl;
       this.renderArena();
-    } else if (document.getElementById('view-home') && !document.getElementById('view-home').classList.contains('hidden')) {
-      this.renderHome();
+      return;
+    }
+
+    const homeEl = document.getElementById('view-home');
+    if (homeEl && !homeEl.classList.contains('hidden')) {
+      this.renderHome(true);
     }
   },
 
@@ -1945,7 +1940,7 @@ const app = {
     document.getElementById('modeArtiCard').classList.toggle('active', mode === 'arti');
     document.getElementById('modeSambungCard').classList.toggle('active', mode === 'sambung');
     this.syncModeResetButtons();
-    this.renderHome();
+    this.renderHome(true);
   },
 
   syncModeResetButtons() {
@@ -1959,8 +1954,7 @@ const app = {
     Object.entries(map).forEach(([modeKey, btnId]) => {
       const btn = document.getElementById(btnId);
       if (!btn) return;
-      const isCurrentActive = activeMode === modeKey;
-      btn.classList.toggle('hidden', !isCurrentActive);
+      btn.classList.toggle('hidden', activeMode !== modeKey);
     });
   },
 
@@ -1987,20 +1981,62 @@ const app = {
       this.clearSavedSambungState(juzObj.juz);
     }
     this.saveProfilesToStorage();
-    this.renderHome();
+    this.renderHome(true);
+  },
+
+  buildPageCardMeta(pgItem, progMap, activeMode, activeLevel, stateTracker) {
+    const { seqNum, sysPage, labelPage, isDoa } = pgItem;
+    const stars = progMap[sysPage] || 0;
+    const savedArena = this.getSavedPageState(sysPage, activeMode, activeLevel);
+
+    const isNewCard = (!isDoa && stars === 0 && !savedArena && !stateTracker.firstUncompletedFound);
+    if (isNewCard) stateTracker.firstUncompletedFound = true;
+
+    let cardClass = 'page-card' + (isDoa ? ' doa-card' : '');
+    let middleContent = '';
+
+    if (savedArena) {
+      cardClass += ' paused-card';
+      middleContent = `<div class="paused-tag">⏸ JEDA</div>`;
+    } else if (isNewCard) {
+      cardClass += ' current-new';
+      middleContent = `<div class="new-tag">MULAI</div>`;
+    } else if (stars > 0) {
+      cardClass += ' completed';
+      middleContent = `<div class="stars">${'★'.repeat(stars)}${'★'.repeat(3 - stars).replace(/★/g, '<span style="color:var(--mist-gray)">★</span>')}</div>`;
+    } else if (isDoa) {
+      middleContent = `<div class="doa-tag">KHOTMIL</div>`;
+    } else {
+      middleContent = `<div class="stars">${'<span style="color:var(--mist-gray)">★</span>'.repeat(3)}</div>`;
+    }
+
+    const subLabel = isDoa ? 'pintu ke-24' : `ke-${seqNum}`;
+    const innerHtml = `
+      <div class="num">${isDoa ? '🤲 Doa' : labelPage}</div>
+      ${middleContent}
+      <div class="hal">${subLabel}</div>
+    `;
+
+    return {
+      seqNum,
+      sysPage,
+      isDoa,
+      cardClass,
+      innerHtml
+    };
   },
 
   renderHome(updateOnly = false) {
     this.syncProfileUI();
     this.syncConnectivityUI();
     this.syncModeResetButtons();
+
     const pop = document.getElementById('juzWheelPopover');
     const trigger = document.getElementById('juzTitleTrigger');
     if (pop) pop.classList.add('hidden');
     if (trigger) trigger.classList.remove('hidden');
 
     const container = document.getElementById('homeContentArea');
-
     if (this.state.juzList.length === 0) {
       container.innerHTML = `
         <div class="json-notice">
@@ -2036,51 +2072,6 @@ const app = {
       totalStarsEarned += (progMap[pgItem.sysPage] || 0);
     });
 
-    if (updateOnly && pagesGridEl && pagesGridEl.children.length === spec.pages.length) {
-      let firstUncompletedFound = false;
-      spec.pages.forEach((pgItem, idx) => {
-        const cardEl = pagesGridEl.children[idx];
-        if (!cardEl) return;
-
-        const { seqNum, sysPage, labelPage, isDoa } = pgItem;
-        const stars = progMap[sysPage] || 0;
-        const savedArena = this.getSavedPageState(sysPage, activeMode, activeLevel);
-
-        const isNewCard = (!isDoa && stars === 0 && !savedArena && !firstUncompletedFound);
-        if (isNewCard) firstUncompletedFound = true;
-
-        let cardClass = 'page-card' + (isDoa ? ' doa-card' : '');
-        let middleContent = '';
-
-        if (savedArena) {
-          cardClass += ' paused-card';
-          middleContent = `<div class="paused-tag">⏸ JEDA</div>`;
-        } else if (isNewCard) {
-          cardClass += ' current-new';
-          middleContent = `<div class="new-tag">MULAI</div>`;
-        } else if (stars > 0) {
-          cardClass += ' completed';
-          middleContent = `<div class="stars">${'★'.repeat(stars)}${'★'.repeat(3 - stars).replace(/★/g, '<span style="color:var(--mist-gray)">★</span>')}</div>`;
-        } else if (isDoa) {
-          middleContent = `<div class="doa-tag">KHOTMIL</div>`;
-        } else {
-          middleContent = `<div class="stars">${'<span style="color:var(--mist-gray)">★</span>'.repeat(3)}</div>`;
-        }
-
-        const subLabel = isDoa ? 'pintu ke-24' : `ke-${seqNum}`;
-        cardEl.className = cardClass;
-        cardEl.setAttribute('onclick', `app.openPageArena(${seqNum}, ${sysPage}, ${isDoa ? 'true' : 'false'})`);
-        cardEl.innerHTML = `
-          <div class="num">${isDoa ? '🤲 Doa' : labelPage}</div>
-          ${middleContent}
-          <div class="hal">${subLabel}</div>
-        `;
-      });
-
-      document.getElementById('juzStarsCounter').textContent = `${MODE_LABELS[activeMode]}: ${totalStarsEarned}/${spec.pages.length * 3}`;
-      return;
-    }
-
     if (activeMode === 'sambung') {
       pagesGridEl.classList.add('hidden');
       pagesGridEl.innerHTML = '';
@@ -2112,47 +2103,30 @@ const app = {
       sambungJumpEl.innerHTML = '';
     }
 
-    let firstUncompletedFound = false;
-    let gridHtml = '';
+    const tracker = { firstUncompletedFound: false };
 
-    spec.pages.forEach(pgItem => {
-      const { seqNum, sysPage, labelPage, isDoa } = pgItem;
-      const stars = progMap[sysPage] || 0;
-      const savedArena = this.getSavedPageState(sysPage, activeMode, activeLevel);
+    if (updateOnly && pagesGridEl && pagesGridEl.children.length === spec.pages.length) {
+      spec.pages.forEach((pgItem, idx) => {
+        const cardEl = pagesGridEl.children[idx];
+        if (!cardEl) return;
+        const meta = this.buildPageCardMeta(pgItem, progMap, activeMode, activeLevel, tracker);
+        cardEl.className = meta.cardClass;
+        cardEl.setAttribute('onclick', `app.openPageArena(${meta.seqNum}, ${meta.sysPage}, ${meta.isDoa ? 'true' : 'false'})`);
+        cardEl.innerHTML = meta.innerHtml;
+      });
+      document.getElementById('juzStarsCounter').textContent = `${MODE_LABELS[activeMode]}: ${totalStarsEarned}/${spec.pages.length * 3}`;
+      return;
+    }
 
-      const isNewCard = (!isDoa && stars === 0 && !savedArena && !firstUncompletedFound);
-      if (isNewCard) firstUncompletedFound = true;
-
-      let cardClass = isDoa ? 'doa-card' : '';
-      let middleContent = '';
-
-      if (savedArena) {
-        cardClass += ' paused-card';
-        middleContent = `<div class="paused-tag">⏸ JEDA</div>`;
-      } else if (isNewCard) {
-        cardClass += ' current-new';
-        middleContent = `<div class="new-tag">MULAI</div>`;
-      } else if (stars > 0) {
-        cardClass += ' completed';
-        middleContent = `<div class="stars">${'★'.repeat(stars)}${'★'.repeat(3 - stars).replace(/★/g, '<span style="color:var(--mist-gray)">★</span>')}</div>`;
-      } else if (isDoa) {
-        middleContent = `<div class="doa-tag">KHOTMIL</div>`;
-      } else {
-        middleContent = `<div class="stars">${'<span style="color:var(--mist-gray)">★</span>'.repeat(3)}</div>`;
-      }
-
-      const subLabel = isDoa ? 'pintu ke-24' : `ke-${seqNum}`;
-
-      gridHtml += `
-        <div class="page-card ${cardClass}" onclick="app.openPageArena(${seqNum}, ${sysPage}, ${isDoa ? 'true' : 'false'})">
-          <div class="num">${isDoa ? '🤲 Doa' : labelPage}</div>
-          ${middleContent}
-          <div class="hal">${subLabel}</div>
+    pagesGridEl.innerHTML = spec.pages.map(pgItem => {
+      const meta = this.buildPageCardMeta(pgItem, progMap, activeMode, activeLevel, tracker);
+      return `
+        <div class="page-card ${meta.cardClass}" onclick="app.openPageArena(${meta.seqNum}, ${meta.sysPage}, ${meta.isDoa ? 'true' : 'false'})">
+          ${meta.innerHtml}
         </div>
       `;
-    });
+    }).join('');
 
-    pagesGridEl.innerHTML = gridHtml;
     document.getElementById('juzStarsCounter').textContent = `${MODE_LABELS[activeMode]}: ${totalStarsEarned}/${spec.pages.length * 3}`;
   },
 
@@ -2335,7 +2309,7 @@ const app = {
     }
 
     this.showView('home');
-    this.renderHome();
+    this.renderHome(false);
   },
 
   async openPageArena(seqNum, sysPage, isDoa = false) {
@@ -2515,7 +2489,6 @@ const app = {
     }
   },
 
-  // Arah navigasi: delta +1 (tombol <) = halaman berikutnya, delta -1 (tombol >) = halaman sebelumnya
   stepPage(delta) {
     const ar = this.state.arena;
     if (!ar) return;
@@ -2664,7 +2637,7 @@ const app = {
             ${
               hasNext
                 ? `<button class="btn-primary-navy" style="width:auto;padding:7px 16px;font-size:0.84rem;" onclick="app.stepPage(1)">Berikutnya ‹</button>`
-                : `<button class="btn-primary-navy" style="width:auto;padding:7px 16px;font-size:0.84rem;" onclick="app.showView('home');app.renderHome();">Beranda</button>`
+                : `<button class="btn-primary-navy" style="width:auto;padding:7px 16px;font-size:0.84rem;" onclick="app.showView('home');app.renderHome(false);">Beranda</button>`
             }
           </div>
         </div>
@@ -2726,7 +2699,7 @@ const app = {
       return;
     }
     this.showView('home');
-    this.renderHome();
+    this.renderHome(false);
   },
 
   stepSambungJuz(delta) {
@@ -2890,7 +2863,7 @@ const app = {
       label.textContent = `🎉 MasyaAllah! Seluruh Halaman Juz ${sb.juzObj.juz} Lengkap!`;
       pool.innerHTML = `
         <button class="btn-reset-pill" style="padding:9px;justify-content:center;grid-column:span 1;" onclick="app.resetSambungHalaman()">↻ Ulangi</button>
-        <button class="btn-primary-navy" style="padding:9px;font-size:0.86rem;grid-column:span 2;" onclick="app.showView('home');app.renderHome();">Menu Utama</button>
+        <button class="btn-primary-navy" style="padding:9px;font-size:0.86rem;grid-column:span 2;" onclick="app.showView('home');app.renderHome(false);">Menu Utama</button>
       `;
       return;
     }
