@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#071739" />
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="icon-192.png" />
-  <title>Fun Tahfidh — BUQ Betengan</title>
+  <title>Play Tahfidh — BUQ Betengan</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -413,16 +413,80 @@
     .mode-card h4 { font-size: 0.88rem; font-weight: 800; color: var(--navy-deep); margin-bottom: 1px; }
     .mode-card p { font-size: 0.68rem; color: var(--slate-blue); font-weight: 600; line-height: 1.25; }
 
-    /* STRIP SURAH & GRID HALAMAN */
+/* STRIP SURAH RATA TENGAH: LATIN DI ATAS, ARAB DI BAWAH */
     .surah-bar {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 2px;
       padding: 7px 12px;
       background: var(--surface);
       border: 1px solid var(--terracotta);
-      border-radius: 14px; margin-bottom: 8px;
+      border-radius: 14px;
+      margin-bottom: 8px;
     }
-    .surah-bar .title { font-weight: 800; font-size: 0.86rem; color: var(--navy-deep); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .surah-bar .ar { font-size: 1.2rem; color: var(--teak); font-weight: 700; }
+    .surah-bar .title {
+      font-weight: 800;
+      font-size: 0.86rem;
+      color: var(--navy-deep);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .surah-bar .ar {
+      font-size: 1.2rem;
+      color: var(--teak);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    /* TOMBOL RESET DI DALAM KARTU MODE AKTIF (SEBELAH TEKS AKTIF) */
+    .mode-card-badges {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      z-index: 2;
+    }
+    .mode-check {
+      font-size: 0.6rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: var(--navy-deep);
+      color: #fff;
+      display: none;
+    }
+    .mode-card.active .mode-check {
+      display: inline-block;
+    }
+    .mode-reset-btn {
+      background: rgba(192, 57, 43, 0.12);
+      color: var(--red-alert);
+      border: 1px solid rgba(192, 57, 43, 0.4);
+      padding: 2px 7px;
+      border-radius: 99px;
+      font-family: inherit;
+      font-size: 0.58rem;
+      font-weight: 800;
+      line-height: 1.2;
+      cursor: pointer;
+      display: none;
+    }
+    .mode-card.active .mode-reset-btn:not(.hidden) {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .mode-reset-btn:active {
+      background: var(--red-alert);
+      color: #fff;
+    }
 
     .btn-reset-pill {
       background: rgba(192, 57, 43, 0.1);
@@ -879,26 +943,38 @@
       <!-- 4 MODE PERMAINAN -->
       <div class="modes-grid">
         <div class="mode-card active" id="modeAyatCard" onclick="app.setGameMode('ayat')">
-          <span class="mode-check">AKTIF</span>
+          <div class="mode-card-badges">
+            <button type="button" class="mode-reset-btn hidden" id="resetAyatBtn" onclick="event.stopPropagation(); app.resetJuzProgress('ayat')" title="Reset progres Susun Ayat pada Juz ini">↻ Reset</button>
+            <span class="mode-check">AKTIF</span>
+          </div>
           <div class="mode-icon-box ic-navy">📖</div>
           <h4>Susun Ayat</h4>
           <p>Rangkai kata pada mushaf 15 baris</p>
         </div>
         <div class="mode-card" id="modeSuaraCard" onclick="app.setGameMode('suara')">
-          <span class="mode-check">AKTIF</span>
+          <div class="mode-card-badges">
+            <button type="button" class="mode-reset-btn hidden" id="resetSuaraBtn" onclick="event.stopPropagation(); app.resetJuzProgress('suara')" title="Reset progres Tasmi' Suara pada Juz ini">↻ Reset</button>
+            <span class="mode-check">AKTIF</span>
+          </div>
           <span class="mode-offline-tag hidden" id="suaraOfflineTag">ONLINE</span>
           <div class="mode-icon-box ic-terracotta">🎙️</div>
           <h4>Tasmi' Suara</h4>
           <p>Setor hafalan langsung via mikrofon</p>
         </div>
         <div class="mode-card" id="modeArtiCard" onclick="app.setGameMode('arti')">
-          <span class="mode-check">AKTIF</span>
+          <div class="mode-card-badges">
+            <button type="button" class="mode-reset-btn hidden" id="resetArtiBtn" onclick="event.stopPropagation(); app.resetJuzProgress('arti')" title="Reset progres Susun Arti pada Juz ini">↻ Reset</button>
+            <span class="mode-check">AKTIF</span>
+          </div>
           <div class="mode-icon-box ic-steel">🌿</div>
           <h4>Susun Arti</h4>
           <p>Pahami terjemah ayat per halaman</p>
         </div>
         <div class="mode-card" id="modeSambungCard" onclick="app.setGameMode('sambung')">
-          <span class="mode-check">AKTIF</span>
+          <div class="mode-card-badges">
+            <button type="button" class="mode-reset-btn hidden" id="resetSambungBtn" onclick="event.stopPropagation(); app.resetJuzProgress('sambung')" title="Reset progres Sambung Hal. pada Juz ini">↻ Reset</button>
+            <span class="mode-check">AKTIF</span>
+          </div>
           <div class="mode-icon-box ic-gold">🔗</div>
           <h4>Sambung Hal.</h4>
           <p>Lengkapi awal halaman dari akhir halaman</p>
@@ -907,7 +983,6 @@
 
       <div class="surah-bar">
         <span class="title" id="stripSurahName">-</span>
-        <button class="btn-reset-pill" onclick="app.resetJuzProgress()">↻ Reset</button>
         <span class="ar arabic" id="stripSurahAr">-</span>
       </div>
 
@@ -1858,14 +1933,31 @@ const app = {
     document.getElementById('modeSuaraCard').classList.toggle('active', mode === 'suara');
     document.getElementById('modeArtiCard').classList.toggle('active', mode === 'arti');
     document.getElementById('modeSambungCard').classList.toggle('active', mode === 'sambung');
+    this.syncModeResetButtons();
     this.renderHome();
   },
 
-  resetJuzProgress() {
+  syncModeResetButtons() {
+    const activeMode = this.state.gameMode;
+    const map = {
+      ayat: 'resetAyatBtn',
+      suara: 'resetSuaraBtn',
+      arti: 'resetArtiBtn',
+      sambung: 'resetSambungBtn'
+    };
+    Object.entries(map).forEach(([modeKey, btnId]) => {
+      const btn = document.getElementById(btnId);
+      if (!btn) return;
+      const isCurrentActive = activeMode === modeKey;
+      btn.classList.toggle('hidden', !isCurrentActive);
+    });
+  },
+
+  resetJuzProgress(targetMode = null) {
     const juzObj = this.state.juzList[this.state.juzIndex];
     const p = this.getActiveProfile();
     if (!juzObj || !p) return;
-    const mode = this.state.gameMode;
+    const mode = targetMode || this.state.gameMode;
     const modeTitle = MODE_LABELS[mode] || mode;
     if (!confirm(`Kosongkan semua bintang dan jeda mode ${modeTitle} pada Juz ${juzObj.juz}?`)) return;
 
@@ -1890,6 +1982,7 @@ const app = {
   renderHome(updateOnly = false) {
     this.syncProfileUI();
     this.syncConnectivityUI();
+    this.syncModeResetButtons();
     const pop = document.getElementById('juzWheelPopover');
     const trigger = document.getElementById('juzTitleTrigger');
     if (pop) pop.classList.add('hidden');
@@ -1921,7 +2014,7 @@ const app = {
 
     document.getElementById('homeJuzTitle').textContent = `Juz ${juzObj.juz}`;
     document.getElementById('homeSurahSubtitle').textContent = juzObj.surahName;
-    document.getElementById('stripSurahName').textContent = `${juzObj.surahNum}. ${juzObj.surahName} • ${MODE_LABELS[activeMode]}`;
+    document.getElementById('stripSurahName').textContent = `${juzObj.surahNum}. ${juzObj.surahName}`;
     document.getElementById('stripSurahAr').textContent = juzObj.surahAr;
 
     const pagesGridEl = document.getElementById('pagesGrid');
