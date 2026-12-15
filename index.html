@@ -1417,12 +1417,36 @@ const app = {
       this.state.profiles.forEach(p => {
         if (!p.progressByMode) {
           p.progressByMode = {
-            ayat: p.progress ? { ...p.progress } : {},
-            suara: {},
-            arti: {},
-            sambung: {}
+            ayat: { 1: {}, 2: {} },
+            suara: { 1: {}, 2: {} },
+            arti: { 1: {}, 2: {} },
+            sambung: { 1: {}, 2: {} }
           };
+          if (p.progress) {
+            Object.entries(p.progress).forEach(([pg, st]) => {
+              p.progressByMode.ayat[1][pg] = st;
+            });
+          }
+        } else {
+          ['ayat', 'suara', 'arti', 'sambung'].forEach(m => {
+            const existing = p.progressByMode[m];
+            if (!existing || typeof existing !== 'object') {
+              p.progressByMode[m] = { 1: {}, 2: {} };
+              return;
+            }
+            const hasLevelBuckets = (existing[1] && typeof existing[1] === 'object') || (existing[2] && typeof existing[2] === 'object');
+            if (!hasLevelBuckets) {
+              const legacyMap = { ...existing };
+              p.progressByMode[m] = { 1: legacyMap, 2: {} };
+            } else {
+              p.progressByMode[m] = {
+                1: existing[1] && typeof existing[1] === 'object' ? existing[1] : {},
+                2: existing[2] && typeof existing[2] === 'object' ? existing[2] : {}
+              };
+            }
+          });
         }
+
         if (!p.savedArenaByMode) {
           p.savedArenaByMode = { ayat: { 1: {}, 2: {} }, suara: { 1: {}, 2: {} }, arti: { 1: {}, 2: {} } };
           if (p.savedArena) {
@@ -1453,22 +1477,41 @@ const app = {
     return this.state.profiles.find(p => p.id === this.state.activeProfileId);
   },
 
-  getModeProgressMap(profile, mode = this.state.gameMode) {
+  getModeProgressMap(profile, mode = this.state.gameMode, level = this.state.level) {
     if (!profile) return {};
-    if (!profile.progressByMode) profile.progressByMode = { ayat: {}, suara: {}, arti: {}, sambung: {} };
-    if (!profile.progressByMode[mode]) profile.progressByMode[mode] = {};
-    return profile.progressByMode[mode];
+    if (!profile.progressByMode) profile.progressByMode = {};
+    if (!profile.progressByMode[mode] || typeof profile.progressByMode[mode] !== 'object') {
+      profile.progressByMode[mode] = { 1: {}, 2: {} };
+    }
+    const modeObj = profile.progressByMode[mode];
+    const hasLevelBuckets = (modeObj[1] && typeof modeObj[1] === 'object') || (modeObj[2] && typeof modeObj[2] === 'object');
+    if (!hasLevelBuckets) {
+      const legacyMap = { ...modeObj };
+      profile.progressByMode[mode] = { 1: legacyMap, 2: {} };
+    }
+    const lvlKey = level === 2 ? 2 : 1;
+    if (!profile.progressByMode[mode][lvlKey] || typeof profile.progressByMode[mode][lvlKey] !== 'object') {
+      profile.progressByMode[mode][lvlKey] = {};
+    }
+    return profile.progressByMode[mode][lvlKey];
   },
 
   getTotalStars(profile) {
     if (!profile) return 0;
     if (profile.progressByMode) {
-      return Object.values(profile.progressByMode).reduce((sum, modeMap) => {
-        return sum + Object.values(modeMap || {}).reduce((a, b) => a + b, 0);
+      return Object.values(profile.progressByMode).reduce((sum, modeVal) => {
+        if (!modeVal || typeof modeVal !== 'object') return sum;
+        const hasLevelBuckets = (modeVal[1] && typeof modeVal[1] === 'object') || (modeVal[2] && typeof modeVal[2] === 'object');
+        if (hasLevelBuckets) {
+          const l1 = Object.values(modeVal[1] || {}).reduce((a, b) => a + (Number(b) || 0), 0);
+          const l2 = Object.values(modeVal[2] || {}).reduce((a, b) => a + (Number(b) || 0), 0);
+          return sum + l1 + l2;
+        }
+        return sum + Object.values(modeVal).reduce((a, b) => a + (Number(b) || 0), 0);
       }, 0);
     }
     if (profile.progress) {
-      return Object.values(profile.progress).reduce((a, b) => a + b, 0);
+      return Object.values(profile.progress).reduce((a, b) => a + (Number(b) || 0), 0);
     }
     return 0;
   },
@@ -1985,25 +2028,23 @@ const app = {
     const p = this.getActiveProfile();
     if (!juzObj || !p) return;
     const mode = targetMode || this.state.gameMode;
+    const lvl = this.state.level;
     const modeTitle = MODE_LABELS[mode] || mode;
-    if (!confirm(`Kosongkan semua bintang dan jeda mode ${modeTitle} pada Juz ${juzObj.juz}?`)) return;
+    if (!confirm(`Kosongkan bintang dan jeda mode ${modeTitle} (Level ${lvl}) pada Juz ${juzObj.juz}?`)) return;
 
     const spec = this.getJuzPageSpec(juzObj);
-    const progMap = this.getModeProgressMap(p, mode);
+    const progMap = this.getModeProgressMap(p, mode, lvl);
     spec.pages.forEach(pgItem => {
       delete progMap[pgItem.sysPage];
-      if (p.savedArenaByMode && p.savedArenaByMode[mode]) {
-        const modeBucket = p.savedArenaByMode[mode];
-        if (modeBucket[1]) delete modeBucket[1][pgItem.sysPage];
-        if (modeBucket[2]) delete modeBucket[2][pgItem.sysPage];
-        delete modeBucket[pgItem.sysPage];
+      if (p.savedArenaByMode && p.savedArenaByMode[mode] && p.savedArenaByMode[mode][lvl]) {
+        delete p.savedArenaByMode[mode][lvl][pgItem.sysPage];
       }
     });
     if (mode === 'sambung') {
       this.clearSavedSambungState(juzObj.juz);
     }
     this.saveProfilesToStorage();
-    this.renderHome(true);
+    this.renderHome(false);
   },
 
   buildPageCardMeta(pgItem, progMap, activeMode, activeLevel, stateTracker) {
@@ -2078,7 +2119,7 @@ const app = {
     const p = this.getActiveProfile();
     const activeMode = this.state.gameMode;
     const activeLevel = this.state.level;
-    const progMap = this.getModeProgressMap(p, activeMode);
+    const progMap = this.getModeProgressMap(p, activeMode, activeLevel);
     const spec = this.getJuzPageSpec(juzObj);
 
     document.getElementById('homeJuzTitle').textContent = `Juz ${juzObj.juz}`;
@@ -2641,7 +2682,7 @@ const app = {
       const earnedStars = ar.hearts >= 5 ? 3 : (ar.hearts >= 3 ? 2 : 1);
       const p = this.getActiveProfile();
       if (p) {
-        const progMap = this.getModeProgressMap(p, mode);
+        const progMap = this.getModeProgressMap(p, mode, lvl);
         const prevStars = progMap[ar.pageNum] || 0;
         if (earnedStars > prevStars) progMap[ar.pageNum] = earnedStars;
         this.saveProfilesToStorage();
