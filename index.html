@@ -1947,7 +1947,7 @@ const app = {
 
     const homeEl = document.getElementById('view-home');
     if (homeEl && !homeEl.classList.contains('hidden')) {
-      this.renderHome(false);
+      this.renderHome(true);
     }
   },
 
@@ -1961,7 +1961,7 @@ const app = {
 
     const homeEl = document.getElementById('view-home');
     if (homeEl && !homeEl.classList.contains('hidden')) {
-      this.renderHome(false);
+      this.renderHome(true);
     }
   },
 
@@ -2094,6 +2094,10 @@ const app = {
       totalStarsEarned += (progMap[pgItem.sysPage] || 0);
     });
 
+    const footerLabel = activeMode === 'sambung'
+      ? `Sambung Hal. (L${activeLevel}): ${totalStarsEarned}/${spec.pages.length * 3}`
+      : `${MODE_LABELS[activeMode]} (L${activeLevel}): ${totalStarsEarned}/${spec.pages.length * 3}`;
+
     if (activeMode === 'sambung') {
       pagesGridEl.classList.add('hidden');
       pagesGridEl.innerHTML = '';
@@ -2116,7 +2120,7 @@ const app = {
           </div>
         `;
       }
-      document.getElementById('juzStarsCounter').textContent = `Sambung Hal. (L${activeLevel}): ${totalStarsEarned}/${spec.pages.length * 3}`;
+      document.getElementById('juzStarsCounter').textContent = footerLabel;
       return;
     }
 
@@ -2137,20 +2141,18 @@ const app = {
         cardEl.setAttribute('onclick', `app.openPageArena(${meta.seqNum}, ${meta.sysPage}, ${meta.isDoa ? 'true' : 'false'})`);
         cardEl.innerHTML = meta.innerHtml;
       });
-      document.getElementById('juzStarsCounter').textContent = `${MODE_LABELS[activeMode]} (L${activeLevel}): ${totalStarsEarned}/${spec.pages.length * 3}`;
-      return;
+    } else {
+      pagesGridEl.innerHTML = spec.pages.map(pgItem => {
+        const meta = this.buildPageCardMeta(pgItem, progMap, activeMode, activeLevel, tracker);
+        return `
+          <div class="page-card ${meta.cardClass}" onclick="app.openPageArena(${meta.seqNum}, ${meta.sysPage}, ${meta.isDoa ? 'true' : 'false'})">
+            ${meta.innerHtml}
+          </div>
+        `;
+      }).join('');
     }
 
-    pagesGridEl.innerHTML = spec.pages.map(pgItem => {
-      const meta = this.buildPageCardMeta(pgItem, progMap, activeMode, activeLevel, tracker);
-      return `
-        <div class="page-card ${meta.cardClass}" onclick="app.openPageArena(${meta.seqNum}, ${meta.sysPage}, ${meta.isDoa ? 'true' : 'false'})">
-          ${meta.innerHtml}
-        </div>
-      `;
-    }).join('');
-
-    document.getElementById('juzStarsCounter').textContent = `${MODE_LABELS[activeMode]} (L${activeLevel}): ${totalStarsEarned}/${spec.pages.length * 3}`;
+    document.getElementById('juzStarsCounter').textContent = footerLabel;
   },
 
   stopQariAudio() {
