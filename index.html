@@ -73,31 +73,8 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Accordion chevron rotation */
     .chev { transition: transform 0.2s ease; }
     .chev-open { transform: rotate(180deg); }
-
-    /* Wheel Picker (scroll-snap drum) */
-    .wheel-container {
-      height: 220px;
-      overflow-y: scroll;
-      scroll-snap-type: y mandatory;
-      -webkit-overflow-scrolling: touch;
-      padding-top: 88px;
-      padding-bottom: 88px;
-    }
-    .wheel-item {
-      height: 44px;
-      scroll-snap-align: center;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.15s ease;
-    }
-    .wheel-mask {
-      mask-image: linear-gradient(to bottom, transparent, black 30%, black 70%, transparent);
-      -webkit-mask-image: linear-gradient(to bottom, transparent, black 30%, black 70%, transparent);
-    }
     .pb-dock { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); }
     .dock-safe { padding-bottom: calc(0.65rem + env(safe-area-inset-bottom, 0px)); }
   </style>
@@ -108,8 +85,9 @@
   <header class="sticky top-0 z-30 bg-white/95 dark:bg-stone-900/95 backdrop-blur border-b border-stone-200/80 dark:border-stone-800">
     <div class="max-w-2xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
-        <button id="btnOpenDrawer" type="button" aria-label="Buka daftar Juz" title="Pilih Juz (Sidebar / Roda)" class="w-9 h-9 rounded-xl bg-pine-700 hover:bg-pine-800 text-white text-sm font-bold flex items-center justify-center shrink-0 transition shadow-sm">
+        <button id="btnOpenSidebar" type="button" aria-label="Buka panel kontrol" title="Panel Kontrol" class="relative w-9 h-9 rounded-xl bg-pine-700 hover:bg-pine-800 text-white text-sm font-bold flex items-center justify-center shrink-0 transition shadow-sm">
           ☰
+          <span id="filterActiveDot" class="hidden absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-amber-400 border-2 border-white dark:border-stone-900"></span>
         </button>
         <div class="min-w-0">
           <p class="text-[10px] font-semibold tracking-wider uppercase text-pine-700 dark:text-emerald-400 truncate">
@@ -129,131 +107,148 @@
     </div>
   </header>
 
-  <main class="max-w-2xl mx-auto px-4 pt-3.5 pb-dock space-y-3">
-
-    <!-- Compact Progress & Search Bar -->
-    <section class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-3.5 shadow-sm space-y-2.5">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="min-w-0">
-          <p class="text-[11px] text-stone-500 dark:text-stone-400">
-            Juz <span id="statJuz">1</span> · Total hafal <span id="statGlobalMastered">0</span>/837
-          </p>
-          <p class="text-sm font-semibold text-stone-800 dark:text-stone-100">
-            <span id="statMastered">0</span>/<span id="statTotal">0</span> hafal · <span id="statBookmarked">0</span> ditandai
-          </p>
-        </div>
-        <div class="flex items-center gap-1.5">
-          <button id="btnExpandAll" type="button" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 hover:bg-stone-100 dark:hover:bg-stone-700 transition">
-            Buka Semua
-          </button>
-          <button id="btnFetchSurahs" type="button" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-pine-700 hover:bg-pine-800 text-white transition">
-            Muat Arab
-          </button>
-        </div>
-      </div>
-
-      <div class="h-1.5 rounded-full bg-stone-100 dark:bg-stone-800 overflow-hidden">
-        <div id="progressBar" class="h-full bg-pine-700 dark:bg-emerald-500 transition-all duration-300" style="width: 0%;"></div>
-      </div>
-
-      <div class="relative">
-        <input id="searchInput" type="search" placeholder="Cari kode (1.14), surah, ayat (2:6), atau kata kunci..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800/80 text-sm focus:outline-none focus:ring-2 focus:ring-pine-600/40" />
-        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 text-sm pointer-events-none">🔍</span>
-      </div>
-
-      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-        <button data-filter="all" type="button" class="filter-chip shrink-0 px-3 py-1 rounded-full text-xs font-semibold bg-pine-700 text-white transition">Semua</button>
-        <button data-filter="bookmarked" type="button" class="filter-chip shrink-0 px-3 py-1 rounded-full text-xs font-medium bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 transition">Ditandai</button>
-        <button data-filter="mastered" type="button" class="filter-chip shrink-0 px-3 py-1 rounded-full text-xs font-medium bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 transition">Hafal</button>
-        <button data-filter="unmastered" type="button" class="filter-chip shrink-0 px-3 py-1 rounded-full text-xs font-medium bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 transition">Belum</button>
-        <span class="w-px h-4 bg-stone-200 dark:bg-stone-700 shrink-0 mx-0.5"></span>
-        <button id="btnToggleDiff" type="button" class="shrink-0 px-2.5 py-1 rounded-full text-xs font-medium border border-amber-300 bg-amber-50 dark:bg-amber-900/30 dark:border-amber-700 text-amber-800 dark:text-amber-200 transition">Warna: ON</button>
-        <button id="btnToggleQuiz" type="button" class="shrink-0 px-2.5 py-1 rounded-full text-xs font-medium border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-700 dark:text-stone-300 transition">Uji: OFF</button>
-      </div>
-
-      <div id="statusNotice" class="hidden text-xs rounded-xl px-3 py-2 bg-pine-50 dark:bg-pine-900/40 text-pine-800 dark:text-emerald-200 border border-pine-100 dark:border-emerald-900/50"></div>
-    </section>
-
-    <!-- Helper caption -->
-    <div class="flex items-center justify-between px-1 text-[11px] text-stone-500 dark:text-stone-400">
-      <span>Ketuk baris kelompok untuk membuka ayat &amp; kunci ingatan</span>
-      <span id="visibleCount">0 kelompok</span>
+  <!-- Main Content: Search + Clean Accordion List -->
+  <main class="max-w-2xl mx-auto px-4 pt-3.5 pb-dock space-y-2.5">
+    <div class="relative">
+      <input id="searchInput" type="search" placeholder="Cari kode (1.14), nama surah, ayat (2:6), atau kata kunci..." class="w-full pl-9 pr-3 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-900 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-pine-600/40" />
+      <span class="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 text-sm pointer-events-none">🔍</span>
     </div>
 
-    <!-- Accordion List Container -->
+    <!-- Inline notice only when loading/error or active filter -->
+    <div id="inlineStatus" class="hidden text-xs rounded-xl px-3 py-2 bg-pine-50 dark:bg-pine-900/40 text-pine-800 dark:text-emerald-200 border border-pine-100 dark:border-emerald-900/50 flex items-center justify-between gap-2">
+      <span id="inlineStatusText"></span>
+      <button id="btnResetFilterInline" type="button" class="hidden underline font-semibold shrink-0">Reset</button>
+    </div>
+
     <section id="cardsContainer" class="space-y-2"></section>
 
-    <div id="emptyState" class="hidden bg-white dark:bg-stone-900 rounded-2xl border border-stone-200 dark:border-stone-800 p-8 text-center">
+    <div id="emptyState" class="hidden bg-white dark:bg-stone-900 rounded-2xl border border-stone-200 dark:border-stone-800 p-8 text-center space-y-2">
       <p class="text-sm font-semibold text-stone-700 dark:text-stone-200">Tidak ada kelompok yang cocok</p>
-      <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">Ubah kata kunci pencarian atau pilih filter lain.</p>
+      <p class="text-xs text-stone-500 dark:text-stone-400">Ubah kata kunci pencarian atau filter di panel kontrol (☰).</p>
+      <button id="btnEmptyReset" type="button" class="mt-1 text-xs font-semibold px-3 py-1.5 rounded-lg bg-pine-700 text-white">Tampilkan Semua</button>
     </div>
 
     <footer class="pt-3 text-center text-[11px] text-stone-400 dark:text-stone-500 space-y-1">
       <p>Membaca <code>data/juz_01.json</code> s/d <code>data/juz_30.json</code> dari repo GitHub Pages.</p>
-      <p>Sumber kelompok: <em>Ensiklopedia Ayat Mutasyabihat</em> (Ibnul Fadani). Teks Arab Utsmani dimuat per surah dari <code>api.alquran.cloud</code> &amp; disimpan lokal.</p>
+      <p>Sumber kelompok: <em>Ensiklopedia Ayat Mutasyabihat</em> (Ibnul Fadani).</p>
     </footer>
   </main>
 
-  <!-- Floating Bottom Thumb Dock (Mobile-First One-Hand Navigation) -->
+  <!-- Bottom Dock: Prev · Current · Next · Grid Juz (↑) -->
   <nav aria-label="Navigasi Juz" class="fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-stone-900/95 backdrop-blur border-t border-stone-200/80 dark:border-stone-800 pt-2 dock-safe">
     <div class="max-w-2xl mx-auto px-4 flex items-center justify-between gap-2">
-      <button id="btnPrevJuz" type="button" class="h-11 px-4 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 hover:bg-stone-100 dark:hover:bg-stone-700 text-sm font-semibold flex items-center gap-1 transition disabled:opacity-40">
-        ‹ <span class="hidden sm:inline">Prev</span>
+      <button id="btnPrevJuz" type="button" aria-label="Juz sebelumnya" title="Juz sebelumnya" class="h-11 w-12 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 hover:bg-stone-100 dark:hover:bg-stone-700 text-base font-bold flex items-center justify-center shrink-0 transition disabled:opacity-35">
+        ‹
       </button>
 
-      <button id="btnDockPicker" type="button" class="flex-1 h-11 rounded-xl bg-pine-700 hover:bg-pine-800 text-white text-sm font-bold flex items-center justify-center gap-2 shadow-sm transition">
-        <span id="dockJuzLabel">Juz 1</span>
-        <span class="text-[11px] font-medium bg-white/20 px-2 py-0.5 rounded-full" id="dockJuzSub">44 klp</span>
-        <span class="text-xs opacity-80">▴</span>
+      <div id="dockCurrentDisplay" class="flex-1 h-11 rounded-xl bg-pine-700 text-white text-sm font-bold flex items-center justify-center gap-2 shadow-sm min-w-0 px-3">
+        <span id="dockJuzLabel" class="truncate">Juz 1</span>
+        <span class="text-[11px] font-medium bg-white/20 px-2 py-0.5 rounded-full shrink-0" id="dockJuzSub">0/44 hafal</span>
+      </div>
+
+      <button id="btnNextJuz" type="button" aria-label="Juz berikutnya" title="Juz berikutnya" class="h-11 w-12 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 hover:bg-stone-100 dark:hover:bg-stone-700 text-base font-bold flex items-center justify-center shrink-0 transition disabled:opacity-35">
+        ›
       </button>
 
-      <button id="btnNextJuz" type="button" class="h-11 px-4 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 hover:bg-stone-100 dark:hover:bg-stone-700 text-sm font-semibold flex items-center gap-1 transition disabled:opacity-40">
-        <span class="hidden sm:inline">Next</span> ›
+      <button id="btnOpenGrid" type="button" aria-label="Buka Grid Juz" title="Pilih Juz (Grid 1–30)" class="h-11 w-12 rounded-xl border border-pine-600/40 bg-pine-50 dark:bg-pine-900/50 dark:border-emerald-700 hover:bg-pine-100 dark:hover:bg-pine-900 text-pine-800 dark:text-emerald-200 text-base font-bold flex items-center justify-center shrink-0 transition">
+        ▴
       </button>
     </div>
   </nav>
 
-  <!-- Sidebar / Bottom Sheet Drawer for Juz Grid & Wheel Picker -->
-  <div id="drawerBackdrop" class="hidden fixed inset-0 z-40 bg-black/45 backdrop-blur-[1px] transition-opacity"></div>
+  <!-- Shared Backdrop -->
+  <div id="overlayBackdrop" class="hidden fixed inset-0 z-40 bg-black/45 backdrop-blur-[1px] transition-opacity"></div>
 
-  <aside id="juzDrawer" aria-label="Pemilih Juz" class="fixed inset-x-0 bottom-0 sm:inset-y-0 sm:left-0 sm:right-auto sm:w-80 z-50 bg-white dark:bg-stone-900 rounded-t-3xl sm:rounded-t-none sm:rounded-r-2xl shadow-2xl border-t sm:border-t-0 sm:border-r border-stone-200 dark:border-stone-800 transform translate-y-full sm:translate-y-0 sm:-translate-x-full transition-transform duration-250 ease-out flex flex-col max-h-[82vh] sm:max-h-full">
-    <div class="w-10 h-1 rounded-full bg-stone-300 dark:bg-stone-700 mx-auto mt-2.5 sm:hidden"></div>
-
-    <div class="px-4 py-3 border-b border-stone-200/80 dark:border-stone-800 flex items-center justify-between gap-2">
+  <!-- Sidebar (Control Panel ONLY — no grid, no wheel) -->
+  <aside id="controlSidebar" aria-label="Panel Kontrol" class="fixed inset-y-0 left-0 w-[85vw] max-w-xs z-50 bg-white dark:bg-stone-900 shadow-2xl border-r border-stone-200 dark:border-stone-800 transform -translate-x-full transition-transform duration-250 ease-out flex flex-col">
+    <div class="px-4 py-3.5 border-b border-stone-200/80 dark:border-stone-800 flex items-center justify-between gap-2">
       <div>
-        <h2 class="text-sm font-bold text-stone-900 dark:text-stone-50">Pilih Juz (1–30)</h2>
-        <p class="text-[11px] text-stone-500 dark:text-stone-400">Gunakan Roda Juz atau Grid 5×6</p>
+        <h2 class="text-sm font-bold text-stone-900 dark:text-stone-50">Panel Kontrol</h2>
+        <p class="text-[11px] text-stone-500 dark:text-stone-400">Filter, progres &amp; pengaturan baca</p>
       </div>
-      <button id="btnCloseDrawer" type="button" aria-label="Tutup" class="w-8 h-8 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-500 text-lg flex items-center justify-center">×</button>
+      <button id="btnCloseSidebar" type="button" aria-label="Tutup panel" class="w-8 h-8 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-500 text-lg flex items-center justify-center">×</button>
     </div>
 
-    <!-- Drawer Mode Tabs -->
-    <div class="px-4 pt-3 flex items-center gap-2">
-      <button id="tabWheel" type="button" class="flex-1 py-2 rounded-xl text-xs font-semibold bg-pine-700 text-white transition">
-        Roda Juz (Wheel)
-      </button>
-      <button id="tabGrid" type="button" class="flex-1 py-2 rounded-xl text-xs font-medium bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 transition">
-        Grid 1–30
-      </button>
-    </div>
-
-    <!-- Wheel View -->
-    <div id="viewWheel" class="px-4 py-4 flex-1 flex flex-col items-center justify-center gap-4">
-      <div class="relative w-full max-w-xs">
-        <!-- Selection Lens -->
-        <div class="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 h-11 rounded-xl bg-pine-50 dark:bg-pine-900/50 border-y-2 border-pine-600/60 dark:border-emerald-500/60"></div>
-        <div id="wheelList" class="wheel-container wheel-mask no-scrollbar relative z-10"></div>
+    <div class="p-4 space-y-4 overflow-y-auto flex-1">
+      <!-- Progress Card -->
+      <div class="rounded-xl bg-stone-50 dark:bg-stone-800/70 border border-stone-200/70 dark:border-stone-700/70 p-3.5 space-y-2">
+        <div class="flex items-center justify-between text-xs">
+          <span class="text-stone-500 dark:text-stone-400">Progres Juz <strong id="statJuz" class="text-stone-800 dark:text-stone-100">1</strong></span>
+          <span class="font-semibold text-pine-700 dark:text-emerald-400"><span id="statGlobalMastered">0</span>/837 total</span>
+        </div>
+        <p class="text-sm font-bold text-stone-900 dark:text-stone-50">
+          <span id="statMastered">0</span>/<span id="statTotal">0</span> hafal · <span id="statBookmarked">0</span> ditandai
+        </p>
+        <div class="h-2 rounded-full bg-stone-200/80 dark:bg-stone-700 overflow-hidden">
+          <div id="progressBar" class="h-full bg-pine-700 dark:bg-emerald-500 transition-all duration-300" style="width: 0%;"></div>
+        </div>
+        <p class="text-[11px] text-stone-500 dark:text-stone-400" id="visibleCount">0 kelompok tampil</p>
       </div>
-      <button id="btnConfirmWheel" type="button" class="w-full max-w-xs h-11 rounded-xl bg-pine-700 hover:bg-pine-800 text-white text-sm font-bold shadow-sm transition">
-        Buka Juz <span id="wheelPickedNum">1</span>
-      </button>
-    </div>
 
-    <!-- Grid 5x6 View -->
-    <div id="viewGrid" class="hidden p-4 overflow-y-auto flex-1">
-      <div id="juzGrid" class="grid grid-cols-5 gap-2"></div>
+      <!-- Filters -->
+      <div class="space-y-1.5">
+        <p class="text-xs font-semibold text-stone-700 dark:text-stone-300">Filter Status</p>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button data-filter="all" type="button" class="filter-chip py-2 rounded-xl text-xs font-semibold bg-pine-700 text-white transition">Semua</button>
+          <button data-filter="bookmarked" type="button" class="filter-chip py-2 rounded-xl text-xs font-medium bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 transition">Ditandai (★)</button>
+          <button data-filter="mastered" type="button" class="filter-chip py-2 rounded-xl text-xs font-medium bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 transition">Sudah Hafal</button>
+          <button data-filter="unmastered" type="button" class="filter-chip py-2 rounded-xl text-xs font-medium bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 transition">Belum Hafal</button>
+        </div>
+      </div>
+
+      <!-- Reading Toggles -->
+      <div class="space-y-1.5">
+        <p class="text-xs font-semibold text-stone-700 dark:text-stone-300">Tampilan &amp; Latihan</p>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button id="btnToggleDiff" type="button" class="py-2 rounded-xl text-xs font-medium border border-amber-300 bg-amber-50 dark:bg-amber-900/30 dark:border-amber-700 text-amber-800 dark:text-amber-200 transition">Warna: ON</button>
+          <button id="btnToggleQuiz" type="button" class="py-2 rounded-xl text-xs font-medium border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-700 dark:text-stone-300 transition">Uji: OFF</button>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="space-y-2 pt-1">
+        <p class="text-xs font-semibold text-stone-700 dark:text-stone-300">Aksi Cepat</p>
+        <button id="btnExpandAll" type="button" class="w-full py-2.5 rounded-xl text-xs font-semibold border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 hover:bg-stone-100 dark:hover:bg-stone-700 transition">
+          Buka Semua Kelompok
+        </button>
+        <button id="btnFetchSurahs" type="button" class="w-full py-2.5 rounded-xl text-xs font-semibold bg-pine-700 hover:bg-pine-800 text-white shadow-sm transition">
+          Muat Semua Teks Arab Juz Ini
+        </button>
+      </div>
+
+      <div id="statusNotice" class="hidden text-xs rounded-xl px-3 py-2 bg-pine-50 dark:bg-pine-900/40 text-pine-800 dark:text-emerald-200 border border-pine-100 dark:border-emerald-900/50"></div>
+
+      <!-- Color legend inside sidebar -->
+      <div class="pt-2 border-t border-stone-200/70 dark:border-stone-800 space-y-1.5">
+        <p class="text-[11px] font-semibold text-stone-500 dark:text-stone-400">Legenda Warna Ayat</p>
+        <div class="flex items-center gap-1.5">
+          <span class="w-6 h-6 rounded-full badge-A text-[10px] font-bold flex items-center justify-center">A</span>
+          <span class="w-6 h-6 rounded-full badge-B text-[10px] font-bold flex items-center justify-center">B</span>
+          <span class="w-6 h-6 rounded-full badge-C text-[10px] font-bold flex items-center justify-center">C</span>
+          <span class="w-6 h-6 rounded-full badge-D text-[10px] font-bold flex items-center justify-center">D</span>
+          <span class="w-6 h-6 rounded-full badge-E text-[10px] font-bold flex items-center justify-center">E</span>
+          <span class="w-6 h-6 rounded-full badge-F text-[10px] font-bold flex items-center justify-center">F</span>
+          <span class="w-6 h-6 rounded-full badge-G text-[10px] font-bold flex items-center justify-center">G</span>
+        </div>
+        <p class="text-[10px] text-stone-400 dark:text-stone-500">Teks Arab Mushaf Utsmani dimuat per surah dari <code>api.alquran.cloud</code> &amp; disimpan lokal.</p>
+      </div>
     </div>
   </aside>
+
+  <!-- Bottom Sheet for Grid Juz (opened from bottom dock ↑ button) -->
+  <section id="gridSheet" aria-label="Grid Juz 1 sampai 30" class="fixed inset-x-0 bottom-0 z-50 bg-white dark:bg-stone-900 rounded-t-3xl shadow-2xl border-t border-stone-200 dark:border-stone-800 transform translate-y-full transition-transform duration-250 ease-out max-h-[78vh] flex flex-col">
+    <div class="w-10 h-1 rounded-full bg-stone-300 dark:bg-stone-700 mx-auto mt-2.5"></div>
+    <div class="px-4 py-3 border-b border-stone-200/80 dark:border-stone-800 flex items-center justify-between gap-2 max-w-2xl w-full mx-auto">
+      <div>
+        <h2 class="text-sm font-bold text-stone-900 dark:text-stone-50">Pilih Juz (1–30)</h2>
+        <p class="text-[11px] text-stone-500 dark:text-stone-400">Ketuk angka untuk berpindah juz</p>
+      </div>
+      <button id="btnCloseGrid" type="button" aria-label="Tutup grid juz" class="w-8 h-8 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-500 text-lg flex items-center justify-center">×</button>
+    </div>
+    <div class="p-4 overflow-y-auto flex-1 max-w-2xl w-full mx-auto dock-safe">
+      <div id="juzGrid" class="grid grid-cols-5 gap-2"></div>
+    </div>
+  </section>
 
   <script>
     const EMBEDDED_JUZ = null;
@@ -275,12 +270,11 @@
       bookmarks: {},
       mastered: {},
       revealed: {},
-      openGroups: {},    // accordion open state keyed by "juz:id"
+      openGroups: {},
       surahMem: {},
       surahErrors: {},
-      drawerOpen: false,
-      drawerTab: 'wheel',
-      wheelSelection: 1
+      sidebarOpen: false,
+      gridOpen: false
     };
 
     function safeLoad(key, fallback) {
@@ -466,11 +460,24 @@
 
     function groupKey(g) { return `${state.juz}:${g.id}`; }
 
-    // --- Drawer & Wheel Picker ---
-    function buildWheelAndGrid() {
-      const wheel = document.getElementById('wheelList');
+    // --- Overlays: Control Sidebar & Grid Juz Bottom Sheet ---
+    function closeAllOverlays() {
+      state.sidebarOpen = false;
+      state.gridOpen = false;
+      document.getElementById('overlayBackdrop').classList.add('hidden');
+      document.getElementById('controlSidebar').classList.add('-translate-x-full');
+      document.getElementById('gridSheet').classList.add('translate-y-full');
+    }
+
+    function openSidebar() {
+      closeAllOverlays();
+      state.sidebarOpen = true;
+      document.getElementById('overlayBackdrop').classList.remove('hidden');
+      document.getElementById('controlSidebar').classList.remove('-translate-x-full');
+    }
+
+    function buildJuzGrid() {
       const grid = document.getElementById('juzGrid');
-      wheel.innerHTML = '';
       grid.innerHTML = '';
       for (let j = 1; j <= 30; j++) {
         const count = JUZ_COUNTS[j] || 0;
@@ -478,14 +485,6 @@
         Object.keys(state.mastered).forEach(k => {
           if (k.startsWith(j + ':')) masteredInJuz++;
         });
-
-        const wi = document.createElement('button');
-        wi.type = 'button';
-        wi.dataset.wheelJuz = String(j);
-        wi.className = 'wheel-item w-full text-sm font-medium text-stone-400 dark:text-stone-500';
-        wi.innerHTML = `<span>Juz ${j}</span><span class="ml-2 text-[11px] opacity-70">(${count} klp)</span>`;
-        wheel.appendChild(wi);
-
         const cell = document.createElement('button');
         cell.type = 'button';
         cell.dataset.gridJuz = String(j);
@@ -499,61 +498,14 @@
         cell.innerHTML = `<span class="text-sm">${j}</span><span class="text-[9px] opacity-70">${masteredInJuz}/${count}</span>`;
         grid.appendChild(cell);
       }
-      highlightWheelItem(state.wheelSelection);
     }
 
-    function highlightWheelItem(juzNum) {
-      state.wheelSelection = Math.min(30, Math.max(1, juzNum));
-      document.getElementById('wheelPickedNum').textContent = state.wheelSelection;
-      document.querySelectorAll('#wheelList .wheel-item').forEach(el => {
-        const j = Number(el.dataset.wheelJuz);
-        const dist = Math.abs(j - state.wheelSelection);
-        if (dist === 0) {
-          el.className = 'wheel-item w-full text-base font-bold text-pine-800 dark:text-emerald-300 scale-105';
-        } else if (dist === 1) {
-          el.className = 'wheel-item w-full text-sm font-medium text-stone-500 dark:text-stone-400';
-        } else {
-          el.className = 'wheel-item w-full text-xs font-normal text-stone-300 dark:text-stone-600';
-        }
-      });
-    }
-
-    function scrollWheelTo(juzNum, smooth = false) {
-      const wheel = document.getElementById('wheelList');
-      wheel.scrollTo({ top: (juzNum - 1) * 44, behavior: smooth ? 'smooth' : 'auto' });
-      highlightWheelItem(juzNum);
-    }
-
-    function openDrawer(tab = 'wheel') {
-      state.drawerOpen = true;
-      state.wheelSelection = state.juz;
-      buildWheelAndGrid();
-      setDrawerTab(tab);
-      const backdrop = document.getElementById('drawerBackdrop');
-      const drawer = document.getElementById('juzDrawer');
-      backdrop.classList.remove('hidden');
-      drawer.classList.remove('translate-y-full', 'sm:-translate-x-full');
-      setTimeout(() => scrollWheelTo(state.juz, false), 30);
-    }
-
-    function closeDrawer() {
-      state.drawerOpen = false;
-      document.getElementById('drawerBackdrop').classList.add('hidden');
-      document.getElementById('juzDrawer').classList.add('translate-y-full', 'sm:-translate-x-full');
-    }
-
-    function setDrawerTab(tab) {
-      state.drawerTab = tab;
-      const isWheel = tab === 'wheel';
-      document.getElementById('viewWheel').classList.toggle('hidden', !isWheel);
-      document.getElementById('viewGrid').classList.toggle('hidden', isWheel);
-      document.getElementById('tabWheel').className = isWheel
-        ? 'flex-1 py-2 rounded-xl text-xs font-semibold bg-pine-700 text-white transition'
-        : 'flex-1 py-2 rounded-xl text-xs font-medium bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 transition';
-      document.getElementById('tabGrid').className = !isWheel
-        ? 'flex-1 py-2 rounded-xl text-xs font-semibold bg-pine-700 text-white transition'
-        : 'flex-1 py-2 rounded-xl text-xs font-medium bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 transition';
-      if (isWheel) setTimeout(() => scrollWheelTo(state.wheelSelection, false), 20);
+    function openGridSheet() {
+      closeAllOverlays();
+      buildJuzGrid();
+      state.gridOpen = true;
+      document.getElementById('overlayBackdrop').classList.remove('hidden');
+      document.getElementById('gridSheet').classList.remove('translate-y-full');
     }
 
     async function loadJuz(juzNum) {
@@ -562,7 +514,7 @@
       state.filter = 'all';
       state.search = '';
       state.revealed = {};
-      state.openGroups = {}; // start collapsed so eyes stay fresh!
+      state.openGroups = {};
       document.getElementById('searchInput').value = '';
       persistState();
 
@@ -629,7 +581,7 @@
       const needed = [...new Set(state.data.kelompok.flatMap(g => g.ayat.map(a => a.surah_no)).filter(Boolean))].sort((a, b) => a - b);
       const missing = needed.filter(s => !getSurahCache(s));
       if (missing.length === 0) {
-        showNotice(`Semua ${needed.length} surah untuk Juz ${state.juz} sudah tersimpan di cache perangkat.`);
+        showNotice(`Semua ${needed.length} surah untuk Juz ${state.juz} sudah tersimpan lokal.`);
         return;
       }
       const btn = document.getElementById('btnFetchSurahs');
@@ -645,10 +597,10 @@
         if (i + 1 < missing.length) await sleep(180);
       }
       btn.disabled = false;
-      btn.textContent = 'Muat Arab';
+      btn.textContent = 'Muat Semua Teks Arab Juz Ini';
       const failed = missing.length - okCount;
       if (failed === 0) showNotice(`Selesai! ${needed.length} surah Juz ${state.juz} tersimpan lokal.`);
-      else showNotice(`${okCount} surah berhasil, ${failed} gagal. Ketuk "Coba lagi" atau "Muat Arab".`, true);
+      else showNotice(`${okCount} surah berhasil, ${failed} gagal. Ketuk "Coba lagi".`, true);
     }
 
     function getFilteredGroups() {
@@ -694,26 +646,40 @@
       const diffBtn = document.getElementById('btnToggleDiff');
       diffBtn.textContent = `Warna: ${state.showDiff ? 'ON' : 'OFF'}`;
       diffBtn.className = state.showDiff
-        ? 'shrink-0 px-2.5 py-1 rounded-full text-xs font-medium border border-amber-300 bg-amber-50 dark:bg-amber-900/30 dark:border-amber-700 text-amber-800 dark:text-amber-200 transition'
-        : 'shrink-0 px-2.5 py-1 rounded-full text-xs font-medium border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-600 dark:text-stone-400 transition';
+        ? 'py-2 rounded-xl text-xs font-medium border border-amber-300 bg-amber-50 dark:bg-amber-900/30 dark:border-amber-700 text-amber-800 dark:text-amber-200 transition'
+        : 'py-2 rounded-xl text-xs font-medium border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-600 dark:text-stone-400 transition';
 
       const quizBtn = document.getElementById('btnToggleQuiz');
       quizBtn.textContent = `Uji: ${state.quizMode ? 'ON' : 'OFF'}`;
       quizBtn.className = state.quizMode
-        ? 'shrink-0 px-2.5 py-1 rounded-full text-xs font-medium border border-pine-600 bg-pine-50 dark:bg-pine-900/40 dark:border-emerald-600 text-pine-800 dark:text-emerald-200 transition'
-        : 'shrink-0 px-2.5 py-1 rounded-full text-xs font-medium border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-700 dark:text-stone-300 transition';
+        ? 'py-2 rounded-xl text-xs font-medium border border-pine-600 bg-pine-50 dark:bg-pine-900/40 dark:border-emerald-600 text-pine-800 dark:text-emerald-200 transition'
+        : 'py-2 rounded-xl text-xs font-medium border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-700 dark:text-stone-300 transition';
 
       document.querySelectorAll('.filter-chip').forEach(btn => {
         const active = btn.dataset.filter === state.filter;
         btn.className = active
-          ? 'filter-chip shrink-0 px-3 py-1 rounded-full text-xs font-semibold bg-pine-700 text-white transition'
-          : 'filter-chip shrink-0 px-3 py-1 rounded-full text-xs font-medium bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 transition';
+          ? 'filter-chip py-2 rounded-xl text-xs font-semibold bg-pine-700 text-white transition'
+          : 'filter-chip py-2 rounded-xl text-xs font-medium bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 transition';
       });
 
+      const hasActiveFilter = state.filter !== 'all' || state.search.trim().length > 0;
+      document.getElementById('filterActiveDot').classList.toggle('hidden', !hasActiveFilter);
+      const inlineStatus = document.getElementById('inlineStatus');
+      const inlineReset = document.getElementById('btnResetFilterInline');
       const groups = getFilteredGroups();
-      document.getElementById('visibleCount').textContent = `${groups.length} kelompok`;
+      if (hasActiveFilter) {
+        const label = state.search.trim() ? `Pencarian: "${state.search.trim()}"` : `Filter: ${state.filter}`;
+        document.getElementById('inlineStatusText').textContent = `${label} · ${groups.length} kelompok`;
+        inlineStatus.classList.remove('hidden');
+        inlineReset.classList.remove('hidden');
+      } else {
+        inlineStatus.classList.add('hidden');
+        inlineReset.classList.add('hidden');
+      }
+
+      document.getElementById('visibleCount').textContent = `${groups.length} kelompok tampil`;
       const allOpen = groups.length > 0 && groups.every(g => !!state.openGroups[groupKey(g)]);
-      document.getElementById('btnExpandAll').textContent = allOpen ? 'Tutup Semua' : 'Buka Semua';
+      document.getElementById('btnExpandAll').textContent = allOpen ? 'Tutup Semua Kelompok' : 'Buka Semua Kelompok';
 
       const container = document.getElementById('cardsContainer');
       const emptyState = document.getElementById('emptyState');
@@ -795,36 +761,26 @@
       updateStats();
     }
 
+    function resetFilters() {
+      state.filter = 'all';
+      state.search = '';
+      document.getElementById('searchInput').value = '';
+      render();
+    }
+
     // --- Event Listeners ---
-    document.getElementById('btnOpenDrawer').addEventListener('click', () => openDrawer('grid'));
-    document.getElementById('btnDockPicker').addEventListener('click', () => openDrawer('wheel'));
-    document.getElementById('btnCloseDrawer').addEventListener('click', closeDrawer);
-    document.getElementById('drawerBackdrop').addEventListener('click', closeDrawer);
-    document.getElementById('tabWheel').addEventListener('click', () => setDrawerTab('wheel'));
-    document.getElementById('tabGrid').addEventListener('click', () => setDrawerTab('grid'));
-
-    document.getElementById('wheelList').addEventListener('scroll', () => {
-      const wheel = document.getElementById('wheelList');
-      const idx = Math.round(wheel.scrollTop / 44) + 1;
-      highlightWheelItem(idx);
-    }, { passive: true });
-
-    document.getElementById('wheelList').addEventListener('click', (e) => {
-      const item = e.target.closest('[data-wheel-juz]');
-      if (!item) return;
-      const j = Number(item.dataset.wheelJuz);
-      scrollWheelTo(j, true);
-    });
-
-    document.getElementById('btnConfirmWheel').addEventListener('click', () => {
-      closeDrawer();
-      loadJuz(state.wheelSelection);
-    });
+    document.getElementById('btnOpenSidebar').addEventListener('click', openSidebar);
+    document.getElementById('btnCloseSidebar').addEventListener('click', closeAllOverlays);
+    document.getElementById('btnOpenGrid').addEventListener('click', openGridSheet);
+    document.getElementById('btnCloseGrid').addEventListener('click', closeAllOverlays);
+    document.getElementById('overlayBackdrop').addEventListener('click', closeAllOverlays);
+    document.getElementById('btnResetFilterInline').addEventListener('click', resetFilters);
+    document.getElementById('btnEmptyReset').addEventListener('click', resetFilters);
 
     document.getElementById('juzGrid').addEventListener('click', (e) => {
       const cell = e.target.closest('[data-grid-juz]');
       if (!cell) return;
-      closeDrawer();
+      closeAllOverlays();
       loadJuz(Number(cell.dataset.gridJuz));
     });
 
@@ -836,7 +792,7 @@
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && state.drawerOpen) closeDrawer();
+      if (e.key === 'Escape' && (state.sidebarOpen || state.gridOpen)) closeAllOverlays();
     });
 
     document.getElementById('btnFontMinus').addEventListener('click', () => {
