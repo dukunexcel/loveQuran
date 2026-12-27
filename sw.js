@@ -1,46 +1,21 @@
-const CACHE_NAME = 'tahfidz-mh-v7';
-const CORE_ASSETS = [
-  './',
-  './index.html',
-  './manifest.json',
-  './data/master-index.json'
-];
-
-// 1. Install: Simpan kerangka utama aplikasi
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS))
-  );
-  self.skipWaiting();
+const CACHE_NAME = 'peta-ayat-mirip-v1';
+const CORE = ['./', './index.html', './manifest.json', './data/index.json'];
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
-
-// 2. Activate: Bersihkan cache versi lama jika ada pembaruan
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
-      )
-    )
-  );
-  self.clients.claim();
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
-
-// 3. Fetch: Utamakan jaringan terbaru, simpan ke cache untuk mode offline
-self.addEventListener('fetch', (event) => {
-  const req = event.request;
-  if (req.method !== 'GET') return;
-
-  // Abaikan streaming audio eksternal dari cache agar tidak memenuhi memori HP
-  if (req.url.includes('verses.quran.com')) return;
-
-  event.respondWith(
-    fetch(req)
-      .then((networkRes) => {
-        const resClone = networkRes.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(req, resClone));
-        return networkRes;
-      })
-      .catch(() => caches.match(req))
-  );
+self.addEventListener('fetch', e => {
+  if (e.request.method !== 'GET') return;
+  const url = new URL(e.request.url);
+  if (url.origin === location.origin) {
+    e.respondWith(
+      caches.match(e.request).then(cached => cached || fetch(e.request).then(res => {
+        const clone = res.clone();
+        caches.open(CACHE_NAME).then(c => c.put(e.request, clone));
+        return res;
+      }))
+    );
+  }
 });
