@@ -1,9 +1,32 @@
 {
   "name": "Peta Ayat Mirip — 30 Juz",
   "short_name": "Ayat Mirip",
+  "description": "Aplikasi murajaah 837 kelompok ayat mutasyabihat (Juz 1–30) karya Ibnul Fadani.",
+  "id": "./",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#f7f5f0",
   "theme_color": "#1a4c45",
-  "description": "Aplikasi murajaah 837 kelompok ayat mutasyabihat (Juz 1–30) karya Ibnul Fadani."
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
 }
