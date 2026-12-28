@@ -150,8 +150,9 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.18rem;
-      min-height: calc(100vh - 115px);
+      gap: 0.08rem;
+      min-height: calc(100dvh - 108px);
+      padding-bottom: 0.35rem;
       width: 100%;
     }
     .mushaf-line {
@@ -163,7 +164,7 @@
       white-space: nowrap;
       width: 100%;
       font-family: 'Amiri Quran', 'Traditional Arabic', serif;
-      line-height: 1.95;
+      line-height: 1.82;
       overflow: hidden;
     }
     .mushaf-line-center {
@@ -175,11 +176,30 @@
       padding: 0 1px;
     }
     .mushaf-word.target {
-      background-color: rgba(26, 76, 69, 0.16);
-      border-radius: 4px;
+      background-color: rgba(26, 76, 69, 0.14);
+      border-radius: 6px;
+      padding: 0 0.25em;
     }
     .dark .mushaf-word.target {
-      background-color: rgba(52, 211, 153, 0.25);
+      background-color: rgba(52, 211, 153, 0.22);
+    }
+    .mushaf-target-run {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: rgba(26, 76, 69, 0.14);
+      border-radius: 6px;
+      padding: 0 0.28em;
+      gap: 0.18em;
+      line-height: 1.55;
+      margin: 0 -0.08em;
+    }
+    .dark .mushaf-target-run {
+      background-color: rgba(52, 211, 153, 0.22);
+    }
+    .mushaf-line-center .mushaf-target-run {
+      flex: 0 1 auto !important;
+      gap: 0.32em;
     }
     .mushaf-end-num {
       display: inline-flex;
@@ -211,8 +231,8 @@
       background: linear-gradient(90deg, rgba(26,76,69,0.13) 0%, rgba(26,76,69,0.03) 22%, rgba(26,76,69,0.03) 78%, rgba(26,76,69,0.13) 100%);
       font-family: 'Amiri Quran', serif;
       color: #143d37;
-      padding: 0.08rem 0.5rem;
-      line-height: 1.6;
+      padding: 0.04rem 0.5rem;
+      line-height: 1.55;
     }
     .dark .mushaf-line-banner {
       border-color: #34d399;
@@ -397,7 +417,7 @@
     <div class="shrink-0 px-4 py-2.5 border-b border-stone-300/60 dark:border-stone-700/70 bg-[#efe9dc]/90 dark:bg-[#1a2220]/90 backdrop-blur flex items-center justify-between gap-2">
       <div class="min-w-0">
         <p id="mushafSurahLabel" class="text-xs font-semibold text-stone-700 dark:text-stone-200 truncate">Surat Al-Baqarah</p>
-        <p id="mushafSantriLabel" class="text-[11px] font-bold text-pine-700 dark:text-emerald-400">Juz 1 · 1/1</p>
+        <p id="mushafSantriLabel" class="text-[11px] font-bold text-pine-700 dark:text-emerald-400">Juz 1 · Hal. 1 dari 21</p>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
         <button id="btnMushafMinus" type="button" title="Perkecil font mushaf" class="w-8 h-8 rounded-lg border border-stone-300/80 dark:border-stone-600 bg-white/70 dark:bg-stone-800 text-xs font-semibold flex items-center justify-center">A−</button>
@@ -407,19 +427,19 @@
     </div>
 
     <!-- Scrollable Mushaf Page Content -->
-    <div class="flex-1 overflow-y-auto px-4 sm:px-8 py-5">
+    <div class="flex-1 overflow-y-auto px-3.5 sm:px-8 py-2">
       <div id="mushafContent" class="max-w-xl mx-auto"></div>
     </div>
 
     <!-- Bottom Page Turn Bar -->
-    <div class="shrink-0 px-4 py-2.5 border-t border-stone-300/60 dark:border-stone-700/70 bg-[#efe9dc]/90 dark:bg-[#1a2220]/90 backdrop-blur dock-safe">
+    <div class="shrink-0 px-3.5 py-1.5 border-t border-stone-300/60 dark:border-stone-700/70 bg-[#efe9dc]/90 dark:bg-[#1a2220]/90 backdrop-blur dock-safe">
       <div class="max-w-xl mx-auto flex items-center justify-between gap-2">
-        <button id="btnMushafNextPage" type="button" title="Halaman berikutnya (geser kiri seperti mushaf)" class="h-10 px-3.5 rounded-xl border border-stone-300/80 dark:border-stone-600 bg-white/80 dark:bg-stone-800 text-xs font-semibold disabled:opacity-35">
-          ‹ Hal. Berikut
+        <button id="btnMushafNextPage" type="button" aria-label="Halaman berikutnya" title="Halaman sesudahnya" class="w-9 h-8 rounded-lg border border-stone-300/80 dark:border-stone-600 bg-white/85 dark:bg-stone-800 text-stone-800 dark:text-stone-100 flex items-center justify-center disabled:opacity-30 active:scale-95 transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
         </button>
-        <span id="mushafPageNum" class="text-xs font-bold text-stone-700 dark:text-stone-200">Hal. 2 / 604</span>
-        <button id="btnMushafPrevPage" type="button" title="Halaman sebelumnya" class="h-10 px-3.5 rounded-xl border border-stone-300/80 dark:border-stone-600 bg-white/80 dark:bg-stone-800 text-xs font-semibold disabled:opacity-35">
-          Hal. Sebelum ›
+        <span id="mushafPageNum" class="text-[11px] font-semibold tracking-tight text-stone-700 dark:text-stone-200 whitespace-nowrap">177 / 604 (9/16)</span>
+        <button id="btnMushafPrevPage" type="button" aria-label="Halaman sebelumnya" title="Halaman sebelumnya" class="w-9 h-8 rounded-lg border border-stone-300/80 dark:border-stone-600 bg-white/85 dark:bg-stone-800 text-stone-800 dark:text-stone-100 flex items-center justify-center disabled:opacity-30 active:scale-95 transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
         </button>
       </div>
     </div>
@@ -1326,9 +1346,11 @@
     function renderMushaf15(pageNum, payload) {
       const santri = formatSantriPage(pageNum);
       document.getElementById('mushafSantriLabel').textContent = santri
-        ? `Juz ${santri.juz} · ${santri.label} (hal. ${santri.pageInJuz}/${santri.totalInJuz})`
+        ? `Juz ${santri.juz} · Hal. ${santri.pageInJuz} dari ${santri.totalInJuz}`
         : `Hal. ${pageNum}`;
-      document.getElementById('mushafPageNum').textContent = `Hal. ${pageNum} / 604 · 15 Baris`;
+      document.getElementById('mushafPageNum').textContent = santri
+        ? `${pageNum} / 604 (${santri.label})`
+        : `${pageNum} / 604`;
       document.getElementById('btnMushafPrevPage').disabled = pageNum <= 1;
       document.getElementById('btnMushafNextPage').disabled = pageNum >= 604;
 
@@ -1405,13 +1427,29 @@
           continue;
         }
         const cls = (isCenteredPage || words.length <= 3) ? 'mushaf-line mushaf-line-center' : 'mushaf-line';
-        const inner = words.map(w => {
-          const isTarget = currentMushafTarget && w.k === currentMushafTarget;
-          const idAttr = (isTarget && !targetAssigned) ? (targetAssigned = true, ' id="mushafTargetEl"') : '';
-          if (w.e !== null) {
-            return `<span${idAttr} class="mushaf-end-num${isTarget ? ' ring-2 ring-emerald-500/60' : ''}">${toArabicDigits(w.e)}</span>`;
+        const segments = [];
+        for (const w of words) {
+          const isTarget = !!(currentMushafTarget && w.k === currentMushafTarget);
+          const last = segments[segments.length - 1];
+          if (last && last.isTarget === isTarget && isTarget) {
+            last.items.push(w);
+          } else {
+            segments.push({ isTarget, items: [w] });
           }
-          return `<span${idAttr} class="mushaf-word${isTarget ? ' target' : ''}">${escapeHtml(w.t)}</span>`;
+        }
+        const inner = segments.map(seg => {
+          const tokens = seg.items.map(w => {
+            const idAttr = (seg.isTarget && !targetAssigned) ? (targetAssigned = true, ' id="mushafTargetEl"') : '';
+            if (w.e !== null) {
+              return `<span${idAttr} class="mushaf-end-num">${toArabicDigits(w.e)}</span>`;
+            }
+            return `<span${idAttr} class="mushaf-word">${escapeHtml(w.t)}</span>`;
+          }).join('');
+          if (seg.isTarget) {
+            const flexStyle = (cls.includes('mushaf-line-center') || seg.items.length === 1) ? '' : ` style="flex:${seg.items.length} 1 auto;"`;
+            return `<span class="mushaf-target-run"${flexStyle}>${tokens}</span>`;
+          }
+          return tokens;
         }).join('');
         rowsHtml += `<div class="${cls} text-stone-900 dark:text-stone-100" style="font-size:${fontPx}px;">${inner}</div>`;
       }
@@ -1431,8 +1469,8 @@
       document.body.style.overflow = 'hidden';
 
       const santri = formatSantriPage(pageNum);
-      document.getElementById('mushafSantriLabel').textContent = santri ? `Juz ${santri.juz} · ${santri.label}` : `Hal. ${pageNum}`;
-      document.getElementById('mushafPageNum').textContent = `Hal. ${pageNum} / 604 · 15 Baris`;
+      document.getElementById('mushafSantriLabel').textContent = santri ? `Juz ${santri.juz} · Hal. ${santri.pageInJuz} dari ${santri.totalInJuz}` : `Hal. ${pageNum}`;
+      document.getElementById('mushafPageNum').textContent = santri ? `${pageNum} / 604 (${santri.label})` : `${pageNum} / 604`;
       document.getElementById('mushafContent').innerHTML = `<div class="py-16 text-center text-sm text-stone-500 animate-pulse">Memuat halaman ${pageNum} (15 baris)…</div>`;
 
       try {
