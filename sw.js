@@ -1,4 +1,4 @@
-const CACHE_NAME = 'peta-ayat-mirip-v2';
+const CACHE_NAME = 'peta-ayat-mirip-v3';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -83,7 +83,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   // Cache-first for api.alquran.cloud responses so loaded surahs stay available offline
-  if (url.hostname === 'api.alquran.cloud') {
+  if ((url.hostname === 'api.alquran.cloud' || url.hostname === 'api.quran.com')) {
     event.respondWith(
       caches.match(event.request).then((cached) => cached || fetch(event.request).then((res) => {
         if (res && res.ok) {

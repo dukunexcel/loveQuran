@@ -90,6 +90,135 @@
     .chev-open { transform: rotate(180deg); }
     .pb-dock { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); }
     .dock-safe { padding-bottom: calc(0.65rem + env(safe-area-inset-bottom, 0px)); }
+    .mushaf-flow {
+      font-family: 'Amiri Quran', 'Traditional Arabic', serif;
+      direction: rtl;
+      text-align: justify;
+      line-height: 2.35;
+      word-spacing: 2px;
+    }
+    .ayah-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.56em;
+      font-weight: 700;
+      color: #1a4c45;
+      border: 1.5px solid #1a4c45;
+      border-radius: 9999px;
+      min-width: 1.85em;
+      height: 1.85em;
+      padding: 0 0.3em;
+      margin: 0 0.18em;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .dark .ayah-num {
+      color: #6ee7b7;
+      border-color: #34d399;
+    }
+    .ayah-target {
+      background-color: rgba(26, 76, 69, 0.13);
+      border-radius: 6px;
+      padding: 2px 4px;
+    }
+    .dark .ayah-target {
+      background-color: rgba(52, 211, 153, 0.22);
+    }
+    .surah-banner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      margin: 1rem 0 0.5rem;
+      padding: 0.45rem 1rem;
+      border: 1.5px solid #1a4c45;
+      border-radius: 8px;
+      background: linear-gradient(90deg, rgba(26,76,69,0.12) 0%, rgba(26,76,69,0.03) 22%, rgba(26,76,69,0.03) 78%, rgba(26,76,69,0.12) 100%);
+      font-family: 'Amiri Quran', serif;
+      font-size: 1.25rem;
+      color: #143d37;
+    }
+    .dark .surah-banner {
+      border-color: #34d399;
+      background: linear-gradient(90deg, rgba(52,211,153,0.18) 0%, rgba(52,211,153,0.04) 22%, rgba(52,211,153,0.04) 78%, rgba(52,211,153,0.18) 100%);
+      color: #d1fae5;
+    }
+    .mushaf-flow { text-align: justify; }
+    .mushaf-page-frame {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.18rem;
+      min-height: calc(100vh - 115px);
+      width: 100%;
+    }
+    .mushaf-line {
+      direction: rtl;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: nowrap;
+      white-space: nowrap;
+      width: 100%;
+      font-family: 'Amiri Quran', 'Traditional Arabic', serif;
+      line-height: 1.95;
+      overflow: hidden;
+    }
+    .mushaf-line-center {
+      justify-content: center;
+      gap: 0.35em;
+    }
+    .mushaf-word {
+      display: inline-block;
+      padding: 0 1px;
+    }
+    .mushaf-word.target {
+      background-color: rgba(26, 76, 69, 0.16);
+      border-radius: 4px;
+    }
+    .dark .mushaf-word.target {
+      background-color: rgba(52, 211, 153, 0.25);
+    }
+    .mushaf-end-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.5em;
+      font-weight: 700;
+      color: #1a4c45;
+      border: 1.4px solid #1a4c45;
+      border-radius: 9999px;
+      min-width: 1.8em;
+      height: 1.8em;
+      padding: 0 0.25em;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .dark .mushaf-end-num {
+      color: #6ee7b7;
+      border-color: #34d399;
+    }
+    .mushaf-line-banner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      border: 1.5px solid #1a4c45;
+      border-radius: 6px;
+      background: linear-gradient(90deg, rgba(26,76,69,0.13) 0%, rgba(26,76,69,0.03) 22%, rgba(26,76,69,0.03) 78%, rgba(26,76,69,0.13) 100%);
+      font-family: 'Amiri Quran', serif;
+      color: #143d37;
+      padding: 0.08rem 0.5rem;
+      line-height: 1.6;
+    }
+    .dark .mushaf-line-banner {
+      border-color: #34d399;
+      background: linear-gradient(90deg, rgba(52,211,153,0.18) 0%, rgba(52,211,153,0.04) 22%, rgba(52,211,153,0.04) 78%, rgba(52,211,153,0.18) 100%);
+      color: #d1fae5;
+    }
   </style>
 </head>
 <body class="bg-parchment text-stone-800 dark:bg-stone-950 dark:text-stone-100 font-sans antialiased transition-colors duration-200">
@@ -262,30 +391,39 @@
     </div>
   </section>
 
-  <!-- Mini Sheet: Sumber Halaman Mushaf -->
-  <section id="sourceSheet" aria-label="Sumber Halaman Mushaf" class="fixed inset-x-0 bottom-0 z-50 bg-white dark:bg-stone-900 rounded-t-3xl shadow-2xl border-t border-stone-200 dark:border-stone-800 transform translate-y-full transition-transform duration-250 ease-out">
-    <div class="w-10 h-1 rounded-full bg-stone-300 dark:bg-stone-700 mx-auto mt-2.5"></div>
-    <div class="px-5 py-4 max-w-2xl w-full mx-auto dock-safe space-y-4">
-      <div class="flex items-start justify-between gap-2">
-        <div>
-          <p class="text-[10px] font-bold uppercase tracking-wider text-pine-700 dark:text-emerald-400">Sumber Halaman Mushaf</p>
-          <h2 id="srcTitle" class="text-base font-bold text-stone-900 dark:text-stone-50">Al-Baqarah · 2:3</h2>
-        </div>
-        <button id="btnCloseSource" type="button" aria-label="Tutup info halaman" class="w-8 h-8 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-500 text-lg flex items-center justify-center">×</button>
+<!-- Full-Screen Built-in Mushaf Page Reader (styled like a real Mushaf page) -->
+  <div id="mushafModal" aria-label="Tampilan Halaman Mushaf" class="hidden fixed inset-0 z-[60] bg-[#f6f2e9] dark:bg-[#141918] text-stone-900 dark:text-stone-100 flex flex-col">
+    <!-- Top Bar -->
+    <div class="shrink-0 px-4 py-2.5 border-b border-stone-300/60 dark:border-stone-700/70 bg-[#efe9dc]/90 dark:bg-[#1a2220]/90 backdrop-blur flex items-center justify-between gap-2">
+      <div class="min-w-0">
+        <p id="mushafSurahLabel" class="text-xs font-semibold text-stone-700 dark:text-stone-200 truncate">Surat Al-Baqarah</p>
+        <p id="mushafSantriLabel" class="text-[11px] font-bold text-pine-700 dark:text-emerald-400">Juz 1 · 1/1</p>
       </div>
-
-      <div id="srcBody" class="grid grid-cols-2 gap-2.5"></div>
-
-      <div class="grid grid-cols-2 gap-2">
-        <a id="srcLinkPage" href="https://quran.com" target="_blank" rel="noopener noreferrer" class="h-11 rounded-xl bg-pine-700 hover:bg-pine-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">
-          Buka Halaman ↗
-        </a>
-        <a id="srcLinkAyat" href="https://quran.com" target="_blank" rel="noopener noreferrer" class="h-11 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 hover:bg-stone-100 dark:hover:bg-stone-700 text-stone-800 dark:text-stone-100 text-xs font-bold flex items-center justify-center gap-1.5 transition">
-          Buka Ayat ↗
-        </a>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btnMushafMinus" type="button" title="Perkecil font mushaf" class="w-8 h-8 rounded-lg border border-stone-300/80 dark:border-stone-600 bg-white/70 dark:bg-stone-800 text-xs font-semibold flex items-center justify-center">A−</button>
+        <button id="btnMushafPlus" type="button" title="Perbesar font mushaf" class="w-8 h-8 rounded-lg border border-stone-300/80 dark:border-stone-600 bg-white/70 dark:bg-stone-800 text-xs font-semibold flex items-center justify-center">A+</button>
+        <button id="btnCloseMushaf" type="button" aria-label="Tutup halaman mushaf" class="w-8 h-8 rounded-lg bg-pine-700 text-white text-lg font-bold flex items-center justify-center">×</button>
       </div>
     </div>
-  </section>
+
+    <!-- Scrollable Mushaf Page Content -->
+    <div class="flex-1 overflow-y-auto px-4 sm:px-8 py-5">
+      <div id="mushafContent" class="max-w-xl mx-auto"></div>
+    </div>
+
+    <!-- Bottom Page Turn Bar -->
+    <div class="shrink-0 px-4 py-2.5 border-t border-stone-300/60 dark:border-stone-700/70 bg-[#efe9dc]/90 dark:bg-[#1a2220]/90 backdrop-blur dock-safe">
+      <div class="max-w-xl mx-auto flex items-center justify-between gap-2">
+        <button id="btnMushafNextPage" type="button" title="Halaman berikutnya (geser kiri seperti mushaf)" class="h-10 px-3.5 rounded-xl border border-stone-300/80 dark:border-stone-600 bg-white/80 dark:bg-stone-800 text-xs font-semibold disabled:opacity-35">
+          ‹ Hal. Berikut
+        </button>
+        <span id="mushafPageNum" class="text-xs font-bold text-stone-700 dark:text-stone-200">Hal. 2 / 604</span>
+        <button id="btnMushafPrevPage" type="button" title="Halaman sebelumnya" class="h-10 px-3.5 rounded-xl border border-stone-300/80 dark:border-stone-600 bg-white/80 dark:bg-stone-800 text-xs font-semibold disabled:opacity-35">
+          Hal. Sebelum ›
+        </button>
+      </div>
+    </div>
+  </div>
 
   <script>
     const EMBEDDED_JUZ = null;
@@ -552,11 +690,9 @@
     function closeAllOverlays() {
       state.sidebarOpen = false;
       state.gridOpen = false;
-      state.sourceOpen = false;
       document.getElementById('overlayBackdrop').classList.add('hidden');
       document.getElementById('controlSidebar').classList.add('-translate-x-full');
       document.getElementById('gridSheet').classList.add('translate-y-full');
-      document.getElementById('sourceSheet').classList.add('translate-y-full');
     }
 
     function openSidebar() {
@@ -598,44 +734,6 @@
       document.getElementById('gridSheet').classList.remove('translate-y-full');
     }
 
-    function openSourceSheet(surahName, surahNo, ayatNo) {
-      const obj = getAyatObj(surahNo, ayatNo);
-      const mushafPage = obj ? obj.p : null;
-      const santri = formatSantriPage(mushafPage);
-
-      document.getElementById('srcTitle').textContent = `${surahName} · ${surahNo}:${ayatNo}`;
-      const body = document.getElementById('srcBody');
-      if (santri) {
-        body.innerHTML = `
-          <div class="rounded-xl bg-pine-50 dark:bg-pine-900/40 border border-pine-100 dark:border-emerald-900/50 p-3 text-center">
-            <p class="text-[10px] font-semibold uppercase tracking-wider text-pine-700 dark:text-emerald-400">Halaman Juz (Demak–Kudus)</p>
-            <p class="text-2xl font-bold text-pine-800 dark:text-emerald-200 mt-0.5">${santri.label}</p>
-            <p class="text-[11px] text-stone-500 dark:text-stone-400">Hal. ${santri.pageInJuz} dari ${santri.totalInJuz} (Juz ${santri.juz})</p>
-          </div>
-          <div class="rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200/80 dark:border-stone-700 p-3 text-center">
-            <p class="text-[10px] font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400">Mushaf Standar</p>
-            <p class="text-2xl font-bold text-stone-800 dark:text-stone-100 mt-0.5">${santri.mushafPage}</p>
-            <p class="text-[11px] text-stone-500 dark:text-stone-400">dari 604 halaman</p>
-          </div>
-        `;
-      } else {
-        body.innerHTML = `
-          <div class="col-span-2 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200/80 dark:border-stone-700 p-3 text-center text-xs text-stone-500 dark:text-stone-400">
-            Data halaman mushaf belum dimuat. Buka panel kontrol atau tunggu teks Arab surah selesai diunduh.
-          </div>
-        `;
-      }
-
-      const linkPage = document.getElementById('srcLinkPage');
-      const linkAyat = document.getElementById('srcLinkAyat');
-      linkPage.href = mushafPage ? `https://quran.com/page/${mushafPage}` : `https://quran.com/${surahNo}/${ayatNo}`;
-      linkAyat.href = `https://quran.com/${surahNo}/${ayatNo}`;
-
-      closeAllOverlays();
-      state.sourceOpen = true;
-      document.getElementById('overlayBackdrop').classList.remove('hidden');
-      document.getElementById('sourceSheet').classList.remove('translate-y-full');
-    }
 
     async function loadJuz(juzNum) {
       juzNum = Math.min(30, Math.max(1, juzNum));
@@ -963,8 +1061,7 @@
     document.getElementById('btnCloseSidebar').addEventListener('click', closeAllOverlays);
     document.getElementById('btnOpenGrid').addEventListener('click', openGridSheet);
     document.getElementById('btnCloseGrid').addEventListener('click', closeAllOverlays);
-    document.getElementById('btnCloseSource').addEventListener('click', closeAllOverlays);
-    document.getElementById('overlayBackdrop').addEventListener('click', closeAllOverlays);
+        document.getElementById('overlayBackdrop').addEventListener('click', closeAllOverlays);
     document.getElementById('btnResetFilterInline').addEventListener('click', resetFilters);
     document.getElementById('btnEmptyReset').addEventListener('click', resetFilters);
 
@@ -1093,14 +1190,18 @@
       const srcBtn = e.target.closest('[data-source-sno]');
       if (srcBtn) {
         e.stopPropagation();
-        const sName = srcBtn.dataset.sourceSurah;
         const sNo = Number(srcBtn.dataset.sourceSno);
         const aNo = Number(srcBtn.dataset.sourceAno);
         if (!getSurahCache(sNo)) {
           await fetchSurahWithRetry(sNo, 2);
           render();
         }
-        openSourceSheet(sName, sNo, aNo);
+        const obj = getAyatObj(sNo, aNo);
+        if (obj && obj.p) {
+          openMushafPage(obj.p, `${sNo}:${aNo}`);
+        } else {
+          showNotice('Data nomor halaman untuk ayat ini belum tersedia. Pastikan koneksi aktif lalu muat ulang.');
+        }
         return;
       }
       const retryBtn = e.target.closest('[data-retry-surah]');
@@ -1124,6 +1225,249 @@
           const g = state.data.kelompok.find(x => x.id === gid);
           if (g) fetchSurahsForGroup(g);
         }
+      }
+    });
+
+    
+    // --- Built-in 15-Line Full-Page Mushaf Reader (api.quran.com word line_number) ---
+    const MUSHAF_CACHE_PREFIX = 'peta_ayat_v4_page15_';
+    let currentMushafPage = 2;
+    let currentMushafTarget = null; // "surahNo:ayatNo"
+    let mushafFontScale = 1.0;
+    const mushafMem = {};
+
+    const SURAH_ARABIC_NAMES = {
+      1:"الفاتحة",2:"البقرة",3:"آل عمران",4:"النساء",5:"المائدة",6:"الأنعام",7:"الأعراف",8:"الأنفال",9:"التوبة",10:"يونس",
+      11:"هود",12:"يوسف",13:"الرعد",14:"إبراهيم",15:"الحجر",16:"النحل",17:"الإسراء",18:"الكهف",19:"مريم",20:"طه",
+      21:"الأنبياء",22:"الحج",23:"المؤمنون",24:"النور",25:"الفرقان",26:"الشعراء",27:"النمل",28:"القصص",29:"العنكبوت",30:"الروم",
+      31:"لقمان",32:"السجدة",33:"الأحزاب",34:"سبأ",35:"فاطر",36:"يس",37:"الصافات",38:"ص",39:"الزمر",40:"غافر",
+      41:"فصلت",42:"الشورى",43:"الزخرف",44:"الدخان",45:"الجاثية",46:"الأحقاف",47:"محمد",48:"الفتح",49:"الحجرات",50:"ق",
+      51:"الذاريات",52:"الطور",53:"النجم",54:"القمر",55:"الرحمن",56:"الواقعة",57:"الحديد",58:"المجادلة",59:"الحشر",60:"الممتحنة",
+      61:"الصف",62:"الجمعة",63:"المنافقون",64:"التغابن",65:"الطلاق",66:"التحريم",67:"الملك",68:"القلم",69:"الحاقة",70:"المعارج",
+      71:"نوح",72:"الجن",73:"المزمل",74:"المدثر",75:"القيامة",76:"الإنسان",77:"المرسلات",78:"النبأ",79:"النازعات",80:"عبس",
+      81:"التكوير",82:"الانفطار",83:"المطففين",84:"الانشقاق",85:"البروج",86:"الطارق",87:"الأعلى",88:"الغاشية",89:"الفجر",90:"البلد",
+      91:"الشمس",92:"الليل",93:"الضحى",94:"الشرح",95:"التين",96:"العلق",97:"القدر",98:"البينة",99:"الزلزلة",100:"العاديات",
+      101:"القارعة",102:"التكاثر",103:"العصر",104:"الهمزة",105:"الفيل",106:"قريش",107:"الماعون",108:"الكوثر",109:"الكافرون",110:"النصر",
+      111:"المسد",112:"الإخلاص",113:"الفلق",114:"الناس"
+    };
+
+    function toArabicDigits(num) {
+      return String(num).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[Number(d)]);
+    }
+
+    async function fetchMushafPage15(pageNum) {
+      if (mushafMem[pageNum]) return mushafMem[pageNum];
+      const cached = safeLoad(MUSHAF_CACHE_PREFIX + pageNum, null);
+      if (cached) { mushafMem[pageNum] = cached; return cached; }
+
+      try {
+        const url = `https://api.quran.com/api/v4/verses/by_page/${pageNum}?language=id&words=true&word_fields=text_uthmani,line_number`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        const verses = json && json.verses;
+        if (!Array.isArray(verses) || verses.length === 0) throw new Error('Data kosong');
+
+        const lines = {};
+        const surahStartLines = [];
+        const surahNos = new Set();
+        let juzNum = verses[0].juz_number || null;
+
+        for (const v of verses) {
+          const [sNoStr, aNoStr] = String(v.verse_key).split(':');
+          const sNo = Number(sNoStr);
+          const aNo = Number(aNoStr);
+          surahNos.add(sNo);
+          let firstLineOfVerse = null;
+
+          for (const w of (v.words || [])) {
+            const ln = Number(w.line_number);
+            if (!ln) continue;
+            if (firstLineOfVerse === null) firstLineOfVerse = ln;
+            if (!lines[ln]) lines[ln] = [];
+            lines[ln].push({
+              t: w.text_uthmani || w.text || '',
+              k: v.verse_key,
+              e: w.char_type_name === 'end' ? aNo : null
+            });
+          }
+
+          if (aNo === 1 && firstLineOfVerse !== null) {
+            surahStartLines.push({ sNo, firstLine: firstLineOfVerse });
+          }
+        }
+
+        const payload = { mode: '15line', lines, surahStartLines, surahNos: [...surahNos], juzNum };
+        mushafMem[pageNum] = payload;
+        safeSave(MUSHAF_CACHE_PREFIX + pageNum, payload);
+        return payload;
+      } catch (err) {
+        const res2 = await fetch(`https://api.alquran.cloud/v1/page/${pageNum}/quran-uthmani`);
+        if (!res2.ok) throw err;
+        const json2 = await res2.json();
+        const ayahs = json2 && json2.data && json2.data.ayahs;
+        if (!Array.isArray(ayahs) || ayahs.length === 0) throw err;
+        const payload = {
+          mode: 'flow',
+          ayahs: ayahs.map(a => ({ s: a.surah.number, sn: a.surah.name, se: a.surah.englishName, n: a.numberInSurah, t: a.text, j: a.juz }))
+        };
+        mushafMem[pageNum] = payload;
+        safeSave(MUSHAF_CACHE_PREFIX + pageNum, payload);
+        return payload;
+      }
+    }
+
+    function computeMushafFontPx() {
+      const containerW = Math.min(window.innerWidth - 32, 576);
+      const base = Math.max(15, Math.min(25, containerW * 0.052));
+      return Math.round(base * mushafFontScale * 10) / 10;
+    }
+
+    function renderMushaf15(pageNum, payload) {
+      const santri = formatSantriPage(pageNum);
+      document.getElementById('mushafSantriLabel').textContent = santri
+        ? `Juz ${santri.juz} · ${santri.label} (hal. ${santri.pageInJuz}/${santri.totalInJuz})`
+        : `Hal. ${pageNum}`;
+      document.getElementById('mushafPageNum').textContent = `Hal. ${pageNum} / 604 · 15 Baris`;
+      document.getElementById('btnMushafPrevPage').disabled = pageNum <= 1;
+      document.getElementById('btnMushafNextPage').disabled = pageNum >= 604;
+
+      const fontPx = computeMushafFontPx();
+
+      if (payload.mode === 'flow') {
+        const uniqueSurahs = [...new Set(payload.ayahs.map(a => a.se))].join(' · ');
+        document.getElementById('mushafSurahLabel').textContent = `Surat ${uniqueSurahs}`;
+        let html = '';
+        let block = [];
+        const flush = () => {
+          if (block.length) {
+            html += `<p class="mushaf-flow text-stone-900 dark:text-stone-100" style="font-size:${fontPx}px;">${block.join(' ')}</p>`;
+            block = [];
+          }
+        };
+        for (const a of payload.ayahs) {
+          if (a.n === 1) {
+            flush();
+            html += `<div class="mushaf-line-banner my-2" style="font-size:${fontPx}px;">سُورَةُ ${escapeHtml(SURAH_ARABIC_NAMES[a.s] || a.sn)}</div>`;
+            if (a.s !== 9 && a.s !== 1) {
+              html += `<div class="mushaf-line mushaf-line-center text-stone-900 dark:text-stone-100 my-1" style="font-size:${fontPx}px;">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>`;
+            }
+          }
+          let t = a.t;
+          if (a.n === 1 && a.s !== 1 && a.s !== 9) t = t.replace(/^بِسْمِ\s+ٱللَّهِ\s+ٱلرَّحْمَٰنِ\s+ٱلرَّحِيمِ\s*/, '');
+          const isTarget = currentMushafTarget === `${a.s}:${a.n}`;
+          const vh = `${escapeHtml(t)} <span class="mushaf-end-num">${toArabicDigits(a.n)}</span>`;
+          block.push(isTarget ? `<span id="mushafTargetEl" class="mushaf-word target">${vh}</span>` : vh);
+        }
+        flush();
+        document.getElementById('mushafContent').innerHTML = html;
+        const tel = document.getElementById('mushafTargetEl');
+        if (tel) setTimeout(() => tel.scrollIntoView({ behavior: 'smooth', block: 'center' }), 100);
+        return;
+      }
+
+      const surahLabel = payload.surahNos.map(n => `سُورَةُ ${SURAH_ARABIC_NAMES[n] || n}`).join(' · ');
+      document.getElementById('mushafSurahLabel').textContent = surahLabel;
+
+      const bannerAtLine = {};
+      const basmalahAtLine = {};
+      for (const info of payload.surahStartLines) {
+        if (info.sNo === 1 || info.sNo === 9) {
+          bannerAtLine[Math.max(1, info.firstLine - 1)] = info.sNo;
+        } else {
+          if (info.firstLine >= 3) {
+            bannerAtLine[info.firstLine - 2] = info.sNo;
+            basmalahAtLine[info.firstLine - 1] = true;
+          } else if (info.firstLine === 2) {
+            bannerAtLine[1] = info.sNo;
+          }
+        }
+      }
+
+      const isCenteredPage = (pageNum === 1 || pageNum === 2);
+      const maxLine = isCenteredPage ? Math.max(...Object.keys(payload.lines).map(Number), 8) : 15;
+      let targetAssigned = false;
+      let rowsHtml = '';
+
+      for (let ln = 1; ln <= maxLine; ln++) {
+        if (bannerAtLine[ln]) {
+          const sNo = bannerAtLine[ln];
+          rowsHtml += `<div class="mushaf-line-banner" style="font-size:${Math.round(fontPx * 0.96)}px;">سُورَةُ ${escapeHtml(SURAH_ARABIC_NAMES[sNo] || '')}</div>`;
+          continue;
+        }
+        if (basmalahAtLine[ln]) {
+          rowsHtml += `<div class="mushaf-line mushaf-line-center text-stone-900 dark:text-stone-100" style="font-size:${fontPx}px;">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>`;
+          continue;
+        }
+        const words = payload.lines[ln] || [];
+        if (words.length === 0) {
+          rowsHtml += `<div class="mushaf-line" style="font-size:${fontPx}px;">&nbsp;</div>`;
+          continue;
+        }
+        const cls = (isCenteredPage || words.length <= 3) ? 'mushaf-line mushaf-line-center' : 'mushaf-line';
+        const inner = words.map(w => {
+          const isTarget = currentMushafTarget && w.k === currentMushafTarget;
+          const idAttr = (isTarget && !targetAssigned) ? (targetAssigned = true, ' id="mushafTargetEl"') : '';
+          if (w.e !== null) {
+            return `<span${idAttr} class="mushaf-end-num${isTarget ? ' ring-2 ring-emerald-500/60' : ''}">${toArabicDigits(w.e)}</span>`;
+          }
+          return `<span${idAttr} class="mushaf-word${isTarget ? ' target' : ''}">${escapeHtml(w.t)}</span>`;
+        }).join('');
+        rowsHtml += `<div class="${cls} text-stone-900 dark:text-stone-100" style="font-size:${fontPx}px;">${inner}</div>`;
+      }
+
+      document.getElementById('mushafContent').innerHTML = `<div class="mushaf-page-frame">${rowsHtml}</div>`;
+      const tel = document.getElementById('mushafTargetEl');
+      if (tel) setTimeout(() => tel.scrollIntoView({ behavior: 'smooth', block: 'center' }), 100);
+    }
+
+    async function openMushafPage(pageNum, targetRef = null) {
+      if (!pageNum || pageNum < 1 || pageNum > 604) return;
+      currentMushafPage = pageNum;
+      currentMushafTarget = targetRef;
+      closeAllOverlays();
+      const modal = document.getElementById('mushafModal');
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+
+      const santri = formatSantriPage(pageNum);
+      document.getElementById('mushafSantriLabel').textContent = santri ? `Juz ${santri.juz} · ${santri.label}` : `Hal. ${pageNum}`;
+      document.getElementById('mushafPageNum').textContent = `Hal. ${pageNum} / 604 · 15 Baris`;
+      document.getElementById('mushafContent').innerHTML = `<div class="py-16 text-center text-sm text-stone-500 animate-pulse">Memuat halaman ${pageNum} (15 baris)…</div>`;
+
+      try {
+        const payload = await fetchMushafPage15(pageNum);
+        renderMushaf15(pageNum, payload);
+      } catch (err) {
+        document.getElementById('mushafContent').innerHTML = `<div class="py-16 text-center space-y-2"><p class="text-sm text-rose-600 dark:text-rose-400">Gagal memuat halaman ${pageNum}.</p><button type="button" id="btnRetryMushaf" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-pine-700 text-white">Coba Lagi</button></div>`;
+        const retryBtn = document.getElementById('btnRetryMushaf');
+        if (retryBtn) retryBtn.addEventListener('click', () => openMushafPage(pageNum, targetRef));
+      }
+    }
+
+    function closeMushafModal() {
+      document.getElementById('mushafModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('btnCloseMushaf').addEventListener('click', closeMushafModal);
+    document.getElementById('btnMushafPrevPage').addEventListener('click', () => {
+      if (currentMushafPage > 1) openMushafPage(currentMushafPage - 1, null);
+    });
+    document.getElementById('btnMushafNextPage').addEventListener('click', () => {
+      if (currentMushafPage < 604) openMushafPage(currentMushafPage + 1, null);
+    });
+    document.getElementById('btnMushafMinus').addEventListener('click', () => {
+      mushafFontScale = Math.max(0.75, Math.round((mushafFontScale - 0.06) * 100) / 100);
+      if (mushafMem[currentMushafPage]) renderMushaf15(currentMushafPage, mushafMem[currentMushafPage]);
+    });
+    document.getElementById('btnMushafPlus').addEventListener('click', () => {
+      mushafFontScale = Math.min(1.35, Math.round((mushafFontScale + 0.06) * 100) / 100);
+      if (mushafMem[currentMushafPage]) renderMushaf15(currentMushafPage, mushafMem[currentMushafPage]);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !document.getElementById('mushafModal').classList.contains('hidden')) {
+        closeMushafModal();
       }
     });
 
@@ -1155,10 +1499,7 @@
     });
     const isStandaloneMode = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
     const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
-    if (!isStandaloneMode && isIos && installHint) {
-      installHint.textContent = 'Di iPhone/iPad: ketuk tombol Bagikan → "Tambah ke Layar Utama" untuk install.';
-      installHint.classList.remove('hidden');
-    }
+
   </script>
 </body>
 </html>
