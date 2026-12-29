@@ -2097,9 +2097,15 @@
               </div>
               ${grp.kunci_ingatan ? `<div class="rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200/80 dark:border-amber-800/60 px-3 py-2 text-xs text-amber-900 dark:text-amber-100 leading-relaxed"><span class="font-bold">Kunci ingatan:</span> ${escapeHtml(grp.kunci_ingatan)}</div>` : ''}
               <div class="space-y-1.5">${ayahHtml}</div>
-              <button type="button" data-open-map-juz="${jNum}" data-open-map-gid="${escapeHtml(grp.id)}" class="w-full py-2 rounded-xl border border-pine-200 dark:border-emerald-800 text-xs font-bold text-pine-700 dark:text-emerald-300 hover:bg-pine-50 dark:hover:bg-pine-900/40 transition">
-                Lihat di Peta Juz ${jNum}
-              </button>
+              <div data-card-expand-box="${jNum}:${escapeHtml(grp.id)}" class="space-y-2"></div>
+              <div class="grid grid-cols-[1fr_auto] gap-1.5">
+                <button type="button" data-expand-card-juz="${jNum}" data-expand-card-gid="${escapeHtml(grp.id)}" class="py-2 rounded-xl bg-pine-700 hover:bg-pine-800 text-white text-xs font-bold transition">
+                  Lihat Kartu Lengkap
+                </button>
+                <button type="button" data-open-map-juz="${jNum}" data-open-map-gid="${escapeHtml(grp.id)}" class="px-3 py-2 rounded-xl border border-pine-200 dark:border-emerald-800 text-xs font-bold text-pine-700 dark:text-emerald-300 hover:bg-pine-50 dark:hover:bg-pine-900/40 transition">
+                  Juz ${jNum}
+                </button>
+              </div>
             </div>
           `);
         }
@@ -2130,6 +2136,81 @@
               openMushafPage(obj.p, `${sno}:${ano}`);
             } else {
               showNotice('Halaman ayat belum bisa dimuat.');
+            }
+          });
+        });
+
+
+        body.querySelectorAll('[data-expand-card-juz]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const jNum = Number(btn.dataset.expandCardJuz);
+            const gid = btn.dataset.expandCardGid;
+            const box = body.querySelector(`[data-card-expand-box="${jNum}:${gid}"]`);
+            if (!box) return;
+            if (box.dataset.expanded === '1') {
+              box.innerHTML = '';
+              box.dataset.expanded = '0';
+              btn.textContent = 'Lihat Kartu Lengkap';
+              return;
+            }
+            box.innerHTML = '<p class="text-[11px] text-stone-500 text-center py-3 animate-pulse">Memuat teks Arab perbandingan…</p>';
+            btn.disabled = true;
+            try {
+              const jd = await getJuzDataAny(jNum);
+              const grp = (jd.kelompok || []).find(g => g.id === gid);
+              if (!grp) throw new Error('Group not found');
+              const surahNos = [...new Set((grp.ayat || []).map(a => a.surah_no))];
+              for (const sNo of surahNos) {
+                if (!getSurahCache(sNo)) {
+                  await fetchSurahWithRetry(sNo);
+                }
+              }
+              const blocks = buildAyatHtmlList(grp.ayat || []);
+              box.innerHTML = (grp.ayat || []).map((a, idx) => {
+                const badgeCls = `badge-${a.label || 'A'}`;
+                const arabicHtml = blocks[idx] || '<span class="text-xs text-stone-400">Teks Arab belum termuat.</span>';
+                return `
+                  <div class="rounded-xl bg-stone-50 dark:bg-stone-800/80 border border-stone-200/80 dark:border-stone-700 p-2.5 space-y-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <div class="flex items-center gap-1.5 min-w-0">
+                        <span class="w-5 h-5 rounded-full ${badgeCls} text-[10px] font-bold flex items-center justify-center shrink-0">${escapeHtml(a.label || '•')}</span>
+                        <span class="text-[11px] font-bold text-stone-700 dark:text-stone-200 truncate">${escapeHtml(a.surah)} ${a.surah_no}:${a.ayat_no}</span>
+                      </div>
+                      <button type="button" data-popjump-sno="${a.surah_no}" data-popjump-ano="${a.ayat_no}" class="text-[10px] font-bold text-pine-700 dark:text-emerald-300 shrink-0 hover:underline">Buka hal →</button>
+                    </div>
+                    <p class="arabic-text text-right text-stone-900 dark:text-stone-100 leading-loose" dir="rtl" style="font-size:1.25rem;">${arabicHtml}</p>
+                  </div>
+                `;
+              }).join('') + (grp.catatan ? `<p class="text-[11px] text-stone-500 dark:text-stone-400 italic px-1">${escapeHtml(grp.catatan)}</p>` : '');
+              box.querySelectorAll('[data-popjump-sno]').forEach(jb => {
+                jb.addEventListener('click', async () => {
+                  const sno = Number(jb.dataset.popjumpSno);
+                  const ano = Number(jb.dataset.popjumpAno);
+                  closeTwinSheet();
+                  let obj = getAyatObj(sno, ano);
+                  if (!obj || !obj.p) {
+                    try { await fetchSurahWithRetry(sno); obj = getAyatObj(sno, ano); } catch (_) {}
+                  }
+                  if (obj && obj.p) {
+                    if (!returnAnchor && currentMushafPage && obj.p !== currentMushafPage) {
+                      const originSantri = formatSantriPage(currentMushafPage);
+                      returnAnchor = {
+                        page: currentMushafPage,
+                        ref: refKey,
+                        label: originSantri ? originSantri.label : `Hal. ${currentMushafPage}`
+                      };
+                      updateReturnAnchorUi();
+                    }
+                    openMushafPage(obj.p, `${sno}:${ano}`);
+                  }
+                });
+              });
+              box.dataset.expanded = '1';
+              btn.textContent = 'Tutup Kartu';
+            } catch (_) {
+              box.innerHTML = '<p class="text-[11px] text-rose-600 text-center py-2">Gagal memuat teks Arab.</p>';
+            } finally {
+              btn.disabled = false;
             }
           });
         });
