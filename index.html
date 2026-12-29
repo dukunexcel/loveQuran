@@ -239,9 +239,147 @@
       background: linear-gradient(90deg, rgba(52,211,153,0.18) 0%, rgba(52,211,153,0.04) 22%, rgba(52,211,153,0.04) 78%, rgba(52,211,153,0.18) 100%);
       color: #d1fae5;
     }
+  
+    /* Subtle mutasyabihat marker on Mushaf end-of-ayah number */
+    .mushaf-end-num.has-twin {
+      position: relative;
+      cursor: pointer;
+      border-color: #d97706;
+      color: #b45309;
+    }
+    .mushaf-end-num.has-twin::after {
+      content: '';
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background-color: #f59e0b;
+      border: 1px solid #f6f2e9;
+    }
+    .dark .mushaf-end-num.has-twin {
+      border-color: #fbbf24;
+      color: #fcd34d;
+    }
+    .dark .mushaf-end-num.has-twin::after {
+      border-color: #141918;
+    }
+    .mushaf-word.has-twin-word {
+      cursor: pointer;
+    }
+
+    /* Alarm-style dual-column wheel picker */
+    .wheel-wrap {
+      position: relative;
+      height: 210px;
+      overflow: hidden;
+    }
+    .wheel-band {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(26, 76, 69, 0.08);
+      border: 1px solid rgba(26, 76, 69, 0.16);
+      pointer-events: none;
+    }
+    .dark .wheel-band {
+      background: rgba(52, 211, 153, 0.12);
+      border-color: rgba(52, 211, 153, 0.25);
+    }
+    .wheel-col {
+      height: 210px;
+      overflow-y: auto;
+      scroll-snap-type: y mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 83px 0;
+      mask-image: linear-gradient(to bottom, transparent 0%, black 32%, black 68%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 32%, black 68%, transparent 100%);
+    }
+    .wheel-col::-webkit-scrollbar { display: none; }
+    .wheel-item {
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      scroll-snap-align: center;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.12s ease, opacity 0.12s ease, color 0.12s ease;
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: #a8a29e;
+    }
+    .dark .wheel-item { color: #78716c; }
+    .wheel-item.active {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #143d37;
+    }
+    .dark .wheel-item.active { color: #ecfdf5; }
+
   </style>
 </head>
 <body class="bg-parchment text-stone-800 dark:bg-stone-950 dark:text-stone-100 font-sans antialiased transition-colors duration-200">
+
+  <!-- Welcome Purpose Chooser Overlay -->
+  <div id="welcomeOverlay" class="fixed inset-0 z-[70] bg-[#f6f2e9] dark:bg-[#141918] text-stone-900 dark:text-stone-100 flex flex-col justify-center px-5 py-8 overflow-y-auto">
+    <div class="max-w-sm mx-auto w-full space-y-5">
+      <div class="text-center space-y-2">
+        <div class="flex justify-center">
+          <button id="btnOpenProfileSheet" type="button" class="inline-flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 shadow-xs hover:border-pine-500 active:scale-[0.98] transition">
+            <span id="welcomeProfileAvatar" class="w-6 h-6 rounded-full bg-pine-700 text-white text-[11px] font-bold flex items-center justify-center">S</span>
+            <span id="welcomeProfileName" class="text-xs font-bold text-stone-800 dark:text-stone-100 max-w-[140px] truncate">Santri</span>
+            <span class="text-[10px] font-semibold text-pine-700 dark:text-emerald-400">Ganti</span>
+          </button>
+        </div>
+        <p id="welcomeGreeting" class="text-xs font-semibold text-pine-700 dark:text-emerald-400">Assalamu'alaikum, Santri!</p>
+        <h2 class="text-2xl font-bold tracking-tight text-stone-900 dark:text-stone-50">Mau apa sekarang?</h2>
+        <p class="text-xs text-stone-500 dark:text-stone-400">Pilih alur baca sesuai kebutuhan nderes atau muroja'ah</p>
+      </div>
+
+      <div class="space-y-3">
+        <button id="btnStartRead" type="button" class="w-full text-left p-4 rounded-2xl bg-pine-700 hover:bg-pine-800 active:scale-[0.99] text-white shadow-md transition flex items-center justify-between gap-3">
+          <div class="min-w-0 space-y-0.5">
+            <p class="text-base font-bold leading-snug">Baca Mushaf (15 Baris)</p>
+            <p id="welcomeLastReadSub" class="text-xs text-emerald-100/90 truncate">Mulai dari Juz 1 · Hal. 0 dari 20 (1/0)</p>
+          </div>
+          <span class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </span>
+        </button>
+
+        <button id="btnStartMap" type="button" class="w-full text-left p-4 rounded-2xl bg-white dark:bg-stone-900 hover:bg-stone-50 dark:hover:bg-stone-800 active:scale-[0.99] border border-stone-200 dark:border-stone-700 shadow-sm transition flex items-center justify-between gap-3">
+          <div class="min-w-0 space-y-0.5">
+            <p class="text-base font-bold text-stone-900 dark:text-stone-50 leading-snug">Peta Ayat Mirip</p>
+            <p class="text-xs text-stone-500 dark:text-stone-400 truncate">Cari 837 kelompok ayat kembar per Juz</p>
+          </div>
+          <span class="w-10 h-10 rounded-xl bg-pine-50 dark:bg-pine-900/50 text-pine-700 dark:text-emerald-300 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </span>
+        </button>
+      </div>
+
+      <div id="welcomeBookmarksWrap" class="hidden pt-1 space-y-2">
+        <p class="text-[11px] font-semibold text-stone-500 dark:text-stone-400">Bookmark Tersimpan</p>
+        <div id="welcomeBookmarksList" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <div class="pt-2 flex items-center justify-center">
+        <button id="btnWelcomeJumpWheel" type="button" class="text-xs font-semibold text-pine-700 dark:text-emerald-400 hover:underline flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          Lompat langsung ke Juz / Halaman
+        </button>
+      </div>
+    </div>
+  </div>
+
 
   <!-- Minimal Sticky Top App Bar -->
   <header class="sticky top-0 z-30 bg-white/95 dark:bg-stone-900/95 backdrop-blur border-b border-stone-200/80 dark:border-stone-800">
@@ -262,6 +400,7 @@
       </div>
 
       <div class="flex items-center gap-1 shrink-0">
+        <button id="btnHeaderOpenMushaf" type="button" title="Buka Mushaf 15 Baris" class="h-9 px-2.5 rounded-lg border border-pine-200 dark:border-emerald-800 bg-pine-50 dark:bg-pine-900/40 text-pine-800 dark:text-emerald-300 text-xs font-bold flex items-center justify-center transition">Mushaf</button>
         <button id="btnFontMinus" type="button" title="Perkecil teks Arab" class="w-8 h-9 rounded-lg border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 hover:bg-stone-100 dark:hover:bg-stone-700 text-xs font-semibold flex items-center justify-center transition">A−</button>
         <button id="btnFontPlus" type="button" title="Perbesar teks Arab" class="w-8 h-9 rounded-lg border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 hover:bg-stone-100 dark:hover:bg-stone-700 text-xs font-semibold flex items-center justify-center transition">A+</button>
         <button id="btnTheme" type="button" title="Mode Terang / Gelap" class="w-9 h-9 rounded-lg border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 hover:bg-stone-100 dark:hover:bg-stone-700 text-sm flex items-center justify-center transition" aria-label="Ganti tema">🌙</button>
@@ -361,7 +500,23 @@
         <div class="grid grid-cols-2 gap-1.5">
           <button id="btnToggleDiff" type="button" class="py-2 rounded-xl text-xs font-medium border border-amber-300 bg-amber-50 dark:bg-amber-900/30 dark:border-amber-700 text-amber-800 dark:text-amber-200 transition">Warna: ON</button>
           <button id="btnToggleQuiz" type="button" class="py-2 rounded-xl text-xs font-medium border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-700 dark:text-stone-300 transition">Uji: OFF</button>
+          <button id="btnToggleMarks" type="button" class="col-span-2 py-2 rounded-xl text-xs font-medium border border-amber-300 bg-amber-50 dark:bg-amber-900/30 dark:border-amber-700 text-amber-800 dark:text-amber-200 transition">Tanda Mirip: ON</button>
         </div>
+      </div>
+
+      <div class="space-y-2">
+        <div class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl bg-stone-50 dark:bg-stone-800/80 border border-stone-200/80 dark:border-stone-700">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="sidebarProfileAvatar" class="w-7 h-7 rounded-full bg-pine-700 text-white text-xs font-bold flex items-center justify-center shrink-0">S</span>
+            <span id="sidebarProfileName" class="text-xs font-bold text-stone-800 dark:text-stone-100 truncate">Santri</span>
+          </div>
+          <button id="btnSidebarSwitchProfile" type="button" class="text-[11px] font-bold text-pine-700 dark:text-emerald-400 hover:underline shrink-0">Ganti</button>
+        </div>
+        <div class="flex items-center justify-between">
+          <p class="text-[11px] font-semibold text-stone-700 dark:text-stone-300">Bookmark Mushaf <span id="sidebarBmCount" class="font-normal text-stone-400">(0/20)</span></p>
+          <button id="btnSidebarHome" type="button" class="text-[11px] font-bold text-pine-700 dark:text-emerald-400 hover:underline">Layar Utama</button>
+        </div>
+        <div id="sidebarBookmarksList" class="space-y-1"></div>
       </div>
 
       <div class="space-y-2 pt-1">
@@ -414,14 +569,23 @@
 <!-- Full-Screen Built-in Mushaf Page Reader (styled like a real Mushaf page) -->
   <div id="mushafModal" aria-label="Tampilan Halaman Mushaf" class="hidden fixed inset-0 z-[60] bg-[#f6f2e9] dark:bg-[#141918] text-stone-900 dark:text-stone-100 flex flex-col">
     <!-- Top Bar -->
-    <div class="shrink-0 px-4 py-2.5 border-b border-stone-300/60 dark:border-stone-700/70 bg-[#efe9dc]/90 dark:bg-[#1a2220]/90 backdrop-blur flex items-center justify-between gap-2">
-      <div class="min-w-0">
-        <p id="mushafSurahLabel" class="text-xs font-semibold text-stone-700 dark:text-stone-200 truncate">Surat Al-Baqarah</p>
-        <p id="mushafSantriLabel" class="text-[11px] font-bold text-pine-700 dark:text-emerald-400">Juz 1 · Hal. 1 dari 21</p>
+    <div class="shrink-0 px-3 py-2 border-b border-stone-300/60 dark:border-stone-700/70 bg-[#efe9dc]/90 dark:bg-[#1a2220]/90 backdrop-blur flex items-center justify-between gap-1.5">
+      <div class="min-w-0 flex items-center gap-2">
+        <button id="btnMushafMenu" type="button" aria-label="Menu utama" title="Kembali ke pilihan awal" class="w-8 h-8 rounded-lg border border-stone-300/80 dark:border-stone-600 bg-white/75 dark:bg-stone-800 text-stone-700 dark:text-stone-200 flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </button>
+        <div class="min-w-0">
+          <p id="mushafSurahLabel" class="text-xs font-semibold text-stone-700 dark:text-stone-200 truncate">Surat Al-Baqarah</p>
+          <p id="mushafSantriLabel" class="text-[11px] font-bold text-pine-700 dark:text-emerald-400 truncate">Juz 1 · Hal. 1 dari 21</p>
+        </div>
       </div>
-      <div class="flex items-center gap-1.5 shrink-0">
-        <button id="btnMushafMinus" type="button" title="Perkecil font mushaf" class="w-8 h-8 rounded-lg border border-stone-300/80 dark:border-stone-600 bg-white/70 dark:bg-stone-800 text-xs font-semibold flex items-center justify-center">A−</button>
-        <button id="btnMushafPlus" type="button" title="Perbesar font mushaf" class="w-8 h-8 rounded-lg border border-stone-300/80 dark:border-stone-600 bg-white/70 dark:bg-stone-800 text-xs font-semibold flex items-center justify-center">A+</button>
+      <div class="flex items-center gap-1 shrink-0">
+        <button id="btnMushafBookmark" type="button" aria-label="Simpan bookmark halaman" title="Bookmark halaman ini" class="w-8 h-8 rounded-lg border border-stone-300/80 dark:border-stone-600 bg-white/75 dark:bg-stone-800 text-stone-600 dark:text-stone-300 flex items-center justify-center transition">
+          <svg id="mushafBookmarkIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+        </button>
+        <button id="btnMushafToMap" type="button" title="Buka Peta Ayat Mirip" class="h-8 px-2 rounded-lg border border-stone-300/80 dark:border-stone-600 bg-white/75 dark:bg-stone-800 text-[11px] font-bold text-pine-700 dark:text-emerald-300 flex items-center justify-center">Peta</button>
+        <button id="btnMushafMinus" type="button" title="Perkecil font mushaf" class="w-7 h-8 rounded-lg border border-stone-300/80 dark:border-stone-600 bg-white/75 dark:bg-stone-800 text-[11px] font-semibold flex items-center justify-center">A−</button>
+        <button id="btnMushafPlus" type="button" title="Perbesar font mushaf" class="w-7 h-8 rounded-lg border border-stone-300/80 dark:border-stone-600 bg-white/75 dark:bg-stone-800 text-[11px] font-semibold flex items-center justify-center">A+</button>
         <button id="btnCloseMushaf" type="button" aria-label="Tutup halaman mushaf" class="w-8 h-8 rounded-lg bg-pine-700 text-white text-lg font-bold flex items-center justify-center">×</button>
       </div>
     </div>
@@ -437,7 +601,10 @@
         <button id="btnMushafNextPage" type="button" aria-label="Halaman berikutnya" title="Halaman sesudahnya" class="w-9 h-8 rounded-lg border border-stone-300/80 dark:border-stone-600 bg-white/85 dark:bg-stone-800 text-stone-800 dark:text-stone-100 flex items-center justify-center disabled:opacity-30 active:scale-95 transition">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
         </button>
-        <span id="mushafPageNum" class="text-[11px] font-semibold tracking-tight text-stone-700 dark:text-stone-200 whitespace-nowrap">177 / 604 (9/16)</span>
+                <button id="btnOpenWheelFromMushaf" type="button" title="Ketuk untuk lompat ke Juz / Halaman" class="px-3 py-1 rounded-full bg-white/75 dark:bg-stone-800/80 border border-stone-300/70 dark:border-stone-600/80 flex items-center gap-1.5 active:scale-95 transition">
+          <span id="mushafPageNum" class="text-[11px] font-semibold tracking-tight text-stone-700 dark:text-stone-200 whitespace-nowrap">177 / 604 (9/16)</span>
+          <svg class="w-3 h-3 text-pine-700 dark:text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
         <button id="btnMushafPrevPage" type="button" aria-label="Halaman sebelumnya" title="Halaman sebelumnya" class="w-9 h-8 rounded-lg border border-stone-300/80 dark:border-stone-600 bg-white/85 dark:bg-stone-800 text-stone-800 dark:text-stone-100 flex items-center justify-center disabled:opacity-30 active:scale-95 transition">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
         </button>
@@ -445,8 +612,84 @@
     </div>
   </div>
 
+
+  <!-- Dual-Column Alarm-Style Juz/Halaman Wheel Picker -->
+  <div id="juzPageWheelBackdrop" class="hidden fixed inset-0 z-[80] bg-black/45 backdrop-blur-[1px]"></div>
+  <div id="juzPageWheelSheet" aria-label="Pilih Juz dan Halaman" class="hidden fixed inset-x-0 bottom-0 z-[81] bg-[#fcfaf5] dark:bg-stone-900 text-stone-900 dark:text-stone-100 rounded-t-3xl border-t border-stone-200 dark:border-stone-700 shadow-2xl dock-safe">
+    <div class="max-w-md mx-auto px-4 pt-3 pb-4 space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <button id="btnCloseWheel" type="button" aria-label="Tutup" class="w-9 h-9 rounded-full hover:bg-stone-200/70 dark:hover:bg-stone-800 flex items-center justify-center text-stone-600 dark:text-stone-300">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+        <div class="text-center min-w-0">
+          <p class="text-sm font-bold leading-tight">Lompat ke Halaman</p>
+          <p id="wheelPreviewLabel" class="text-[11px] font-semibold text-pine-700 dark:text-emerald-400">8/7 · Hal. 148 dari 604</p>
+        </div>
+        <button id="btnConfirmWheel" type="button" aria-label="Buka halaman" class="w-9 h-9 rounded-full bg-pine-700 hover:bg-pine-800 text-white flex items-center justify-center shadow-sm">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        </button>
+      </div>
+
+      <div id="wheelQuickWrap" class="hidden flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar"></div>
+
+      <div class="relative grid grid-cols-[1fr_auto_1fr] items-center gap-1 px-2">
+        <div class="wheel-band"></div>
+        <div class="space-y-1 text-center">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-stone-400">Juz</p>
+          <div class="wheel-wrap">
+            <div id="wheelJuzCol" class="wheel-col"></div>
+          </div>
+        </div>
+        <div class="text-2xl font-bold text-stone-300 dark:text-stone-600 pt-4">/</div>
+        <div class="space-y-1 text-center">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-stone-400">Halaman</p>
+          <div class="wheel-wrap">
+            <div id="wheelPageCol" class="wheel-col"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Twin / Mutasyabihat Mini Sheet inside Mushaf Reader -->
+  <div id="twinBackdrop" class="hidden fixed inset-0 z-[75] bg-black/40 backdrop-blur-[1px]"></div>
+  <div id="twinSheet" aria-label="Info Ayat Kembar" class="hidden fixed inset-x-0 bottom-0 z-[76] bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 rounded-t-3xl border-t border-stone-200 dark:border-stone-700 shadow-2xl max-h-[72vh] flex flex-col dock-safe">
+    <div class="shrink-0 px-4 pt-3 pb-2 border-b border-stone-100 dark:border-stone-800 flex items-center justify-between gap-2">
+      <div class="min-w-0">
+        <p class="text-[10px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Ayat Mirip / Mutasyabihat</p>
+        <p id="twinSheetTitle" class="text-sm font-bold truncate">Al-Baqarah 2:254</p>
+      </div>
+      <button id="btnCloseTwinSheet" type="button" aria-label="Tutup" class="w-8 h-8 rounded-full bg-stone-100 dark:bg-stone-800 flex items-center justify-center text-stone-600 dark:text-stone-300 shrink-0">×</button>
+    </div>
+    <div id="twinSheetBody" class="flex-1 overflow-y-auto px-4 py-3 space-y-3"></div>
+  </div>
+
+
+  <!-- Profile Selector / Creator Sheet -->
+  <div id="profileBackdrop" class="hidden fixed inset-0 z-[85] bg-black/45 backdrop-blur-[1px]"></div>
+  <div id="profileSheet" aria-label="Pilih atau Buat Profil" class="hidden fixed inset-x-0 bottom-0 z-[86] bg-[#fcfaf5] dark:bg-stone-900 text-stone-900 dark:text-stone-100 rounded-t-3xl border-t border-stone-200 dark:border-stone-700 shadow-2xl max-h-[82vh] flex flex-col dock-safe">
+    <div class="shrink-0 px-4 pt-3 pb-2.5 border-b border-stone-200/70 dark:border-stone-800 flex items-center justify-between gap-2">
+      <div>
+        <p class="text-sm font-bold leading-tight">Pilih Profil Santri</p>
+        <p class="text-[11px] text-stone-500 dark:text-stone-400">Riwayat baca &amp; bookmark terpisah per profil</p>
+      </div>
+      <button id="btnCloseProfileSheet" type="button" aria-label="Tutup" class="w-8 h-8 rounded-full bg-stone-200/70 dark:bg-stone-800 flex items-center justify-center text-stone-600 dark:text-stone-300">×</button>
+    </div>
+    <div class="flex-1 overflow-y-auto px-4 py-3 space-y-3">
+      <div id="profileList" class="space-y-2"></div>
+      <form id="formAddProfile" class="pt-2 border-t border-stone-200/70 dark:border-stone-800 space-y-2">
+        <p class="text-[11px] font-semibold text-stone-600 dark:text-stone-300">Buat Profil Baru</p>
+        <div class="flex items-center gap-2">
+          <input id="inputNewProfileName" type="text" maxlength="24" placeholder="Nama santri (mis. Zaid)" class="flex-1 h-10 px-3 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-800 text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-pine-600/40" />
+          <button type="submit" class="h-10 px-4 rounded-xl bg-pine-700 hover:bg-pine-800 text-white text-xs font-bold shrink-0">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script>
     const EMBEDDED_JUZ = null;
+    const AYAH_MAP = {"2:3":[[1,"1.01"]],"8:3":[[1,"1.01"]],"27:3":[[1,"1.01"]],"31:4":[[1,"1.01"]],"2:5":[[1,"1.02"]],"31:5":[[1,"1.02"]],"2:6":[[1,"1.03"]],"36:10":[[1,"1.03"]],"2:16":[[1,"1.04"]],"2:175":[[1,"1.04"]],"2:23":[[1,"1.05"]],"10:38":[[1,"1.05"]],"11:13":[[1,"1.05"]],"2:24":[[1,"1.06"]],"2:279":[[1,"1.06"]],"2:27":[[1,"1.07"]],"13:25":[[1,"1.07"]],"2:30":[[1,"1.08"]],"15:28":[[1,"1.08"]],"38:71":[[1,"1.08"]],"2:34":[[1,"1.09"]],"7:11":[[1,"1.09"]],"15:31":[[1,"1.09"]],"17:61":[[1,"1.09"]],"18:50":[[1,"1.09"]],"20:116":[[1,"1.09"]],"38:74":[[1,"1.09"]],"2:35":[[1,"1.10"]],"7:19":[[1,"1.10"]],"2:38":[[1,"1.11"]],"20:123":[[1,"1.11"]],"2:42":[[1,"1.12"]],"3:71":[[1,"1.12"],[3,"3.30"]],"2:45":[[1,"1.13"]],"2:153":[[1,"1.13"]],"2:47":[[1,"1.14"]],"2:122":[[1,"1.14"]],"2:49":[[1,"1.15"]],"7:141":[[1,"1.15"]],"14:6":[[1,"1.15"]],"2:51":[[1,"1.16"]],"7:142":[[1,"1.16"]],"2:54":[[1,"1.17"]],"5:20":[[1,"1.17"]],"61:5":[[1,"1.17"]],"2:57":[[1,"1.18"]],"7:160":[[1,"1.18"],[1,"1.21"]],"2:58":[[1,"1.19"]],"7:161":[[1,"1.19"]],"2:59":[[1,"1.20"]],"7:162":[[1,"1.20"]],"2:60":[[1,"1.21"]],"2:61":[[1,"1.22"]],"3:112":[[1,"1.22"]],"2:62":[[1,"1.23"]],"5:69":[[1,"1.23"]],"22:17":[[1,"1.23"]],"2:65":[[1,"1.24"]],"7:166":[[1,"1.24"]],"2:77":[[1,"1.25"]],"11:5":[[1,"1.25"]],"16:23":[[1,"1.25"]],"36:76":[[1,"1.25"],[11,"11.25"]],"64:4":[[1,"1.25"]],"2:80":[[1,"1.26"]],"3:24":[[1,"1.26"]],"2:83":[[1,"1.27"]],"4:36":[[1,"1.27"]],"2:87":[[1,"1.28"]],"5:70":[[1,"1.28"]],"2:89":[[1,"1.29"]],"2:101":[[1,"1.29"]],"2:94":[[1,"1.30"]],"62:6":[[1,"1.30"]],"2:105":[[1,"1.31"]],"3:74":[[1,"1.31"]],"2:112":[[1,"1.32"]],"4:125":[[1,"1.32"],[5,"5.19"]],"31:22":[[1,"1.32"]],"2:113":[[1,"1.33"]],"22:69":[[1,"1.33"]],"2:114":[[1,"1.34"],[1,"1.35"]],"2:140":[[1,"1.34"]],"5:33":[[1,"1.35"]],"5:41":[[1,"1.35"],[4,"4.14"],[5,"5.04"]],"2:115":[[1,"1.36"]],"2:142":[[1,"1.36"]],"2:116":[[1,"1.37"]],"10:68":[[1,"1.37"],[11,"11.23"]],"21:26":[[1,"1.37"]],"19:88":[[1,"1.37"]],"18:4":[[1,"1.37"]],"2:120":[[1,"1.38"],[1,"1.39"]],"3:73":[[1,"1.38"]],"2:145":[[1,"1.39"]],"13:37":[[1,"1.39"],[13,"13.15"]],"2:125":[[1,"1.40"]],"22:26":[[1,"1.40"]],"2:126":[[1,"1.41"]],"14:35":[[1,"1.41"]],"2:129":[[1,"1.42"]],"2:151":[[1,"1.42"]],"3:164":[[1,"1.42"]],"62:2":[[1,"1.42"]],"2:134":[[1,"1.43"]],"2:141":[[1,"1.43"]],"34:25":[[1,"1.43"]],"16:93":[[1,"1.43"],[6,"6.18"]],"2:136":[[1,"1.44"]],"3:84":[[1,"1.44"]],"2:144":[[2,"2.01"]],"2:149":[[2,"2.01"]],"2:150":[[2,"2.01"],[2,"2.03"]],"2:147":[[2,"2.02"]],"3:60":[[2,"2.02"]],"5:3":[[2,"2.03"],[2,"2.14"]],"5:44":[[2,"2.03"],[6,"6.16"]],"2:154":[[2,"2.04"]],"3:169":[[2,"2.04"]],"2:159":[[2,"2.05"]],"2:174":[[2,"2.05"],[2,"2.15"]],"2:160":[[2,"2.06"]],"3:89":[[2,"2.06"]],"24:5":[[2,"2.06"]],"2:161":[[2,"2.07"]],"3:91":[[2,"2.07"]],"2:162":[[2,"2.08"]],"3:88":[[2,"2.08"]],"16:85":[[2,"2.08"]],"2:164":[[2,"2.09"],[2,"2.10"]],"3:190":[[2,"2.09"]],"16:65":[[2,"2.10"],[11,"11.26"]],"29:63":[[2,"2.10"]],"45:5":[[2,"2.10"],[25,"25.12"]],"2:168":[[2,"2.11"],[2,"2.12"]],"2:208":[[2,"2.11"]],"6:142":[[2,"2.11"]],"24:21":[[2,"2.11"]],"5:88":[[2,"2.12"]],"8:69":[[2,"2.12"]],"16:114":[[2,"2.12"]],"2:170":[[2,"2.13"]],"5:104":[[2,"2.13"]],"31:21":[[2,"2.13"]],"2:173":[[2,"2.14"]],"6:145":[[2,"2.14"]],"16:115":[[2,"2.14"]],"3:77":[[2,"2.15"]],"2:176":[[2,"2.16"]],"22:53":[[2,"2.16"]],"41:52":[[2,"2.16"],[25,"25.01"]],"2:177":[[2,"2.17"]],"2:215":[[2,"2.17"]],"2:180":[[2,"2.18"]],"4:18":[[2,"2.18"]],"5:106":[[2,"2.18"]],"6:61":[[2,"2.18"],[7,"7.18"]],"23:99":[[2,"2.18"]],"63:10":[[2,"2.18"],[3,"3.02"]],"2:184":[[2,"2.19"]],"2:185":[[2,"2.19"]],"2:196":[[2,"2.19"]],"2:187":[[2,"2.20"],[2,"2.21"]],"2:229":[[2,"2.20"],[2,"2.31"]],"2:219":[[2,"2.21"]],"2:221":[[2,"2.21"]],"2:242":[[2,"2.21"]],"2:266":[[2,"2.21"]],"5:89":[[2,"2.21"],[2,"2.29"]],"2:188":[[2,"2.22"]],"4:29":[[2,"2.22"]],"2:191":[[2,"2.23"]],"2:217":[[2,"2.23"]],"2:193":[[2,"2.24"]],"8:39":[[2,"2.24"]],"2:200":[[2,"2.25"]],"2:201":[[2,"2.25"]],"2:213":[[2,"2.26"]],"10:19":[[2,"2.26"]],"2:214":[[2,"2.27"]],"3:142":[[2,"2.27"]],"9:16":[[2,"2.27"]],"2:218":[[2,"2.28"]],"8:72":[[2,"2.28"]],"8:74":[[2,"2.28"],[9,"9.29"]],"9:20":[[2,"2.28"]],"2:225":[[2,"2.29"],[2,"2.30"]],"2:235":[[2,"2.30"]],"3:155":[[2,"2.30"]],"5:101":[[2,"2.30"]],"2:231":[[2,"2.31"]],"2:232":[[2,"2.31"],[2,"2.32"]],"65:2":[[2,"2.31"],[2,"2.32"],[28,"28.13"]],"2:234":[[2,"2.33"]],"2:240":[[2,"2.33"]],"2:236":[[2,"2.34"]],"2:241":[[2,"2.34"]],"2:243":[[2,"2.35"]],"10:60":[[2,"2.35"]],"27:73":[[2,"2.35"]],"40:61":[[2,"2.35"],[11,"11.27"],[24,"24.07"]],"2:245":[[2,"2.36"]],"57:11":[[2,"2.36"]],"2:250":[[2,"2.37"]],"3:147":[[2,"2.37"]],"7:126":[[2,"2.37"]],"2:251":[[2,"2.38"]],"22:40":[[2,"2.38"]],"2:252":[[2,"2.39"]],"3:108":[[2,"2.39"]],"45:6":[[2,"2.39"]],"2:253":[[3,"3.01"]],"2:254":[[3,"3.02"]],"2:255":[[3,"3.03"]],"3:2":[[3,"3.03"]],"2:261":[[3,"3.04"]],"2:262":[[3,"3.04"],[3,"3.05"]],"2:265":[[3,"3.04"]],"2:274":[[3,"3.04"],[3,"3.05"]],"2:277":[[3,"3.05"]],"2:264":[[3,"3.06"],[3,"3.07"]],"4:38":[[3,"3.06"]],"14:18":[[3,"3.07"]],"2:271":[[3,"3.08"]],"8:29":[[3,"3.08"]],"66:8":[[3,"3.08"],[27,"27.21"]],"48:5":[[3,"3.08"]],"2:281":[[3,"3.09"]],"3:161":[[3,"3.09"]],"3:25":[[3,"3.09"]],"16:111":[[3,"3.09"]],"39:70":[[3,"3.09"]],"2:284":[[3,"3.10"]],"3:129":[[3,"3.10"]],"5:18":[[3,"3.10"],[6,"6.14"]],"5:40":[[3,"3.10"]],"48:14":[[3,"3.10"]],"3:9":[[3,"3.11"]],"3:194":[[3,"3.11"]],"3:10":[[3,"3.12"]],"3:116":[[3,"3.12"]],"58:17":[[3,"3.12"]],"3:11":[[3,"3.13"]],"8:52":[[3,"3.13"]],"8:54":[[3,"3.13"]],"3:18":[[3,"3.14"]],"3:23":[[3,"3.15"]],"4:44":[[3,"3.15"]],"4:51":[[3,"3.15"]],"3:27":[[3,"3.16"]],"6:95":[[3,"3.16"]],"10:31":[[3,"3.16"],[11,"11.15"]],"30:19":[[3,"3.16"]],"3:28":[[3,"3.17"]],"3:30":[[3,"3.17"]],"3:40":[[3,"3.18"]],"19:8":[[3,"3.18"]],"3:47":[[3,"3.19"]],"19:20":[[3,"3.19"]],"3:41":[[3,"3.20"]],"19:10":[[3,"3.20"]],"3:44":[[3,"3.21"]],"11:49":[[3,"3.21"]],"12:102":[[3,"3.21"]],"3:49":[[3,"3.22"]],"5:110":[[3,"3.22"]],"3:51":[[3,"3.23"]],"19:36":[[3,"3.23"]],"43:64":[[3,"3.23"]],"3:52":[[3,"3.24"],[3,"3.25"]],"61:14":[[3,"3.24"]],"5:111":[[3,"3.25"]],"3:55":[[3,"3.26"]],"5:48":[[3,"3.26"],[5,"5.16"],[6,"6.18"]],"6:164":[[3,"3.26"],[7,"7.13"],[8,"8.18"]],"3:62":[[3,"3.27"]],"38:65":[[3,"3.27"]],"3:66":[[3,"3.28"]],"3:119":[[3,"3.28"]],"4:109":[[3,"3.28"]],"47:38":[[3,"3.28"]],"3:70":[[3,"3.29"]],"3:98":[[3,"3.29"]],"3:99":[[3,"3.30"],[4,"4.01"]],"7:86":[[4,"4.01"]],"3:100":[[4,"4.02"]],"3:149":[[4,"4.02"]],"3:103":[[4,"4.03"]],"8:63":[[4,"4.03"]],"3:104":[[4,"4.04"]],"3:110":[[4,"4.04"]],"3:114":[[4,"4.04"]],"9:71":[[4,"4.04"]],"3:120":[[4,"4.05"]],"9:50":[[4,"4.05"]],"3:126":[[4,"4.06"]],"8:10":[[4,"4.06"]],"3:133":[[4,"4.07"]],"57:21":[[4,"4.07"],[6,"6.20"]],"3:136":[[4,"4.08"]],"29:58":[[4,"4.08"]],"3:137":[[4,"4.09"]],"6:11":[[4,"4.09"]],"16:36":[[4,"4.09"]],"27:69":[[4,"4.09"]],"30:42":[[4,"4.09"]],"3:138":[[4,"4.10"]],"5:46":[[4,"4.10"],[6,"6.17"]],"3:145":[[4,"4.11"]],"10:100":[[4,"4.11"]],"3:157":[[4,"4.12"]],"3:158":[[4,"4.12"]],"3:162":[[4,"4.13"]],"3:197":[[4,"4.13"]],"9:73":[[4,"4.13"],[10,"10.25"]],"66:9":[[4,"4.13"],[10,"10.25"]],"3:176":[[4,"4.14"],[4,"4.15"]],"3:177":[[4,"4.15"]],"3:178":[[4,"4.15"]],"3:182":[[4,"4.16"]],"8:51":[[4,"4.16"]],"22:10":[[4,"4.16"]],"3:184":[[4,"4.17"]],"35:4":[[4,"4.17"]],"35:25":[[4,"4.17"]],"3:185":[[4,"4.18"]],"21:35":[[4,"4.18"]],"29:57":[[4,"4.18"]],"3:186":[[4,"4.19"]],"31:17":[[4,"4.19"]],"42:43":[[4,"4.19"]],"3:195":[[4,"4.20"]],"4:124":[[4,"4.20"]],"16:97":[[4,"4.20"],[14,"14.36"]],"40:40":[[4,"4.20"]],"3:198":[[4,"4.21"]],"39:20":[[4,"4.21"]],"4:1":[[4,"4.22"]],"7:189":[[4,"4.22"],[7,"7.56"]],"39:6":[[4,"4.22"]],"4:11":[[4,"4.23"],[4,"4.24"]],"4:12":[[4,"4.23"],[4,"4.24"]],"4:13":[[4,"4.25"]],"9:89":[[4,"4.25"],[10,"10.24"]],"4:24":[[5,"5.01"]],"4:25":[[5,"5.01"]],"5:5":[[5,"5.01"]],"4:37":[[5,"5.02"]],"57:24":[[5,"5.02"]],"4:43":[[5,"5.03"]],"5:6":[[5,"5.03"]],"4:46":[[5,"5.04"]],"5:13":[[5,"5.04"],[6,"6.02"],[6,"6.09"]],"4:48":[[5,"5.05"]],"4:116":[[5,"5.05"]],"4:136":[[5,"5.05"]],"4:52":[[5,"5.06"]],"47:23":[[5,"5.06"]],"4:57":[[5,"5.07"]],"4:122":[[5,"5.07"],[5,"5.12"]],"4:64":[[5,"5.08"]],"14:4":[[5,"5.08"]],"4:69":[[5,"5.09"]],"19:58":[[5,"5.09"]],"4:74":[[5,"5.10"]],"4:114":[[5,"5.10"]],"4:146":[[5,"5.10"]],"4:75":[[5,"5.11"]],"4:98":[[5,"5.11"]],"4:87":[[5,"5.12"]],"4:89":[[5,"5.13"]],"4:91":[[5,"5.13"]],"4:95":[[5,"5.14"]],"4:97":[[5,"5.15"]],"16:28":[[5,"5.15"]],"16:32":[[5,"5.15"]],"4:105":[[5,"5.16"]],"39:2":[[5,"5.16"]],"39:41":[[5,"5.16"],[11,"11.33"]],"4:112":[[5,"5.17"]],"33:58":[[5,"5.17"]],"4:115":[[5,"5.18"]],"8:13":[[5,"5.18"]],"59:4":[[5,"5.18"]],"41:33":[[5,"5.19"]],"4:127":[[5,"5.20"]],"4:176":[[5,"5.20"]],"4:131":[[5,"5.21"]],"4:170":[[5,"5.21"]],"4:135":[[5,"5.22"]],"5:8":[[5,"5.22"],[6,"6.05"],[6,"6.06"]],"4:137":[[5,"5.23"]],"4:168":[[5,"5.23"]],"4:139":[[5,"5.24"]],"4:144":[[5,"5.24"]],"4:149":[[6,"6.01"]],"33:54":[[6,"6.01"]],"4:155":[[6,"6.02"]],"4:171":[[6,"6.03"]],"5:77":[[6,"6.03"]],"4:173":[[6,"6.04"]],"35:30":[[6,"6.04"]],"5:2":[[6,"6.05"]],"5:7":[[6,"6.06"]],"5:9":[[6,"6.07"]],"48:29":[[6,"6.07"]],"5:10":[[6,"6.08"]],"5:86":[[6,"6.08"]],"5:14":[[6,"6.09"],[6,"6.10"]],"5:64":[[6,"6.10"],[6,"6.22"]],"5:15":[[6,"6.11"]],"5:19":[[6,"6.11"]],"5:17":[[6,"6.12"],[6,"6.13"],[6,"6.14"]],"5:72":[[6,"6.12"]],"5:73":[[6,"6.12"]],"48:11":[[6,"6.13"],[26,"26.07"],[26,"26.08"]],"5:36":[[6,"6.15"]],"13:18":[[6,"6.15"]],"39:47":[[6,"6.15"]],"5:45":[[6,"6.16"]],"5:47":[[6,"6.16"]],"57:27":[[6,"6.17"]],"42:8":[[6,"6.18"]],"5:53":[[6,"6.19"]],"6:109":[[6,"6.19"]],"16:38":[[6,"6.19"]],"24:53":[[6,"6.19"]],"35:42":[[6,"6.19"]],"5:54":[[6,"6.20"]],"62:4":[[6,"6.20"]],"5:62":[[6,"6.21"]],"5:63":[[6,"6.21"]],"5:68":[[6,"6.22"]],"5:65":[[6,"6.23"]],"7:96":[[6,"6.23"]],"5:76":[[6,"6.24"]],"7:188":[[6,"6.24"]],"10:49":[[6,"6.24"],[8,"8.28"]],"13:16":[[6,"6.24"]],"34:42":[[6,"6.24"],[21,"21.16"]],"5:92":[[7,"7.01"]],"64:12":[[7,"7.01"]],"5:94":[[7,"7.02"]],"57:25":[[7,"7.02"]],"5:99":[[7,"7.03"]],"24:54":[[7,"7.03"]],"29:18":[[7,"7.03"]],"5:119":[[7,"7.04"]],"9:100":[[7,"7.04"],[10,"10.24"]],"98:8":[[7,"7.04"]],"6:1":[[7,"7.05"]],"18:1":[[7,"7.05"]],"34:1":[[7,"7.05"]],"35:1":[[7,"7.05"]],"6:4":[[7,"7.06"]],"36:46":[[7,"7.06"]],"6:5":[[7,"7.07"]],"26:6":[[7,"7.07"]],"6:6":[[7,"7.08"],[7,"7.09"]],"32:26":[[7,"7.08"]],"38:3":[[7,"7.08"]],"19:74":[[7,"7.08"]],"20:128":[[7,"7.08"],[16,"16.29"]],"36:31":[[7,"7.08"]],"23:31":[[7,"7.09"]],"23:42":[[7,"7.09"]],"6:10":[[7,"7.10"]],"21:41":[[7,"7.10"]],"13:32":[[7,"7.10"],[13,"13.13"]],"6:12":[[7,"7.11"],[7,"7.12"]],"6:54":[[7,"7.11"]],"6:20":[[7,"7.12"]],"6:14":[[7,"7.13"],[7,"7.14"]],"6:114":[[7,"7.13"]],"39:12":[[7,"7.14"]],"6:15":[[7,"7.15"]],"39:13":[[7,"7.15"]],"10:15":[[7,"7.15"],[11,"11.09"]],"6:16":[[7,"7.16"]],"45:30":[[7,"7.16"]],"6:17":[[7,"7.17"]],"10:107":[[7,"7.17"]],"6:18":[[7,"7.18"]],"6:21":[[7,"7.19"]],"10:17":[[7,"7.19"]],"29:68":[[7,"7.19"],[21,"21.03"]],"61:7":[[7,"7.19"]],"6:22":[[7,"7.20"]],"10:28":[[7,"7.20"]],"6:24":[[7,"7.21"]],"7:53":[[7,"7.21"]],"11:21":[[7,"7.21"]],"6:25":[[7,"7.22"],[7,"7.23"]],"10:42":[[7,"7.22"]],"47:16":[[7,"7.22"]],"17:46":[[7,"7.23"]],"18:57":[[7,"7.23"],[15,"15.22"]],"6:27":[[7,"7.24"]],"6:30":[[7,"7.24"],[7,"7.26"]],"6:29":[[7,"7.25"]],"23:37":[[7,"7.25"]],"45:24":[[7,"7.25"],[25,"25.06"]],"46:34":[[7,"7.26"],[26,"26.01"]],"6:31":[[7,"7.27"]],"10:45":[[7,"7.27"],[11,"11.18"]],"6:140":[[7,"7.27"]],"6:32":[[7,"7.28"],[7,"7.29"]],"29:64":[[7,"7.28"]],"47:36":[[7,"7.28"]],"57:20":[[7,"7.28"],[23,"23.23"]],"7:169":[[7,"7.29"]],"12:109":[[7,"7.29"],[13,"13.04"],[13,"13.05"]],"6:37":[[7,"7.30"]],"29:50":[[7,"7.30"]],"6:38":[[7,"7.31"]],"11:6":[[7,"7.31"]],"6:40":[[7,"7.32"]],"6:46":[[7,"7.32"],[7,"7.35"]],"6:47":[[7,"7.32"]],"6:42":[[7,"7.33"]],"7:94":[[7,"7.33"]],"6:44":[[7,"7.34"]],"7:165":[[7,"7.34"]],"6:65":[[7,"7.35"]],"6:105":[[7,"7.35"]],"6:48":[[7,"7.36"]],"18:56":[[7,"7.36"]],"6:50":[[7,"7.37"]],"11:31":[[7,"7.37"]],"6:51":[[7,"7.38"]],"6:70":[[7,"7.38"],[7,"7.44"]],"32:4":[[7,"7.38"],[8,"8.35"]],"6:52":[[7,"7.39"],[7,"7.40"]],"18:28":[[7,"7.39"]],"6:69":[[7,"7.40"]],"6:56":[[7,"7.41"]],"40:66":[[7,"7.41"]],"6:57":[[7,"7.42"]],"12:40":[[7,"7.42"],[8,"8.46"],[10,"10.14"]],"12:67":[[7,"7.42"]],"6:63":[[7,"7.43"]],"10:22":[[7,"7.43"]],"7:51":[[7,"7.44"]],"6:71":[[7,"7.45"]],"10:106":[[7,"7.45"]],"21:66":[[7,"7.45"]],"25:55":[[7,"7.45"],[11,"11.10"]],"10:18":[[7,"7.45"],[11,"11.10"]],"22:12":[[7,"7.45"]],"6:73":[[7,"7.46"]],"20:102":[[7,"7.46"]],"27:87":[[7,"7.46"],[20,"20.05"]],"78:18":[[7,"7.46"]],"6:74":[[7,"7.47"]],"43:26":[[7,"7.47"]],"6:83":[[7,"7.48"]],"12:76":[[7,"7.48"]],"6:84":[[7,"7.49"]],"21:72":[[7,"7.49"]],"29:27":[[7,"7.49"],[20,"20.24"]],"19:49":[[7,"7.49"]],"6:90":[[7,"7.50"]],"12:104":[[7,"7.50"]],"38:87":[[7,"7.50"]],"6:91":[[7,"7.51"]],"22:74":[[7,"7.51"]],"39:67":[[7,"7.51"]],"6:92":[[7,"7.52"]],"6:155":[[7,"7.52"]],"21:50":[[7,"7.52"]],"38:29":[[7,"7.52"],[13,"13.22"]],"6:94":[[7,"7.53"]],"18:48":[[7,"7.53"]],"6:96":[[7,"7.54"]],"36:38":[[7,"7.54"]],"41:12":[[7,"7.54"],[24,"24.11"]],"6:97":[[7,"7.55"]],"6:98":[[7,"7.55"],[7,"7.56"]],"6:99":[[7,"7.55"],[7,"7.57"]],"6:141":[[7,"7.57"]],"6:102":[[7,"7.58"]],"40:62":[[7,"7.58"]],"6:106":[[7,"7.59"]],"33:2":[[7,"7.59"]],"6:112":[[8,"8.01"],[8,"8.02"]],"25:31":[[8,"8.01"]],"6:137":[[8,"8.02"]],"6:116":[[8,"8.03"]],"10:66":[[8,"8.03"],[11,"11.23"]],"6:148":[[8,"8.03"],[8,"8.11"]],"6:117":[[8,"8.04"]],"68:7":[[8,"8.04"]],"53:30":[[8,"8.04"]],"6:122":[[8,"8.05"]],"10:12":[[8,"8.05"],[11,"11.08"]],"6:130":[[8,"8.06"]],"39:71":[[8,"8.06"],[24,"24.02"]],"6:131":[[8,"8.07"]],"11:117":[[8,"8.07"]],"6:132":[[8,"8.08"]],"46:19":[[8,"8.08"]],"6:135":[[8,"8.09"]],"39:39":[[8,"8.09"]],"11:93":[[8,"8.09"]],"6:147":[[8,"8.10"]],"12:110":[[8,"8.10"]],"16:35":[[8,"8.11"]],"6:151":[[8,"8.12"],[8,"8.13"]],"17:31":[[8,"8.12"]],"6:152":[[8,"8.13"],[8,"8.14"]],"6:153":[[8,"8.13"]],"17:34":[[8,"8.14"]],"6:158":[[8,"8.15"]],"16:33":[[8,"8.15"]],"6:159":[[8,"8.16"]],"30:32":[[8,"8.16"]],"6:160":[[8,"8.17"]],"27:89":[[8,"8.17"]],"28:84":[[8,"8.17"],[20,"20.06"]],"39:7":[[8,"8.18"]],"6:165":[[8,"8.19"],[8,"8.20"]],"35:39":[[8,"8.19"]],"10:14":[[8,"8.19"]],"7:167":[[8,"8.20"]],"7:9":[[8,"8.21"]],"23:103":[[8,"8.21"]],"7:10":[[8,"8.22"]],"15:20":[[8,"8.22"]],"7:12":[[8,"8.23"]],"38:75":[[8,"8.23"]],"15:32":[[8,"8.23"]],"7:13":[[8,"8.24"]],"15:34":[[8,"8.24"]],"38:77":[[8,"8.24"]],"7:14":[[8,"8.25"]],"15:36":[[8,"8.25"]],"38:79":[[8,"8.25"]],"7:16":[[8,"8.26"]],"15:39":[[8,"8.26"]],"38:82":[[8,"8.26"]],"7:18":[[8,"8.27"]],"38:85":[[8,"8.27"]],"11:119":[[8,"8.27"]],"7:34":[[8,"8.28"]],"16:61":[[8,"8.28"],[14,"14.28"]],"7:38":[[8,"8.29"]],"38:61":[[8,"8.29"]],"7:39":[[8,"8.30"]],"8:35":[[8,"8.30"]],"7:43":[[8,"8.31"],[8,"8.32"]],"15:47":[[8,"8.31"]],"43:72":[[8,"8.32"]],"7:44":[[8,"8.33"]],"7:50":[[8,"8.33"]],"7:45":[[8,"8.34"]],"11:19":[[8,"8.34"]],"7:54":[[8,"8.35"]],"10:3":[[8,"8.35"]],"25:59":[[8,"8.35"]],"57:4":[[8,"8.35"],[22,"22.04"]],"7:55":[[8,"8.36"]],"7:205":[[8,"8.36"]],"7:57":[[8,"8.37"]],"25:48":[[8,"8.37"]],"30:48":[[8,"8.37"]],"35:9":[[8,"8.37"]],"7:59":[[8,"8.38"]],"23:23":[[8,"8.38"]],"11:25":[[8,"8.38"]],"7:60":[[8,"8.39"]],"7:66":[[8,"8.39"]],"11:27":[[8,"8.39"]],"23:24":[[8,"8.39"],[18,"18.04"],[18,"18.05"]],"7:61":[[8,"8.40"]],"7:67":[[8,"8.40"]],"7:62":[[8,"8.41"]],"7:68":[[8,"8.41"]],"7:79":[[8,"8.41"]],"7:93":[[8,"8.41"]],"7:64":[[8,"8.42"]],"10:73":[[8,"8.42"]],"7:65":[[8,"8.43"]],"11:50":[[8,"8.43"]],"7:69":[[8,"8.44"]],"7:74":[[8,"8.44"],[8,"8.49"]],"7:70":[[8,"8.45"]],"46:22":[[8,"8.45"]],"11:32":[[8,"8.45"]],"7:71":[[8,"8.46"],[8,"8.47"]],"53:23":[[8,"8.46"],[27,"27.10"]],"10:20":[[8,"8.47"]],"10:102":[[8,"8.47"]],"7:73":[[8,"8.48"]],"11:64":[[8,"8.48"]],"26:156":[[8,"8.48"]],"26:149":[[8,"8.49"]],"15:82":[[8,"8.49"]],"7:75":[[8,"8.50"]],"7:88":[[8,"8.50"]],"7:90":[[8,"8.50"]],"7:78":[[8,"8.51"]],"7:91":[[8,"8.51"]],"11:67":[[8,"8.51"]],"11:94":[[8,"8.51"],[12,"12.12"]],"7:80":[[8,"8.52"]],"27:54":[[8,"8.52"]],"29:28":[[8,"8.52"]],"7:81":[[8,"8.53"]],"27:55":[[8,"8.53"]],"29:29":[[8,"8.53"],[8,"8.54"]],"7:82":[[8,"8.54"]],"27:56":[[8,"8.54"]],"7:83":[[8,"8.55"]],"27:57":[[8,"8.55"]],"7:84":[[8,"8.56"]],"27:58":[[8,"8.56"]],"26:173":[[8,"8.56"]],"7:85":[[8,"8.57"],[8,"8.58"]],"11:84":[[8,"8.57"]],"29:36":[[8,"8.57"]],"11:85":[[8,"8.58"]],"26:183":[[8,"8.58"]],"7:87":[[8,"8.59"]],"10:109":[[8,"8.59"]],"7:97":[[9,"9.01"]],"7:98":[[9,"9.01"]],"7:101":[[9,"9.02"]],"10:74":[[9,"9.02"]],"7:103":[[9,"9.03"]],"10:75":[[9,"9.03"],[11,"11.31"]],"7:106":[[9,"9.04"]],"26:31":[[9,"9.04"]],"7:109":[[9,"9.05"]],"26:34":[[9,"9.05"]],"7:110":[[9,"9.06"]],"26:35":[[9,"9.06"]],"7:111":[[9,"9.07"]],"26:36":[[9,"9.07"]],"7:113":[[9,"9.08"]],"26:41":[[9,"9.08"]],"7:114":[[9,"9.09"]],"26:42":[[9,"9.09"]],"7:115":[[9,"9.10"]],"20:65":[[9,"9.10"]],"7:116":[[9,"9.11"]],"20:66":[[9,"9.11"]],"26:43":[[9,"9.11"]],"7:117":[[9,"9.12"]],"26:45":[[9,"9.12"]],"7:120":[[9,"9.13"]],"26:46":[[9,"9.13"]],"20:70":[[9,"9.13"]],"7:123":[[9,"9.14"]],"20:71":[[9,"9.14"],[9,"9.15"]],"26:49":[[9,"9.14"],[9,"9.15"]],"7:124":[[9,"9.15"]],"7:125":[[9,"9.16"]],"26:50":[[9,"9.16"]],"7:132":[[9,"9.17"]],"10:78":[[9,"9.17"]],"11:53":[[9,"9.17"]],"7:135":[[9,"9.18"]],"43:50":[[9,"9.18"]],"7:138":[[9,"9.19"]],"10:90":[[9,"9.19"]],"7:148":[[9,"9.20"]],"20:88":[[9,"9.20"]],"7:150":[[9,"9.21"]],"20:86":[[9,"9.21"]],"7:159":[[9,"9.22"]],"7:181":[[9,"9.22"]],"7:178":[[9,"9.23"]],"17:97":[[9,"9.23"]],"18:17":[[9,"9.23"]],"7:179":[[9,"9.24"]],"25:44":[[9,"9.24"]],"7:187":[[9,"9.25"]],"79:42":[[9,"9.25"]],"33:63":[[9,"9.25"]],"7:200":[[9,"9.26"]],"41:36":[[9,"9.26"]],"8:1":[[9,"9.27"]],"8:20":[[9,"9.27"]],"8:46":[[9,"9.27"]],"8:2":[[9,"9.28"]],"22:35":[[9,"9.28"]],"8:4":[[9,"9.29"]],"8:7":[[9,"9.30"]],"8:8":[[9,"9.30"]],"8:15":[[9,"9.31"]],"8:45":[[9,"9.31"]],"8:22":[[9,"9.32"]],"8:55":[[9,"9.32"]],"8:31":[[9,"9.33"]],"68:15":[[9,"9.33"]],"83:13":[[9,"9.33"]],"8:38":[[9,"9.34"]],"15:13":[[9,"9.34"]],"35:43":[[9,"9.34"]],"8:40":[[9,"9.35"]],"22:78":[[9,"9.35"]],"8:42":[[10,"10.01"]],"8:44":[[10,"10.01"]],"8:49":[[10,"10.02"]],"33:12":[[10,"10.02"],[21,"21.19"]],"8:53":[[10,"10.03"]],"13:11":[[10,"10.03"]],"8:62":[[10,"10.04"]],"8:71":[[10,"10.04"]],"8:75":[[10,"10.05"]],"33:6":[[10,"10.05"],[15,"15.08"]],"9:2":[[10,"10.06"]],"9:3":[[10,"10.06"]],"9:5":[[10,"10.07"]],"9:11":[[10,"10.07"]],"9:7":[[10,"10.08"]],"9:8":[[10,"10.08"],[10,"10.09"]],"9:10":[[10,"10.09"]],"9:19":[[10,"10.10"]],"9:24":[[10,"10.10"]],"9:37":[[10,"10.10"]],"9:80":[[10,"10.10"],[10,"10.19"],[10,"10.26"]],"9:26":[[10,"10.11"]],"48:26":[[10,"10.11"]],"9:40":[[10,"10.11"]],"9:32":[[10,"10.12"]],"61:8":[[10,"10.12"]],"9:33":[[10,"10.13"]],"61:9":[[10,"10.13"]],"48:28":[[10,"10.13"]],"9:36":[[10,"10.14"]],"30:30":[[10,"10.14"]],"9:39":[[10,"10.15"]],"11:57":[[10,"10.15"]],"9:41":[[10,"10.16"]],"9:81":[[10,"10.16"]],"9:44":[[10,"10.16"],[10,"10.17"]],"9:88":[[10,"10.16"]],"9:45":[[10,"10.17"]],"9:49":[[10,"10.18"]],"29:54":[[10,"10.18"]],"9:54":[[10,"10.19"]],"9:84":[[10,"10.19"]],"9:55":[[10,"10.20"]],"9:85":[[10,"10.20"]],"9:56":[[10,"10.21"]],"9:62":[[10,"10.21"]],"9:74":[[10,"10.21"]],"9:96":[[10,"10.21"]],"9:68":[[10,"10.22"]],"9:72":[[10,"10.22"],[10,"10.24"]],"9:70":[[10,"10.23"]],"14:9":[[10,"10.23"],[12,"12.14"]],"40:31":[[10,"10.23"]],"9:111":[[10,"10.24"]],"63:6":[[10,"10.26"]],"9:87":[[10,"10.27"]],"9:93":[[10,"10.27"]],"9:94":[[11,"11.01"]],"9:105":[[11,"11.01"]],"9:114":[[11,"11.02"]],"11:75":[[11,"11.02"]],"9:120":[[11,"11.03"]],"9:121":[[11,"11.03"]],"9:124":[[11,"11.04"]],"9:127":[[11,"11.04"]],"9:129":[[11,"11.05"]],"39:38":[[11,"11.05"],[21,"21.02"]],"10:1":[[11,"11.06"]],"12:1":[[11,"11.06"]],"31:2":[[11,"11.06"]],"10:4":[[11,"11.07"]],"11:4":[[11,"11.07"]],"39:8":[[11,"11.08"]],"39:49":[[11,"11.08"]],"30:33":[[11,"11.08"]],"19:73":[[11,"11.09"],[16,"16.13"]],"22:72":[[11,"11.09"]],"34:43":[[11,"11.09"],[20,"20.10"]],"45:25":[[11,"11.09"]],"46:7":[[11,"11.09"]],"16:73":[[11,"11.10"]],"22:71":[[11,"11.10"]],"10:21":[[11,"11.11"]],"30:36":[[11,"11.11"]],"41:50":[[11,"11.11"],[12,"12.01"],[15,"15.17"]],"10:23":[[11,"11.12"]],"29:65":[[11,"11.12"]],"31:32":[[11,"11.12"]],"17:67":[[11,"11.12"]],"10:24":[[11,"11.13"]],"18:45":[[11,"11.13"]],"10:29":[[11,"11.14"]],"13:43":[[11,"11.14"]],"17:96":[[11,"11.14"]],"29:52":[[11,"11.14"]],"34:24":[[11,"11.15"]],"10:33":[[11,"11.16"]],"40:6":[[11,"11.16"]],"10:37":[[11,"11.17"]],"12:111":[[11,"11.17"]],"46:35":[[11,"11.18"]],"79:46":[[11,"11.18"]],"10:46":[[11,"11.19"]],"13:40":[[11,"11.19"]],"40:77":[[11,"11.19"],[21,"21.11"]],"10:47":[[11,"11.20"]],"10:54":[[11,"11.20"],[11,"11.22"]],"39:69":[[11,"11.20"]],"10:48":[[11,"11.21"]],"21:38":[[11,"11.21"]],"27:71":[[11,"11.21"]],"32:28":[[11,"11.21"]],"34:29":[[11,"11.21"]],"36:48":[[11,"11.21"]],"67:25":[[11,"11.21"]],"34:33":[[11,"11.22"]],"10:55":[[11,"11.23"]],"10:61":[[11,"11.24"]],"34:3":[[11,"11.24"]],"10:65":[[11,"11.25"]],"10:67":[[11,"11.26"],[11,"11.27"]],"30:23":[[11,"11.26"],[21,"21.05"]],"27:86":[[11,"11.27"]],"28:73":[[11,"11.27"]],"10:69":[[11,"11.28"]],"16:116":[[11,"11.28"]],"10:72":[[11,"11.29"]],"10:104":[[11,"11.29"]],"27:91":[[11,"11.29"]],"10:76":[[11,"11.30"]],"28:48":[[11,"11.30"]],"27:13":[[11,"11.30"]],"10:83":[[11,"11.31"]],"23:46":[[11,"11.31"]],"28:32":[[11,"11.31"],[16,"16.24"]],"43:46":[[11,"11.31"]],"10:93":[[11,"11.32"]],"45:17":[[11,"11.32"]],"10:108":[[11,"11.33"]],"27:92":[[11,"11.33"]],"17:15":[[11,"11.33"]],"11:10":[[12,"12.01"]],"11:14":[[12,"12.02"]],"28:50":[[12,"12.02"]],"11:17":[[12,"12.03"],[12,"12.04"]],"11:109":[[12,"12.03"]],"32:23":[[12,"12.03"]],"13:1":[[12,"12.04"]],"40:59":[[12,"12.04"],[16,"16.22"],[24,"24.07"]],"11:22":[[12,"12.05"]],"16:109":[[12,"12.05"]],"11:26":[[12,"12.06"]],"46:21":[[12,"12.06"]],"26:135":[[12,"12.06"]],"11:28":[[12,"12.07"]],"11:63":[[12,"12.07"]],"11:88":[[12,"12.07"]],"11:29":[[12,"12.08"]],"11:51":[[12,"12.08"]],"26:109":[[12,"12.08"],[19,"19.04"]],"11:36":[[12,"12.09"]],"12:69":[[12,"12.09"]],"11:40":[[12,"12.10"]],"23:27":[[12,"12.10"]],"11:52":[[12,"12.11"]],"71:11":[[12,"12.11"]],"11:58":[[12,"12.12"]],"11:66":[[12,"12.12"]],"11:82":[[12,"12.12"],[12,"12.20"]],"11:60":[[12,"12.13"]],"11:99":[[12,"12.13"]],"28:42":[[12,"12.13"]],"11:62":[[12,"12.14"]],"11:68":[[12,"12.15"]],"11:95":[[12,"12.15"]],"11:69":[[12,"12.16"]],"29:31":[[12,"12.16"]],"11:70":[[12,"12.17"]],"51:28":[[12,"12.17"],[14,"14.12"]],"11:77":[[12,"12.18"]],"29:33":[[12,"12.18"]],"11:81":[[12,"12.19"]],"15:65":[[12,"12.19"]],"15:74":[[12,"12.20"]],"11:96":[[12,"12.21"]],"40:23":[[12,"12.21"]],"11:110":[[12,"12.22"]],"41:45":[[12,"12.22"]],"11:112":[[12,"12.23"]],"42:15":[[12,"12.23"]],"12:2":[[12,"12.24"]],"43:3":[[12,"12.24"]],"12:18":[[12,"12.25"]],"12:83":[[12,"12.25"]],"12:21":[[12,"12.26"]],"12:56":[[12,"12.26"]],"12:22":[[12,"12.27"]],"28:14":[[12,"12.27"]],"12:23":[[12,"12.28"]],"12:79":[[12,"12.28"]],"12:31":[[12,"12.29"]],"12:51":[[12,"12.29"]],"12:36":[[12,"12.30"]],"12:78":[[12,"12.30"],[13,"13.03"]],"12:39":[[12,"12.31"]],"12:41":[[12,"12.31"]],"12:46":[[13,"13.01"]],"12:62":[[13,"13.01"]],"12:73":[[13,"13.02"]],"12:85":[[13,"13.02"]],"12:91":[[13,"13.02"]],"12:95":[[13,"13.02"]],"12:88":[[13,"13.03"]],"16:43":[[13,"13.04"]],"21:7":[[13,"13.04"]],"21:25":[[13,"13.04"]],"30:9":[[13,"13.05"]],"35:44":[[13,"13.05"]],"40:21":[[13,"13.05"]],"40:82":[[13,"13.05"]],"47:10":[[13,"13.05"]],"13:2":[[13,"13.06"]],"35:13":[[13,"13.06"],[17,"17.28"]],"39:5":[[13,"13.06"]],"31:29":[[13,"13.06"],[17,"17.28"]],"13:3":[[13,"13.07"]],"13:4":[[13,"13.07"]],"13:7":[[13,"13.08"]],"13:27":[[13,"13.08"]],"13:15":[[13,"13.09"]],"16:49":[[13,"13.09"]],"22:18":[[13,"13.09"]],"13:22":[[13,"13.10"]],"14:31":[[13,"13.10"]],"35:29":[[13,"13.10"]],"13:23":[[13,"13.11"]],"40:8":[[13,"13.11"]],"13:26":[[13,"13.12"]],"29:62":[[13,"13.12"]],"28:82":[[13,"13.12"]],"22:44":[[13,"13.13"]],"13:33":[[13,"13.14"]],"39:23":[[13,"13.14"]],"39:36":[[13,"13.14"]],"40:33":[[13,"13.14"]],"20:113":[[13,"13.15"]],"13:38":[[13,"13.16"]],"40:78":[[13,"13.16"],[24,"24.09"]],"30:47":[[13,"13.16"]],"14:1":[[13,"13.17"]],"22:24":[[13,"13.17"]],"14:11":[[13,"13.18"]],"14:12":[[13,"13.18"]],"14:21":[[13,"13.19"]],"40:47":[[13,"13.19"]],"14:32":[[13,"13.20"]],"27:60":[[13,"13.20"],[20,"20.01"]],"14:34":[[13,"13.21"]],"16:18":[[13,"13.21"]],"14:52":[[13,"13.22"]],"15:1":[[14,"14.01"]],"27:1":[[14,"14.01"]],"15:4":[[14,"14.02"]],"26:208":[[14,"14.02"]],"15:5":[[14,"14.03"]],"23:43":[[14,"14.03"]],"15:11":[[14,"14.04"]],"43:7":[[14,"14.04"]],"15:12":[[14,"14.05"]],"26:200":[[14,"14.05"]],"15:19":[[14,"14.06"]],"50:7":[[14,"14.06"]],"15:23":[[14,"14.07"]],"50:43":[[14,"14.07"]],"15:29":[[14,"14.08"]],"38:72":[[14,"14.08"]],"15:35":[[14,"14.09"]],"38:78":[[14,"14.09"]],"15:45":[[14,"14.10"]],"51:15":[[14,"14.10"]],"52:17":[[14,"14.10"]],"77:41":[[14,"14.10"]],"15:52":[[14,"14.11"]],"51:25":[[14,"14.11"]],"15:53":[[14,"14.12"]],"37:101":[[14,"14.12"]],"15:75":[[14,"14.13"]],"15:77":[[14,"14.13"]],"15:88":[[14,"14.14"],[14,"14.15"]],"20:131":[[14,"14.14"]],"26:215":[[14,"14.15"]],"16:2":[[14,"14.16"]],"40:15":[[14,"14.16"]],"16:4":[[14,"14.17"]],"36:77":[[14,"14.17"]],"16:11":[[14,"14.18"]],"16:12":[[14,"14.18"]],"16:13":[[14,"14.18"]],"16:67":[[14,"14.18"]],"16:69":[[14,"14.18"]],"16:79":[[14,"14.18"],[14,"14.33"]],"16:14":[[14,"14.19"]],"35:12":[[14,"14.19"]],"16:15":[[14,"14.20"]],"31:10":[[14,"14.20"]],"21:31":[[14,"14.20"]],"16:24":[[14,"14.21"]],"16:30":[[14,"14.21"]],"16:29":[[14,"14.22"]],"39:72":[[14,"14.22"]],"40:76":[[14,"14.22"]],"16:34":[[14,"14.23"]],"45:33":[[14,"14.23"]],"39:48":[[14,"14.23"]],"39:51":[[14,"14.23"]],"16:42":[[14,"14.24"]],"29:59":[[14,"14.24"]],"16:55":[[14,"14.25"]],"30:34":[[14,"14.25"]],"29:66":[[14,"14.25"]],"16:58":[[14,"14.26"]],"43:17":[[14,"14.26"]],"16:60":[[14,"14.27"]],"30:27":[[14,"14.27"]],"35:45":[[14,"14.28"]],"16:66":[[14,"14.29"]],"23:21":[[14,"14.29"]],"16:70":[[14,"14.30"]],"22:5":[[14,"14.30"],[17,"17.19"]],"16:72":[[14,"14.31"]],"29:67":[[14,"14.31"]],"16:78":[[14,"14.32"]],"23:78":[[14,"14.32"]],"32:9":[[14,"14.32"]],"67:23":[[14,"14.32"]],"67:19":[[14,"14.33"]],"16:84":[[14,"14.34"]],"16:89":[[14,"14.34"],[14,"14.35"]],"16:102":[[14,"14.35"]],"16:96":[[14,"14.36"]],"39:35":[[14,"14.36"]],"16:110":[[14,"14.37"]],"16:119":[[14,"14.37"]],"16:127":[[14,"14.38"]],"27:70":[[14,"14.38"]],"17:9":[[15,"15.01"]],"18:2":[[15,"15.01"]],"17:22":[[15,"15.02"]],"17:39":[[15,"15.02"]],"17:37":[[15,"15.03"]],"31:18":[[15,"15.03"]],"17:41":[[15,"15.04"]],"17:89":[[15,"15.04"]],"18:54":[[15,"15.04"]],"30:58":[[15,"15.04"]],"39:27":[[15,"15.04"]],"17:48":[[15,"15.05"]],"25:9":[[15,"15.05"]],"17:49":[[15,"15.06"]],"17:98":[[15,"15.06"],[15,"15.12"]],"23:82":[[15,"15.06"]],"37:16":[[15,"15.06"]],"37:53":[[15,"15.06"]],"56:47":[[15,"15.06"]],"17:56":[[15,"15.07"]],"34:22":[[15,"15.07"]],"17:58":[[15,"15.08"]],"17:68":[[15,"15.09"]],"17:69":[[15,"15.09"]],"17:75":[[15,"15.09"]],"17:86":[[15,"15.09"]],"17:83":[[15,"15.10"]],"41:51":[[15,"15.10"]],"17:94":[[15,"15.11"]],"18:55":[[15,"15.11"]],"18:106":[[15,"15.12"]],"17:99":[[15,"15.13"]],"46:33":[[15,"15.13"]],"36:81":[[15,"15.13"]],"17:101":[[15,"15.14"]],"17:102":[[15,"15.14"]],"18:22":[[15,"15.15"]],"18:31":[[15,"15.16"]],"22:23":[[15,"15.16"],[17,"17.20"]],"35:33":[[15,"15.16"]],"18:36":[[15,"15.17"]],"18:38":[[15,"15.18"]],"18:42":[[15,"15.18"]],"72:20":[[15,"15.18"]],"18:43":[[15,"15.19"]],"28:81":[[15,"15.19"]],"18:46":[[15,"15.20"]],"19:76":[[15,"15.20"]],"18:52":[[15,"15.21"]],"28:64":[[15,"15.21"]],"32:22":[[15,"15.22"]],"18:61":[[15,"15.23"]],"18:63":[[15,"15.23"]],"18:67":[[15,"15.24"]],"18:72":[[15,"15.24"]],"18:75":[[15,"15.24"]],"18:71":[[15,"15.25"]],"18:74":[[15,"15.25"]],"18:78":[[16,"16.01"]],"18:82":[[16,"16.01"],[16,"16.02"]],"18:79":[[16,"16.02"]],"18:81":[[16,"16.02"]],"18:110":[[16,"16.03"]],"41:6":[[16,"16.03"]],"21:108":[[16,"16.03"]],"19:4":[[16,"16.04"]],"19:48":[[16,"16.04"]],"19:9":[[16,"16.05"]],"19:21":[[16,"16.05"]],"19:14":[[16,"16.06"]],"19:32":[[16,"16.06"]],"19:15":[[16,"16.07"]],"19:33":[[16,"16.07"]],"19:37":[[16,"16.08"]],"43:65":[[16,"16.08"]],"19:39":[[16,"16.09"]],"40:18":[[16,"16.09"]],"19:53":[[16,"16.10"]],"25:35":[[16,"16.10"]],"19:60":[[16,"16.11"]],"25:70":[[16,"16.11"]],"28:67":[[16,"16.11"]],"19:62":[[16,"16.12"]],"56:25":[[16,"16.12"]],"78:35":[[16,"16.12"]],"29:12":[[16,"16.13"]],"36:47":[[16,"16.13"]],"46:11":[[16,"16.13"]],"19:75":[[16,"16.14"]],"72:24":[[16,"16.14"]],"19:81":[[16,"16.15"]],"25:3":[[16,"16.15"]],"36:74":[[16,"16.15"]],"19:90":[[16,"16.16"]],"42:5":[[16,"16.16"],[24,"24.03"]],"19:97":[[16,"16.17"]],"44:58":[[16,"16.17"]],"20:9":[[16,"16.18"]],"79:15":[[16,"16.18"]],"20:10":[[16,"16.19"]],"27:7":[[16,"16.19"]],"28:29":[[16,"16.19"]],"20:11":[[16,"16.20"]],"27:8":[[16,"16.20"]],"28:30":[[16,"16.20"]],"20:12":[[16,"16.21"]],"79:16":[[16,"16.21"]],"20:15":[[16,"16.22"]],"20:16":[[16,"16.23"]],"28:87":[[16,"16.23"]],"20:22":[[16,"16.24"]],"27:12":[[16,"16.24"]],"20:24":[[16,"16.25"]],"20:43":[[16,"16.25"]],"79:17":[[16,"16.25"]],"20:40":[[16,"16.26"]],"28:13":[[16,"16.26"]],"20:47":[[16,"16.27"]],"26:16":[[16,"16.27"]],"20:53":[[16,"16.28"]],"43:10":[[16,"16.28"]],"20:54":[[16,"16.29"]],"20:77":[[16,"16.30"]],"26:52":[[16,"16.30"]],"20:109":[[16,"16.31"]],"34:23":[[16,"16.31"]],"20:112":[[16,"16.32"]],"21:94":[[16,"16.32"]],"20:114":[[16,"16.33"]],"23:116":[[16,"16.33"]],"20:130":[[16,"16.34"]],"50:39":[[16,"16.34"]],"20:134":[[16,"16.35"]],"28:47":[[16,"16.35"]],"21:2":[[17,"17.01"]],"26:5":[[17,"17.01"]],"21:16":[[17,"17.02"]],"44:38":[[17,"17.02"]],"38:27":[[17,"17.02"]],"21:28":[[17,"17.03"]],"23:57":[[17,"17.03"]],"21:36":[[17,"17.04"]],"25:41":[[17,"17.04"]],"21:44":[[17,"17.05"]],"43:29":[[17,"17.05"]],"21:47":[[17,"17.06"]],"31:16":[[17,"17.06"]],"21:53":[[17,"17.07"]],"26:74":[[17,"17.07"]],"21:70":[[17,"17.08"]],"37:98":[[17,"17.08"]],"21:71":[[17,"17.09"]],"21:81":[[17,"17.09"]],"21:73":[[17,"17.10"]],"32:24":[[17,"17.10"]],"28:41":[[17,"17.10"]],"21:75":[[17,"17.11"]],"21:86":[[17,"17.11"]],"21:76":[[17,"17.12"]],"37:76":[[17,"17.12"]],"37:115":[[17,"17.12"]],"21:83":[[17,"17.13"]],"38:41":[[17,"17.13"]],"21:84":[[17,"17.14"]],"38:43":[[17,"17.14"]],"21:91":[[17,"17.15"]],"66:12":[[17,"17.15"]],"21:92":[[17,"17.16"]],"23:52":[[17,"17.16"]],"21:109":[[17,"17.17"]],"72:25":[[17,"17.17"]],"22:3":[[17,"17.18"]],"22:8":[[17,"17.18"]],"31:20":[[17,"17.18"],[17,"17.32"]],"40:67":[[17,"17.19"]],"35:11":[[17,"17.19"]],"22:14":[[17,"17.20"]],"22:22":[[17,"17.21"]],"32:20":[[17,"17.21"],[21,"21.16"]],"22:34":[[17,"17.22"]],"22:67":[[17,"17.22"]],"22:42":[[17,"17.23"]],"38:12":[[17,"17.23"]],"50:12":[[17,"17.23"]],"22:45":[[17,"17.24"]],"22:48":[[17,"17.24"]],"22:47":[[17,"17.25"]],"32:5":[[17,"17.25"]],"22:50":[[17,"17.26"]],"22:56":[[17,"17.26"]],"22:51":[[17,"17.27"]],"34:5":[[17,"17.27"]],"34:38":[[17,"17.27"]],"22:61":[[17,"17.28"]],"57:6":[[17,"17.28"]],"22:62":[[17,"17.29"]],"31:30":[[17,"17.29"]],"22:63":[[17,"17.30"]],"35:27":[[17,"17.30"],[22,"22.10"]],"39:21":[[17,"17.30"],[23,"23.23"]],"22:64":[[17,"17.31"]],"31:26":[[17,"17.31"]],"22:65":[[17,"17.32"]],"23:9":[[18,"18.01"]],"70:34":[[18,"18.01"]],"23:19":[[18,"18.02"]],"43:73":[[18,"18.02"]],"23:22":[[18,"18.03"]],"40:80":[[18,"18.03"]],"23:33":[[18,"18.04"]],"41:14":[[18,"18.05"]],"23:26":[[18,"18.06"]],"23:39":[[18,"18.06"]],"23:41":[[18,"18.07"]],"23:44":[[18,"18.07"]],"23:51":[[18,"18.08"]],"34:11":[[18,"18.08"]],"23:66":[[18,"18.09"]],"23:105":[[18,"18.09"]],"45:31":[[18,"18.09"]],"23:70":[[18,"18.10"]],"43:78":[[18,"18.10"]],"23:79":[[18,"18.11"]],"67:24":[[18,"18.11"]],"23:83":[[18,"18.12"]],"27:68":[[18,"18.12"]],"23:85":[[18,"18.13"]],"23:87":[[18,"18.13"]],"23:89":[[18,"18.13"]],"23:96":[[18,"18.14"]],"41:34":[[18,"18.14"]],"24:10":[[18,"18.15"]],"24:20":[[18,"18.15"]],"24:27":[[18,"18.16"]],"33:53":[[18,"18.16"]],"24:34":[[18,"18.17"]],"24:46":[[18,"18.17"]],"24:58":[[18,"18.18"]],"24:59":[[18,"18.18"]],"24:61":[[18,"18.18"],[18,"18.19"]],"48:17":[[18,"18.19"]],"25:1":[[18,"18.20"]],"25:10":[[18,"18.20"]],"25:61":[[18,"18.20"]],"25:7":[[18,"18.21"]],"25:20":[[18,"18.21"]],"25:38":[[19,"19.01"]],"29:38":[[19,"19.01"]],"25:43":[[19,"19.02"]],"45:23":[[19,"19.02"]],"25:52":[[19,"19.03"]],"33:48":[[19,"19.03"]],"25:57":[[19,"19.04"]],"38:86":[[19,"19.04"]],"26:15":[[19,"19.05"]],"26:62":[[19,"19.05"]],"26:24":[[19,"19.06"]],"44:7":[[19,"19.06"]],"26:26":[[19,"19.07"]],"37:126":[[19,"19.07"]],"44:8":[[19,"19.07"]],"26:59":[[19,"19.08"]],"44:28":[[19,"19.08"]],"26:8":[[19,"19.09"]],"26:67":[[19,"19.09"]],"26:106":[[19,"19.10"]],"26:124":[[19,"19.10"]],"26:142":[[19,"19.10"]],"26:161":[[19,"19.10"]],"26:177":[[19,"19.10"]],"26:70":[[19,"19.11"]],"37:85":[[19,"19.11"]],"26:79":[[19,"19.12"]],"26:81":[[19,"19.12"]],"26:83":[[19,"19.13"]],"37:100":[[19,"19.13"]],"26:90":[[19,"19.14"]],"50:31":[[19,"19.14"]],"26:92":[[19,"19.15"]],"40:73":[[19,"19.15"]],"26:116":[[19,"19.16"]],"26:167":[[19,"19.16"]],"26:134":[[19,"19.17"]],"26:147":[[19,"19.17"]],"44:25":[[19,"19.17"]],"26:152":[[19,"19.18"]],"27:48":[[19,"19.18"]],"26:154":[[19,"19.19"]],"26:186":[[19,"19.19"]],"26:170":[[19,"19.20"]],"37:134":[[19,"19.20"]],"26:202":[[19,"19.21"]],"43:66":[[19,"19.21"]],"26:204":[[19,"19.22"]],"37:176":[[19,"19.22"]],"27:10":[[19,"19.23"]],"28:31":[[19,"19.23"]],"27:15":[[19,"19.24"]],"34:10":[[19,"19.24"]],"27:17":[[19,"19.25"]],"27:83":[[19,"19.25"]],"41:19":[[19,"19.25"]],"27:19":[[19,"19.26"]],"46:15":[[19,"19.26"],[20,"20.20"]],"27:40":[[19,"19.27"]],"31:12":[[19,"19.27"]],"27:53":[[19,"19.28"]],"41:18":[[19,"19.28"]],"27:61":[[20,"20.01"]],"27:62":[[20,"20.01"]],"27:63":[[20,"20.01"]],"27:64":[[20,"20.01"]],"27:74":[[20,"20.02"]],"28:69":[[20,"20.02"]],"27:80":[[20,"20.03"]],"30:52":[[20,"20.03"]],"27:81":[[20,"20.04"]],"30:53":[[20,"20.04"]],"39:68":[[20,"20.05"]],"27:90":[[20,"20.06"]],"28:18":[[20,"20.07"]],"28:21":[[20,"20.07"]],"28:20":[[20,"20.08"]],"36:20":[[20,"20.08"]],"28:27":[[20,"20.09"]],"37:102":[[20,"20.09"]],"28:36":[[20,"20.10"]],"28:37":[[20,"20.11"]],"28:85":[[20,"20.11"]],"28:38":[[20,"20.12"]],"40:37":[[20,"20.12"]],"28:40":[[20,"20.13"]],"51:40":[[20,"20.13"]],"28:44":[[20,"20.14"]],"28:46":[[20,"20.14"],[20,"20.15"]],"32:3":[[20,"20.15"]],"28:60":[[20,"20.16"]],"42:36":[[20,"20.16"]],"28:71":[[20,"20.17"]],"28:72":[[20,"20.17"]],"28:80":[[20,"20.18"]],"30:56":[[20,"20.18"]],"29:4":[[20,"20.19"]],"45:21":[[20,"20.19"]],"47:29":[[20,"20.19"]],"29:8":[[20,"20.20"],[20,"20.21"]],"31:14":[[20,"20.20"]],"31:15":[[20,"20.21"]],"29:22":[[20,"20.22"]],"42:31":[[20,"20.22"]],"29:24":[[20,"20.23"]],"29:44":[[20,"20.23"]],"57:26":[[20,"20.24"]],"29:47":[[21,"21.01"]],"29:49":[[21,"21.01"]],"29:61":[[21,"21.02"]],"31:25":[[21,"21.02"]],"43:9":[[21,"21.02"]],"43:87":[[21,"21.02"]],"39:32":[[21,"21.03"]],"30:12":[[21,"21.04"]],"30:14":[[21,"21.04"]],"30:55":[[21,"21.04"]],"45:27":[[21,"21.04"]],"30:21":[[21,"21.05"]],"30:22":[[21,"21.05"],[21,"21.06"]],"30:24":[[21,"21.05"]],"42:29":[[21,"21.06"]],"30:37":[[21,"21.07"]],"39:52":[[21,"21.07"]],"30:43":[[21,"21.08"]],"42:47":[[21,"21.08"]],"30:46":[[21,"21.09"]],"45:12":[[21,"21.09"]],"30:57":[[21,"21.10"]],"40:52":[[21,"21.10"]],"30:60":[[21,"21.11"]],"40:55":[[21,"21.11"]],"31:6":[[21,"21.12"]],"45:9":[[21,"21.12"]],"31:7":[[21,"21.13"]],"45:8":[[21,"21.13"]],"31:33":[[21,"21.14"]],"35:5":[[21,"21.14"]],"32:6":[[21,"21.15"]],"64:18":[[21,"21.15"]],"33:8":[[21,"21.17"]],"33:24":[[21,"21.17"]],"33:9":[[21,"21.18"]],"33:41":[[21,"21.18"]],"33:22":[[21,"21.19"]],"33:21":[[21,"21.20"]],"60:4":[[21,"21.20"]],"60:6":[[21,"21.20"]],"33:26":[[21,"21.21"]],"59:2":[[21,"21.21"]],"33:28":[[21,"21.22"]],"33:59":[[21,"21.22"]],"33:30":[[21,"21.23"]],"33:32":[[21,"21.23"]],"33:38":[[22,"22.01"]],"33:62":[[22,"22.01"]],"48:23":[[22,"22.01"]],"40:85":[[22,"22.01"],[24,"24.09"]],"33:42":[[22,"22.02"]],"48:9":[[22,"22.02"]],"33:45":[[22,"22.03"]],"48:8":[[22,"22.03"]],"34:2":[[22,"22.04"]],"34:9":[[22,"22.05"]],"34:19":[[22,"22.05"]],"34:21":[[22,"22.06"]],"37:30":[[22,"22.06"]],"34:34":[[22,"22.07"]],"43:23":[[22,"22.07"],[25,"25.07"]],"34:36":[[22,"22.08"]],"34:39":[[22,"22.08"]],"34:45":[[22,"22.09"]],"39:25":[[22,"22.09"]],"35:28":[[22,"22.10"]],"35:31":[[22,"22.11"]],"42:27":[[22,"22.11"]],"35:40":[[22,"22.12"]],"46:4":[[22,"22.12"]],"36:29":[[23,"23.01"]],"36:49":[[23,"23.01"]],"36:53":[[23,"23.01"],[23,"23.02"]],"36:32":[[23,"23.02"]],"36:63":[[23,"23.03"]],"52:14":[[23,"23.03"]],"55:43":[[23,"23.03"]],"37:27":[[23,"23.04"]],"37:50":[[23,"23.04"]],"68:30":[[23,"23.04"]],"37:34":[[23,"23.05"]],"77:18":[[23,"23.05"]],"37:35":[[23,"23.06"]],"47:19":[[23,"23.06"]],"37:40":[[23,"23.07"]],"37:74":[[23,"23.07"]],"37:128":[[23,"23.07"]],"37:160":[[23,"23.07"]],"37:43":[[23,"23.08"]],"56:12":[[23,"23.08"]],"37:47":[[23,"23.09"]],"56:19":[[23,"23.09"]],"37:48":[[23,"23.10"]],"38:52":[[23,"23.10"]],"37:59":[[23,"23.11"]],"44:35":[[23,"23.11"]],"37:80":[[23,"23.12"]],"37:110":[[23,"23.12"]],"37:121":[[23,"23.12"]],"37:131":[[23,"23.12"]],"37:91":[[23,"23.13"]],"51:27":[[23,"23.13"]],"37:149":[[23,"23.14"]],"52:39":[[23,"23.14"]],"37:175":[[23,"23.15"]],"37:179":[[23,"23.15"]],"38:4":[[23,"23.16"]],"50:2":[[23,"23.16"]],"38:8":[[23,"23.17"]],"54:25":[[23,"23.17"]],"38:9":[[23,"23.18"]],"52:37":[[23,"23.18"]],"38:25":[[23,"23.19"]],"38:40":[[23,"23.19"]],"39:3":[[23,"23.20"]],"42:6":[[23,"23.20"]],"39:11":[[23,"23.21"]],"39:14":[[23,"23.21"]],"39:15":[[23,"23.22"]],"42:45":[[23,"23.22"]],"39:63":[[24,"24.01"]],"42:12":[[24,"24.01"]],"39:73":[[24,"24.02"]],"40:7":[[24,"24.03"]],"40:17":[[24,"24.04"]],"45:22":[[24,"24.04"]],"40:22":[[24,"24.05"]],"64:6":[[24,"24.05"]],"40:35":[[24,"24.06"]],"40:56":[[24,"24.06"]],"40:57":[[24,"24.07"]],"40:64":[[24,"24.08"]],"64:3":[[24,"24.08"]],"41:8":[[24,"24.10"]],"84:25":[[24,"24.10"]],"95:6":[[24,"24.10"]],"67:5":[[24,"24.11"]],"41:16":[[24,"24.12"]],"54:19":[[24,"24.12"]],"41:20":[[24,"24.13"]],"43:38":[[24,"24.13"]],"41:25":[[24,"24.14"]],"46:18":[[24,"24.14"]],"41:30":[[24,"24.15"]],"46:13":[[24,"24.15"]],"41:46":[[24,"24.16"]],"45:15":[[24,"24.16"]],"46:10":[[25,"25.01"]],"42:7":[[25,"25.02"]],"42:52":[[25,"25.02"]],"42:37":[[25,"25.03"]],"53:32":[[25,"25.03"]],"42:44":[[25,"25.04"]],"42:46":[[25,"25.04"]],"42:50":[[25,"25.05"]],"42:51":[[25,"25.05"]],"43:20":[[25,"25.06"]],"43:22":[[25,"25.07"]],"43:83":[[25,"25.08"]],"70:42":[[25,"25.08"]],"52:45":[[25,"25.08"]],"44:32":[[25,"25.09"]],"45:16":[[25,"25.09"]],"44:41":[[25,"25.10"]],"52:46":[[25,"25.10"]],"44:54":[[25,"25.11"]],"52:20":[[25,"25.11"],[27,"27.05"]],"45:3":[[25,"25.12"]],"45:4":[[25,"25.12"]],"46:20":[[26,"26.01"]],"46:23":[[26,"26.02"]],"67:26":[[26,"26.02"]],"47:9":[[26,"26.03"]],"47:26":[[26,"26.03"]],"47:25":[[26,"26.04"]],"47:32":[[26,"26.04"]],"48:2":[[26,"26.05"]],"48:20":[[26,"26.05"]],"48:4":[[26,"26.06"]],"48:7":[[26,"26.06"]],"48:15":[[26,"26.07"]],"48:24":[[26,"26.08"]],"50:17":[[26,"26.09"]],"70:37":[[26,"26.09"]],"50:23":[[26,"26.10"]],"50:27":[[26,"26.10"]],"50:40":[[26,"26.11"]],"52:49":[[26,"26.11"]],"51:5":[[26,"26.12"]],"77:7":[[26,"26.12"]],"52:7":[[26,"26.12"]],"51:19":[[26,"26.13"]],"70:24":[[26,"26.13"]],"51:39":[[27,"27.01"]],"51:52":[[27,"27.01"]],"51:50":[[27,"27.02"]],"51:51":[[27,"27.02"]],"51:59":[[27,"27.03"]],"52:47":[[27,"27.03"]],"52:19":[[27,"27.04"]],"77:43":[[27,"27.04"]],"69:24":[[27,"27.04"]],"55:54":[[27,"27.05"]],"55:76":[[27,"27.05"]],"56:16":[[27,"27.05"]],"52:24":[[27,"27.06"]],"56:17":[[27,"27.06"]],"76:19":[[27,"27.06"],[29,"29.22"]],"52:29":[[27,"27.07"]],"68:2":[[27,"27.07"]],"52:40":[[27,"27.08"]],"68:46":[[27,"27.08"]],"52:48":[[27,"27.09"]],"68:48":[[27,"27.09"]],"76:24":[[27,"27.09"]],"53:28":[[27,"27.10"]],"54:7":[[27,"27.11"]],"70:43":[[27,"27.11"]],"54:16":[[27,"27.12"]],"54:18":[[27,"27.12"]],"54:21":[[27,"27.12"]],"54:30":[[27,"27.12"]],"54:20":[[27,"27.13"]],"69:7":[[27,"27.13"]],"55:7":[[27,"27.14"]],"55:8":[[27,"27.14"]],"55:9":[[27,"27.14"]],"55:13":[[27,"27.15"]],"55:16":[[27,"27.15"]],"56:58":[[27,"27.16"]],"56:63":[[27,"27.16"]],"56:68":[[27,"27.16"]],"56:71":[[27,"27.16"]],"56:60":[[27,"27.17"]],"70:40":[[27,"27.17"]],"56:65":[[27,"27.18"]],"56:70":[[27,"27.18"]],"57:1":[[27,"27.19"]],"59:1":[[27,"27.19"]],"61:1":[[27,"27.19"]],"62:1":[[27,"27.19"]],"64:1":[[27,"27.19"]],"57:2":[[27,"27.20"]],"57:5":[[27,"27.20"]],"57:12":[[27,"27.21"]],"57:22":[[27,"27.22"]],"64:11":[[27,"27.22"]],"58:2":[[28,"28.01"]],"58:3":[[28,"28.01"]],"58:4":[[28,"28.02"]],"58:5":[[28,"28.02"],[28,"28.03"]],"58:20":[[28,"28.03"]],"58:6":[[28,"28.04"]],"58:18":[[28,"28.04"]],"58:14":[[28,"28.05"]],"60:13":[[28,"28.05"]],"58:15":[[28,"28.06"]],"65:10":[[28,"28.06"]],"58:16":[[28,"28.07"]],"63:2":[[28,"28.07"]],"59:6":[[28,"28.08"]],"59:7":[[28,"28.08"]],"59:9":[[28,"28.09"]],"64:16":[[28,"28.09"]],"59:13":[[28,"28.10"]],"59:14":[[28,"28.10"]],"63:7":[[28,"28.11"]],"63:8":[[28,"28.11"]],"64:9":[[28,"28.12"]],"65:11":[[28,"28.12"]],"65:4":[[28,"28.13"]],"65:5":[[28,"28.13"]],"67:3":[[29,"29.01"]],"67:4":[[29,"29.01"]],"67:16":[[29,"29.02"]],"67:17":[[29,"29.02"]],"68:43":[[29,"29.03"]],"70:44":[[29,"29.03"]],"69:19":[[29,"29.04"]],"69:25":[[29,"29.04"]],"84:7":[[29,"29.04"]],"84:10":[[29,"29.04"]],"69:21":[[29,"29.05"]],"101:7":[[29,"29.05"]],"69:22":[[29,"29.06"]],"88:10":[[29,"29.06"]],"69:34":[[29,"29.07"]],"107:3":[[29,"29.07"]],"89:18":[[29,"29.07"]],"69:40":[[29,"29.08"]],"81:19":[[29,"29.08"]],"69:41":[[29,"29.09"]],"69:42":[[29,"29.09"]],"70:12":[[29,"29.10"]],"80:36":[[29,"29.10"]],"71:21":[[29,"29.11"]],"71:26":[[29,"29.11"]],"71:24":[[29,"29.12"]],"71:28":[[29,"29.12"]],"73:1":[[29,"29.13"]],"74:1":[[29,"29.13"]],"73:8":[[29,"29.14"]],"76:25":[[29,"29.14"]],"73:19":[[29,"29.15"]],"76:29":[[29,"29.15"]],"73:20":[[29,"29.16"]],"74:19":[[29,"29.17"]],"74:20":[[29,"29.17"]],"74:54":[[29,"29.18"]],"80:11":[[29,"29.18"]],"74:56":[[29,"29.19"]],"76:30":[[29,"29.19"]],"81:29":[[29,"29.19"]],"75:34":[[29,"29.20"]],"75:35":[[29,"29.20"]],"76:5":[[29,"29.21"]],"76:17":[[29,"29.21"]],"76:15":[[29,"29.22"]],"77:15":[[29,"29.23"]],"77:19":[[29,"29.23"]],"77:24":[[29,"29.23"]],"77:28":[[29,"29.23"]],"77:34":[[29,"29.23"]],"77:37":[[29,"29.23"]],"77:40":[[29,"29.23"]],"77:45":[[29,"29.23"]],"77:47":[[29,"29.23"]],"77:49":[[29,"29.23"]],"83:10":[[29,"29.23"]],"78:4":[[30,"30.01"]],"78:5":[[30,"30.01"]],"102:3":[[30,"30.01"]],"102:4":[[30,"30.01"]],"78:26":[[30,"30.02"]],"78:36":[[30,"30.02"]],"79:34":[[30,"30.03"]],"80:33":[[30,"30.03"]],"81:6":[[30,"30.04"]],"82:3":[[30,"30.04"]],"81:14":[[30,"30.05"]],"82:5":[[30,"30.05"]],"82:17":[[30,"30.06"]],"82:18":[[30,"30.06"]],"83:7":[[30,"30.07"]],"83:18":[[30,"30.07"]],"84:2":[[30,"30.08"]],"84:5":[[30,"30.08"]],"84:22":[[30,"30.09"]],"85:19":[[30,"30.09"]],"87:1":[[30,"30.10"]],"96:1":[[30,"30.10"],[30,"30.18"]],"88:2":[[30,"30.11"]],"88:8":[[30,"30.11"]],"89:15":[[30,"30.12"]],"89:16":[[30,"30.12"]],"90:1":[[30,"30.13"]],"90:2":[[30,"30.13"]],"90:4":[[30,"30.14"]],"95:4":[[30,"30.14"]],"92:7":[[30,"30.15"]],"92:10":[[30,"30.15"]],"93:9":[[30,"30.16"]],"93:10":[[30,"30.16"]],"93:11":[[30,"30.16"]],"94:5":[[30,"30.17"]],"94:6":[[30,"30.17"]],"96:3":[[30,"30.18"]],"96:4":[[30,"30.18"]],"96:5":[[30,"30.18"]],"97:1":[[30,"30.19"]],"97:2":[[30,"30.19"]],"97:3":[[30,"30.19"]],"99:7":[[30,"30.20"]],"99:8":[[30,"30.20"]],"101:6":[[30,"30.21"]],"101:8":[[30,"30.21"]],"102:6":[[30,"30.22"]],"102:7":[[30,"30.22"]],"107:5":[[30,"30.23"]],"107:6":[[30,"30.23"]],"109:2":[[30,"30.24"]],"109:3":[[30,"30.24"]],"109:4":[[30,"30.24"]],"109:5":[[30,"30.24"]],"114:1":[[30,"30.25"]],"114:2":[[30,"30.25"]],"114:3":[[30,"30.25"]]};
     const JUZ_COUNTS = {"1":44,"2":39,"3":30,"4":25,"5":24,"6":24,"7":59,"8":59,"9":35,"10":27,"11":33,"12":31,"13":22,"14":38,"15":25,"16":35,"17":32,"18":21,"19":28,"20":24,"21":23,"22":12,"23":23,"24":16,"25":12,"26":13,"27":22,"28":13,"29":23,"30":25};
     const JUZ_CONFIG = {"1":{"totalPages":21,"offset":-1,"labels":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]},"2":{"totalPages":20,"offset":-1},"3":{"totalPages":20,"offset":-1},"4":{"totalPages":20,"offset":-1},"5":{"totalPages":20,"offset":-1},"6":{"totalPages":20,"offset":-1},"7":{"totalPages":20,"offset":-1},"8":{"totalPages":20,"offset":-1},"9":{"totalPages":20,"offset":-1},"10":{"totalPages":20,"offset":-1},"11":{"totalPages":20,"offset":-1},"12":{"totalPages":20,"offset":-1},"13":{"totalPages":20,"offset":-1},"14":{"totalPages":20,"offset":-1},"15":{"totalPages":20,"offset":-1},"16":{"totalPages":20,"offset":-1},"17":{"totalPages":20,"offset":-1},"18":{"totalPages":20,"offset":-1},"19":{"totalPages":20,"offset":-1},"20":{"totalPages":20,"offset":-1},"21":{"totalPages":20,"offset":-1},"22":{"totalPages":20,"offset":-1},"23":{"totalPages":20,"offset":-1},"24":{"totalPages":20,"offset":-1},"25":{"totalPages":20,"offset":-1},"26":{"totalPages":20,"offset":-1},"27":{"totalPages":20,"offset":-1},"28":{"totalPages":20,"offset":-1},"29":{"totalPages":20,"offset":-1},"30":{"totalPages":23,"offset":-1}};
 
@@ -1045,7 +1288,7 @@
         }
 
         return `
-          <article class="bg-white dark:bg-stone-900 rounded-2xl border ${isMaster ? 'border-emerald-300 dark:border-emerald-800' : isOpen ? 'border-pine-600/50 dark:border-emerald-700/60' : 'border-stone-200/80 dark:border-stone-800'} shadow-sm overflow-hidden transition-colors">
+          <article data-gid="${g.id}" class="bg-white dark:bg-stone-900 rounded-2xl border ${isMaster ? 'border-emerald-300 dark:border-emerald-800' : isOpen ? 'border-pine-600/50 dark:border-emerald-700/60' : 'border-stone-200/80 dark:border-stone-800'} shadow-sm overflow-hidden transition-colors">
             <div data-toggle="${escapeHtml(k)}" role="button" tabindex="0" aria-expanded="${isOpen}" class="px-3.5 py-3 flex items-center justify-between gap-2.5 cursor-pointer select-none ${isOpen ? 'bg-pine-700 text-white' : 'hover:bg-stone-50 dark:hover:bg-stone-800/60'} transition-colors">
               <div class="flex items-center gap-2.5 min-w-0 flex-1">
                 <span class="text-xs font-bold px-2 py-1 rounded-lg shrink-0 ${isOpen ? 'bg-white/20 text-white' : isMaster ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200' : 'bg-pine-50 text-pine-800 dark:bg-stone-800 dark:text-emerald-300'}">${escapeHtml(g.id)}</span>
@@ -1440,10 +1683,12 @@
         const inner = segments.map(seg => {
           const tokens = seg.items.map(w => {
             const idAttr = (seg.isTarget && !targetAssigned) ? (targetAssigned = true, ' id="mushafTargetEl"') : '';
+            const hasTwin = showTwinMarks && w.k && !!AYAH_MAP[w.k];
+            const twinAttr = hasTwin ? ` data-twin-ref="${w.k}" title="Ada ayat mirip — ketuk untuk lihat"` : '';
             if (w.e !== null) {
-              return `<span${idAttr} class="mushaf-end-num">${toArabicDigits(w.e)}</span>`;
+              return `<span${idAttr}${twinAttr} class="mushaf-end-num${hasTwin ? ' has-twin' : ''}">${toArabicDigits(w.e)}</span>`;
             }
-            return `<span${idAttr} class="mushaf-word">${escapeHtml(w.t)}</span>`;
+            return `<span${idAttr}${twinAttr} class="mushaf-word${hasTwin ? ' has-twin-word' : ''}">${escapeHtml(w.t)}</span>`;
           }).join('');
           if (seg.isTarget) {
             const flexStyle = (cls.includes('mushaf-line-center') || seg.items.length === 1) ? '' : ` style="flex:${seg.items.length} 1 auto;"`;
@@ -1454,7 +1699,14 @@
         rowsHtml += `<div class="${cls} text-stone-900 dark:text-stone-100" style="font-size:${fontPx}px;">${inner}</div>`;
       }
 
-      document.getElementById('mushafContent').innerHTML = `<div class="mushaf-page-frame">${rowsHtml}</div>`;
+      const mc = document.getElementById('mushafContent');
+      mc.innerHTML = `<div class="mushaf-page-frame">${rowsHtml}</div>`;
+      mc.querySelectorAll('[data-twin-ref]').forEach(el => {
+        el.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          openTwinSheet(el.dataset.twinRef);
+        });
+      });
       const tel = document.getElementById('mushafTargetEl');
       if (tel) setTimeout(() => tel.scrollIntoView({ behavior: 'smooth', block: 'center' }), 100);
     }
@@ -1464,6 +1716,8 @@
       currentMushafPage = pageNum;
       currentMushafTarget = targetRef;
       closeAllOverlays();
+      saveLastMushaf(pageNum);
+      updateBookmarkUi();
       const modal = document.getElementById('mushafModal');
       modal.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
@@ -1509,8 +1763,655 @@
       }
     });
 
+
+    // === Dual Flow: Welcome Chooser, Marks, Twin Sheet, Bookmarks & Alarm Wheel ===
+    const KEY_PROFILES = 'peta_ayat_profiles_v1';
+    const KEY_ACTIVE_PROFILE = 'peta_ayat_active_profile_v1';
+    const KEY_LAST_MUSHAF = 'peta_ayat_last_mushaf_v1';
+    const KEY_BOOKMARKS = 'peta_ayat_bookmarks_v1';
+    const KEY_SHOW_MARKS = 'peta_ayat_show_marks_v1';
+    const MAX_BOOKMARKS_PER_PROFILE = 20;
+    const PROFILE_COLORS = ['#1a4c45', '#0f766e', '#b45309', '#1d4ed8', '#7c3aed', '#be123c', '#4d7c0f'];
+
+    function getProfiles() {
+      try {
+        const raw = localStorage.getItem(KEY_PROFILES);
+        const arr = raw ? JSON.parse(raw) : [];
+        if (Array.isArray(arr) && arr.length > 0) return arr;
+      } catch (_) {}
+      const def = [{ id: 'default', name: 'Santri', color: PROFILE_COLORS[0], createdAt: Date.now() }];
+      try { localStorage.setItem(KEY_PROFILES, JSON.stringify(def)); } catch (_) {}
+      return def;
+    }
+
+    function saveProfiles(arr) {
+      try { localStorage.setItem(KEY_PROFILES, JSON.stringify(arr)); } catch (_) {}
+    }
+
+    function getActiveProfile() {
+      const profiles = getProfiles();
+      let activeId = null;
+      try { activeId = localStorage.getItem(KEY_ACTIVE_PROFILE); } catch (_) {}
+      let found = profiles.find(p => p.id === activeId);
+      if (!found) {
+        found = profiles[0];
+        try { localStorage.setItem(KEY_ACTIVE_PROFILE, found.id); } catch (_) {}
+      }
+      return found;
+    }
+
+    function profileKey(baseKey, pid = null) {
+      const id = pid || getActiveProfile().id;
+      return id === 'default' ? baseKey : `${baseKey}_${id}`;
+    }
+
+    function getProfileInitial(name) {
+      const t = (name || 'S').trim();
+      return t ? t.charAt(0).toUpperCase() : 'S';
+    }
+
+    let showTwinMarks = true;
+    function loadShowMarks() {
+      showTwinMarks = true;
+      try {
+        const savedMarks = localStorage.getItem(profileKey(KEY_SHOW_MARKS));
+        if (savedMarks !== null) showTwinMarks = savedMarks === '1';
+      } catch (_) {}
+    }
+    loadShowMarks();
+
+    const juzDataCache = {};
+    async function getJuzDataAny(juzNum) {
+      if (EMBEDDED_JUZ && EMBEDDED_JUZ[juzNum]) return EMBEDDED_JUZ[juzNum];
+      if (juzDataCache[juzNum]) return juzDataCache[juzNum];
+      const pad = String(juzNum).padStart(2, '0');
+      const res = await fetch(`./data/juz_${pad}.json`);
+      if (!res.ok) throw new Error('Gagal memuat juz ' + juzNum);
+      const jd = await res.json();
+      juzDataCache[juzNum] = jd;
+      return jd;
+    }
+
+    function getLastMushaf(pid = null) {
+      try {
+        const raw = localStorage.getItem(profileKey(KEY_LAST_MUSHAF, pid));
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.page >= 1 && parsed.page <= 604) return parsed;
+      } catch (_) {}
+      return null;
+    }
+
+    function saveLastMushaf(pageNum) {
+      const s = formatSantriPage(pageNum);
+      const rec = { page: pageNum, label: s ? s.label : String(pageNum), juz: s ? s.juz : 1, pageInJuz: s ? s.pageInJuz : 1, totalInJuz: s ? s.totalInJuz : 20, ts: Date.now() };
+      try { localStorage.setItem(profileKey(KEY_LAST_MUSHAF), JSON.stringify(rec)); } catch (_) {}
+      updateWelcomeMeta();
+    }
+
+    function getBookmarks(pid = null) {
+      try {
+        const raw = localStorage.getItem(profileKey(KEY_BOOKMARKS, pid));
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (_) { return []; }
+    }
+
+    function saveBookmarks(arr) {
+      try { localStorage.setItem(profileKey(KEY_BOOKMARKS), JSON.stringify(arr)); } catch (_) {}
+      updateBookmarkUi();
+      updateWelcomeMeta();
+      renderSidebarBookmarks();
+    }
+
+    function isPageBookmarked(pageNum) {
+      return getBookmarks().some(b => b.page === pageNum);
+    }
+
+    function toggleBookmarkCurrentPage() {
+      if (!currentMushafPage) return;
+      const list = getBookmarks();
+      const idx = list.findIndex(b => b.page === currentMushafPage);
+      const s = formatSantriPage(currentMushafPage);
+      if (idx >= 0) {
+        list.splice(idx, 1);
+        saveBookmarks(list);
+        showNotice(`Bookmark ${s ? s.label : currentMushafPage} dihapus`);
+      } else {
+        list.unshift({
+          page: currentMushafPage,
+          label: s ? s.label : String(currentMushafPage),
+          juz: s ? s.juz : 1,
+          note: s ? `Hal. ${s.pageInJuz}/${s.totalInJuz}` : `Hal. ${currentMushafPage}`,
+          ts: Date.now()
+        });
+        saveBookmarks(list.slice(0, MAX_BOOKMARKS_PER_PROFILE));
+        showNotice(`Bookmark ${s ? s.label : currentMushafPage} disimpan`);
+      }
+    }
+
+    function updateBookmarkUi() {
+      const btn = document.getElementById('btnMushafBookmark');
+      const icon = document.getElementById('mushafBookmarkIcon');
+      if (!btn || !icon) return;
+      const active = isPageBookmarked(currentMushafPage);
+      if (active) {
+        btn.classList.add('bg-amber-100', 'border-amber-400', 'text-amber-700', 'dark:bg-amber-900/40', 'dark:border-amber-500', 'dark:text-amber-300');
+        btn.classList.remove('bg-white/75', 'dark:bg-stone-800', 'text-stone-600', 'dark:text-stone-300');
+        icon.setAttribute('fill', 'currentColor');
+      } else {
+        btn.classList.remove('bg-amber-100', 'border-amber-400', 'text-amber-700', 'dark:bg-amber-900/40', 'dark:border-amber-500', 'dark:text-amber-300');
+        btn.classList.add('bg-white/75', 'dark:bg-stone-800', 'text-stone-600', 'dark:text-stone-300');
+        icon.setAttribute('fill', 'none');
+      }
+    }
+
+    function updateWelcomeMeta() {
+      const sub = document.getElementById('welcomeLastReadSub');
+      const last = getLastMushaf();
+      if (sub) {
+        if (last) {
+          sub.textContent = `Lanjut: ${last.label} · Juz ${last.juz} (Hal. ${last.pageInJuz}/${last.totalInJuz})`;
+        } else {
+          sub.textContent = 'Mulai dari Juz 1 · Hal. 0 dari 20 (1/0)';
+        }
+      }
+      const wrap = document.getElementById('welcomeBookmarksWrap');
+      const listEl = document.getElementById('welcomeBookmarksList');
+      if (wrap && listEl) {
+        const bms = getBookmarks();
+        if (bms.length === 0) {
+          wrap.classList.add('hidden');
+        } else {
+          wrap.classList.remove('hidden');
+          listEl.innerHTML = bms.slice(0, 6).map(b => `
+            <button type="button" data-bm-page="${b.page}" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-stone-800 border border-amber-300/80 dark:border-amber-700/70 text-[11px] font-semibold text-stone-700 dark:text-stone-200 flex items-center gap-1 shadow-xs active:scale-95 transition">
+              <span class="text-amber-500">🔖</span> ${escapeHtml(b.label)}
+            </button>
+          `).join('');
+          listEl.querySelectorAll('[data-bm-page]').forEach(el => {
+            el.addEventListener('click', () => {
+              hideWelcome();
+              openMushafPage(Number(el.dataset.bmPage), null);
+            });
+          });
+        }
+      }
+    }
+
+    function renderSidebarBookmarks() {
+      const el = document.getElementById('sidebarBookmarksList');
+      if (!el) return;
+      const bms = getBookmarks();
+      const cntEl = document.getElementById('sidebarBmCount');
+      if (cntEl) cntEl.textContent = `(${bms.length}/${MAX_BOOKMARKS_PER_PROFILE})`;
+      if (bms.length === 0) {
+        el.innerHTML = '<p class="text-[11px] text-stone-400 dark:text-stone-500">Belum ada bookmark. Ketuk ikon pita di halaman mushaf.</p>';
+        return;
+      }
+      el.innerHTML = bms.map(b => `
+        <div class="flex items-center justify-between gap-1.5 px-2.5 py-1.5 rounded-xl bg-stone-50 dark:bg-stone-800/80 border border-stone-200/80 dark:border-stone-700">
+          <button type="button" data-sbm-page="${b.page}" class="flex-1 text-left text-xs font-semibold text-pine-700 dark:text-emerald-300 truncate">
+            🔖 ${escapeHtml(b.label)} <span class="text-[10px] font-normal text-stone-500 dark:text-stone-400">· Hal. ${b.page}</span>
+          </button>
+          <button type="button" data-sbm-del="${b.page}" aria-label="Hapus bookmark" class="w-6 h-6 rounded-lg hover:bg-rose-100 dark:hover:bg-rose-900/40 text-stone-400 hover:text-rose-600 text-xs flex items-center justify-center">×</button>
+        </div>
+      `).join('');
+      el.querySelectorAll('[data-sbm-page]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          closeAllOverlays();
+          hideWelcome();
+          openMushafPage(Number(btn.dataset.sbmPage), null);
+        });
+      });
+      el.querySelectorAll('[data-sbm-del]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = Number(btn.dataset.sbmDel);
+          saveBookmarks(getBookmarks().filter(x => x.page !== p));
+        });
+      });
+    }
+
+    function updateMarksToggleUi() {
+      const btn = document.getElementById('btnToggleMarks');
+      if (!btn) return;
+      if (showTwinMarks) {
+        btn.textContent = 'Tanda Mirip: ON';
+        btn.className = 'py-2 rounded-xl text-xs font-medium border border-amber-300 bg-amber-50 dark:bg-amber-900/30 dark:border-amber-700 text-amber-800 dark:text-amber-200 transition';
+      } else {
+        btn.textContent = 'Tanda Mirip: OFF';
+        btn.className = 'py-2 rounded-xl text-xs font-medium border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-700 dark:text-stone-300 transition';
+      }
+    }
+
+    function showWelcome() {
+      updateWelcomeMeta();
+      const el = document.getElementById('welcomeOverlay');
+      if (el) el.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function hideWelcome() {
+      const el = document.getElementById('welcomeOverlay');
+      if (el) el.classList.add('hidden');
+      if (document.getElementById('mushafModal').classList.contains('hidden')) {
+        document.body.style.overflow = '';
+      }
+    }
+
+    // === Twin Ayah Mini Sheet inside Mushaf ===
+    function closeTwinSheet() {
+      document.getElementById('twinBackdrop').classList.add('hidden');
+      document.getElementById('twinSheet').classList.add('hidden');
+    }
+
+    async function openTwinSheet(refKey) {
+      const matches = AYAH_MAP[refKey];
+      if (!matches || matches.length === 0) return;
+      document.getElementById('twinBackdrop').classList.remove('hidden');
+      document.getElementById('twinSheet').classList.remove('hidden');
+      document.getElementById('twinSheetTitle').textContent = `Ayat ${refKey}`;
+      const body = document.getElementById('twinSheetBody');
+      body.innerHTML = '<p class="text-xs text-stone-500 py-6 text-center animate-pulse">Memuat info ayat kembar…</p>';
+
+      try {
+        const blocks = [];
+        for (const [jNum, gid] of matches) {
+          const jd = await getJuzDataAny(jNum);
+          const grp = (jd.kelompok || []).find(g => g.id === gid);
+          if (!grp) continue;
+          const ayahHtml = (grp.ayat || []).map(a => {
+            const isCur = `${a.surah_no}:${a.ayat_no}` === refKey;
+            const badgeCls = `badge-${a.label || 'A'}`;
+            return `
+              <button type="button" data-twin-sno="${a.surah_no}" data-twin-ano="${a.ayat_no}" class="w-full text-left px-3 py-2 rounded-xl border ${isCur ? 'border-emerald-400 bg-emerald-50/70 dark:bg-emerald-900/25' : 'border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800/70'} hover:border-pine-500 transition flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="w-5 h-5 rounded-full ${badgeCls} text-[10px] font-bold flex items-center justify-center shrink-0">${escapeHtml(a.label || '•')}</span>
+                  <span class="text-xs font-semibold truncate">${escapeHtml(a.surah)} ${a.surah_no}:${a.ayat_no}</span>
+                </div>
+                <span class="text-[10px] font-bold text-pine-700 dark:text-emerald-300 shrink-0">${isCur ? 'Sedang dibaca' : 'Buka hal →'}</span>
+              </button>
+            `;
+          }).join('');
+          blocks.push(`
+            <div class="space-y-2 pb-2 border-b border-stone-100 dark:border-stone-800 last:border-b-0">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-lg bg-pine-50 dark:bg-pine-900/50 text-pine-800 dark:text-emerald-300 text-[11px] font-bold">${escapeHtml(grp.id)}</span>
+                <p class="text-xs font-bold text-stone-800 dark:text-stone-100 leading-snug">${escapeHtml(grp.judul || '')}</p>
+              </div>
+              ${grp.kunci_ingatan ? `<div class="rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200/80 dark:border-amber-800/60 px-3 py-2 text-xs text-amber-900 dark:text-amber-100 leading-relaxed"><span class="font-bold">Kunci ingatan:</span> ${escapeHtml(grp.kunci_ingatan)}</div>` : ''}
+              <div class="space-y-1.5">${ayahHtml}</div>
+              <button type="button" data-open-map-juz="${jNum}" data-open-map-gid="${escapeHtml(grp.id)}" class="w-full py-2 rounded-xl border border-pine-200 dark:border-emerald-800 text-xs font-bold text-pine-700 dark:text-emerald-300 hover:bg-pine-50 dark:hover:bg-pine-900/40 transition">
+                Lihat di Peta Juz ${jNum}
+              </button>
+            </div>
+          `);
+        }
+        body.innerHTML = blocks.join('') || '<p class="text-xs text-stone-500 text-center py-4">Data kelompok tidak ditemukan.</p>';
+
+        body.querySelectorAll('[data-twin-sno]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const sno = Number(btn.dataset.twinSno);
+            const ano = Number(btn.dataset.twinAno);
+            closeTwinSheet();
+            let obj = getAyatObj(sno, ano);
+            if (!obj || !obj.p) {
+              try {
+                await fetchSurahWithRetry(sno);
+                obj = getAyatObj(sno, ano);
+              } catch (_) {}
+            }
+            if (obj && obj.p) {
+              openMushafPage(obj.p, `${sno}:${ano}`);
+            } else {
+              showNotice('Halaman ayat belum bisa dimuat.');
+            }
+          });
+        });
+
+        body.querySelectorAll('[data-open-map-juz]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const jNum = Number(btn.dataset.openMapJuz);
+            const gid = btn.dataset.openMapGid;
+            closeTwinSheet();
+            closeMushafModal();
+            hideWelcome();
+            await loadJuz(jNum);
+            state.openGroups[`${jNum}:${gid}`] = true;
+            render();
+            setTimeout(() => {
+              const card = document.querySelector(`[data-gid="${gid}"]`);
+              if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 120);
+          });
+        });
+      } catch (err) {
+        body.innerHTML = '<p class="text-xs text-rose-600 text-center py-6">Gagal memuat detail ayat mirip.</p>';
+      }
+    }
+
+    // === Alarm-Style Dual-Column Juz / Halaman Wheel Picker ===
+    let wheelSelectedJuz = 1;
+    let wheelSelectedIdx = 0; // 0-based index inside that juz's totalPages
+    let wheelJuzScrollTimer = null;
+    let wheelPageScrollTimer = null;
+
+    function getJuzPageLabels(juzNum) {
+      const cfg = JUZ_CONFIG[String(juzNum)] || { totalPages: 20, offset: -1 };
+      if (Array.isArray(cfg.labels)) return cfg.labels;
+      const out = [];
+      for (let i = 1; i <= cfg.totalPages; i++) out.push(i);
+      return out;
+    }
+
+    function getMushafPageFromWheel(juzNum, idx) {
+      const start = JUZ_START_PAGE[juzNum] || 1;
+      const cfg = JUZ_CONFIG[String(juzNum)] || { totalPages: 20 };
+      const clamped = Math.max(0, Math.min(cfg.totalPages - 1, idx));
+      return Math.min(604, start + clamped);
+    }
+
+    function updateWheelPreview() {
+      const labels = getJuzPageLabels(wheelSelectedJuz);
+      const lbl = labels[Math.min(wheelSelectedIdx, labels.length - 1)];
+      const mPage = getMushafPageFromWheel(wheelSelectedJuz, wheelSelectedIdx);
+      document.getElementById('wheelPreviewLabel').textContent = `${wheelSelectedJuz}/${lbl} · Hal. ${mPage} dari 604`;
+    }
+
+    function markActiveWheelItem(colEl, activeIdx) {
+      const items = colEl.querySelectorAll('.wheel-item');
+      items.forEach((it, i) => it.classList.toggle('active', i === activeIdx));
+    }
+
+    function populateWheelPageCol(juzNum, targetIdx) {
+      const col = document.getElementById('wheelPageCol');
+      const labels = getJuzPageLabels(juzNum);
+      col.innerHTML = labels.map((lbl, idx) => `<div class="wheel-item" data-idx="${idx}">${lbl}</div>`).join('');
+      wheelSelectedIdx = Math.max(0, Math.min(labels.length - 1, targetIdx));
+      col.scrollTop = wheelSelectedIdx * 44;
+      markActiveWheelItem(col, wheelSelectedIdx);
+      col.querySelectorAll('.wheel-item').forEach(it => {
+        it.addEventListener('click', () => {
+          const i = Number(it.dataset.idx);
+          wheelSelectedIdx = i;
+          col.scrollTo({ top: i * 44, behavior: 'smooth' });
+          markActiveWheelItem(col, i);
+          updateWheelPreview();
+        });
+      });
+      updateWheelPreview();
+    }
+
+    function renderWheelQuickBar() {
+      const wrap = document.getElementById('wheelQuickWrap');
+      const pills = [];
+      const last = getLastMushaf();
+      if (last) {
+        pills.push(`<button type="button" data-wq-page="${last.page}" class="shrink-0 px-2.5 py-1 rounded-full bg-pine-50 dark:bg-pine-900/40 border border-pine-200 dark:border-emerald-800 text-[11px] font-bold text-pine-800 dark:text-emerald-300">Terakhir: ${escapeHtml(last.label)}</button>`);
+      }
+      for (const b of getBookmarks().slice(0, 6)) {
+        pills.push(`<button type="button" data-wq-page="${b.page}" class="shrink-0 px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-900/30 border border-amber-300/80 dark:border-amber-700 text-[11px] font-bold text-amber-800 dark:text-amber-200">🔖 ${escapeHtml(b.label)}</button>`);
+      }
+      if (pills.length === 0) {
+        wrap.classList.add('hidden');
+        return;
+      }
+      wrap.classList.remove('hidden');
+      wrap.innerHTML = pills.join('');
+      wrap.querySelectorAll('[data-wq-page]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = Number(btn.dataset.wqPage);
+          closeWheelSheet();
+          hideWelcome();
+          openMushafPage(p, null);
+        });
+      });
+    }
+
+    function openWheelSheet(initialMushafPage = null) {
+      const last = getLastMushaf();
+      const basePage = initialMushafPage || currentMushafPage || (last ? last.page : 1);
+      const s = formatSantriPage(basePage);
+      wheelSelectedJuz = s ? s.juz : 1;
+      const start = JUZ_START_PAGE[wheelSelectedJuz] || 1;
+      const initialIdx = Math.max(0, basePage - start);
+
+      const juzCol = document.getElementById('wheelJuzCol');
+      if (!juzCol.dataset.built) {
+        let html = '';
+        for (let j = 1; j <= 30; j++) html += `<div class="wheel-item" data-juz="${j}">${j}</div>`;
+        juzCol.innerHTML = html;
+        juzCol.dataset.built = '1';
+        juzCol.querySelectorAll('.wheel-item').forEach(it => {
+          it.addEventListener('click', () => {
+            const j = Number(it.dataset.juz);
+            wheelSelectedJuz = j;
+            juzCol.scrollTo({ top: (j - 1) * 44, behavior: 'smooth' });
+            markActiveWheelItem(juzCol, j - 1);
+            populateWheelPageCol(j, 0);
+          });
+        });
+        juzCol.addEventListener('scroll', () => {
+          clearTimeout(wheelJuzScrollTimer);
+          wheelJuzScrollTimer = setTimeout(() => {
+            const idx = Math.max(0, Math.min(29, Math.round(juzCol.scrollTop / 44)));
+            const j = idx + 1;
+            markActiveWheelItem(juzCol, idx);
+            if (j !== wheelSelectedJuz) {
+              wheelSelectedJuz = j;
+              populateWheelPageCol(j, Math.min(wheelSelectedIdx, getJuzPageLabels(j).length - 1));
+            }
+          }, 60);
+        });
+        document.getElementById('wheelPageCol').addEventListener('scroll', () => {
+          clearTimeout(wheelPageScrollTimer);
+          wheelPageScrollTimer = setTimeout(() => {
+            const col = document.getElementById('wheelPageCol');
+            const maxIdx = getJuzPageLabels(wheelSelectedJuz).length - 1;
+            const idx = Math.max(0, Math.min(maxIdx, Math.round(col.scrollTop / 44)));
+            wheelSelectedIdx = idx;
+            markActiveWheelItem(col, idx);
+            updateWheelPreview();
+          }, 50);
+        });
+      }
+
+      renderWheelQuickBar();
+      document.getElementById('juzPageWheelBackdrop').classList.remove('hidden');
+      document.getElementById('juzPageWheelSheet').classList.remove('hidden');
+      juzCol.scrollTop = (wheelSelectedJuz - 1) * 44;
+      markActiveWheelItem(juzCol, wheelSelectedJuz - 1);
+      populateWheelPageCol(wheelSelectedJuz, initialIdx);
+    }
+
+    function closeWheelSheet() {
+      document.getElementById('juzPageWheelBackdrop').classList.add('hidden');
+      document.getElementById('juzPageWheelSheet').classList.add('hidden');
+    }
+
+    document.getElementById('btnCloseWheel').addEventListener('click', closeWheelSheet);
+    document.getElementById('juzPageWheelBackdrop').addEventListener('click', closeWheelSheet);
+    document.getElementById('btnConfirmWheel').addEventListener('click', () => {
+      const targetPage = getMushafPageFromWheel(wheelSelectedJuz, wheelSelectedIdx);
+      closeWheelSheet();
+      hideWelcome();
+      openMushafPage(targetPage, null);
+    });
+    document.getElementById('btnOpenWheelFromMushaf').addEventListener('click', () => openWheelSheet(currentMushafPage));
+    document.getElementById('btnCloseTwinSheet').addEventListener('click', closeTwinSheet);
+    document.getElementById('twinBackdrop').addEventListener('click', closeTwinSheet);
+    document.getElementById('btnMushafBookmark').addEventListener('click', toggleBookmarkCurrentPage);
+    document.getElementById('btnMushafToMap').addEventListener('click', () => {
+      const s = formatSantriPage(currentMushafPage);
+      closeMushafModal();
+      hideWelcome();
+      if (s && s.juz !== state.juz) loadJuz(s.juz);
+    });
+    document.getElementById('btnMushafMenu').addEventListener('click', () => {
+      closeMushafModal();
+      showWelcome();
+    });
+    document.getElementById('btnStartRead').addEventListener('click', () => {
+      const last = getLastMushaf();
+      hideWelcome();
+      openMushafPage(last ? last.page : 1, null);
+    });
+    document.getElementById('btnStartMap').addEventListener('click', () => {
+      hideWelcome();
+    });
+    document.getElementById('btnWelcomeJumpWheel').addEventListener('click', () => {
+      openWheelSheet();
+    });
+    const btnHeaderOpenMushaf = document.getElementById('btnHeaderOpenMushaf');
+    if (btnHeaderOpenMushaf) {
+      btnHeaderOpenMushaf.addEventListener('click', () => {
+        const last = getLastMushaf();
+        openMushafPage(last ? last.page : 1, null);
+      });
+    }
+    const btnToggleMarks = document.getElementById('btnToggleMarks');
+    if (btnToggleMarks) {
+      btnToggleMarks.addEventListener('click', () => {
+        showTwinMarks = !showTwinMarks;
+        try { localStorage.setItem(profileKey(KEY_SHOW_MARKS), showTwinMarks ? '1' : '0'); } catch (_) {}
+        updateMarksToggleUi();
+        if (currentMushafPage && mushafMem[currentMushafPage]) {
+          renderMushaf15(currentMushafPage, mushafMem[currentMushafPage]);
+        }
+      });
+    }
+    const btnSidebarHome = document.getElementById('btnSidebarHome');
+    if (btnSidebarHome) {
+      btnSidebarHome.addEventListener('click', () => {
+        closeAllOverlays();
+        showWelcome();
+      });
+    }
+
+
+    // === Profile UI & Switcher ===
+    function updateProfileUi() {
+      const p = getActiveProfile();
+      const ini = getProfileInitial(p.name);
+      const greetingEl = document.getElementById('welcomeGreeting');
+      const wAvatar = document.getElementById('welcomeProfileAvatar');
+      const wName = document.getElementById('welcomeProfileName');
+      const sAvatar = document.getElementById('sidebarProfileAvatar');
+      const sName = document.getElementById('sidebarProfileName');
+      if (greetingEl) greetingEl.textContent = `Assalamu'alaikum, ${p.name}!`;
+      if (wAvatar) { wAvatar.textContent = ini; wAvatar.style.backgroundColor = p.color || PROFILE_COLORS[0]; }
+      if (wName) wName.textContent = p.name;
+      if (sAvatar) { sAvatar.textContent = ini; sAvatar.style.backgroundColor = p.color || PROFILE_COLORS[0]; }
+      if (sName) sName.textContent = p.name;
+    }
+
+    function switchProfile(pid) {
+      const profiles = getProfiles();
+      if (!profiles.some(p => p.id === pid)) return;
+      try { localStorage.setItem(KEY_ACTIVE_PROFILE, pid); } catch (_) {}
+      loadShowMarks();
+      updateProfileUi();
+      updateMarksToggleUi();
+      updateBookmarkUi();
+      updateWelcomeMeta();
+      renderSidebarBookmarks();
+      if (currentMushafPage && mushafMem[currentMushafPage] && !document.getElementById('mushafModal').classList.contains('hidden')) {
+        renderMushaf15(currentMushafPage, mushafMem[currentMushafPage]);
+      }
+      closeProfileSheet();
+    }
+
+    function renderProfileSheet() {
+      const listEl = document.getElementById('profileList');
+      if (!listEl) return;
+      const profiles = getProfiles();
+      const activeId = getActiveProfile().id;
+      listEl.innerHTML = profiles.map(p => {
+        const isAct = p.id === activeId;
+        const last = getLastMushaf(p.id);
+        const bmCount = getBookmarks(p.id).length;
+        const sub = last ? `Terakhir: ${last.label} · ${bmCount} bookmark` : `Belum mulai membaca · ${bmCount} bookmark`;
+        const canDel = profiles.length > 1;
+        return `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-2xl border ${isAct ? 'border-pine-600 bg-pine-50/70 dark:bg-pine-900/35 dark:border-emerald-500' : 'border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800/70'}">
+            <button type="button" data-pick-profile="${escapeHtml(p.id)}" class="flex-1 flex items-center gap-3 text-left min-w-0">
+              <span class="w-9 h-9 rounded-full text-white text-sm font-bold flex items-center justify-center shrink-0" style="background-color:${escapeHtml(p.color || PROFILE_COLORS[0])}">${escapeHtml(getProfileInitial(p.name))}</span>
+              <div class="min-w-0">
+                <p class="text-sm font-bold text-stone-900 dark:text-stone-50 truncate">${escapeHtml(p.name)}${isAct ? ' <span class="text-[10px] font-bold text-pine-700 dark:text-emerald-300">· Aktif</span>' : ''}</p>
+                <p class="text-[11px] text-stone-500 dark:text-stone-400 truncate">${escapeHtml(sub)}</p>
+              </div>
+            </button>
+            ${canDel ? `<button type="button" data-del-profile="${escapeHtml(p.id)}" aria-label="Hapus profil" title="Hapus profil" class="w-8 h-8 rounded-full hover:bg-rose-100 dark:hover:bg-rose-900/40 text-stone-400 hover:text-rose-600 flex items-center justify-center shrink-0">×</button>` : ''}
+          </div>
+        `;
+      }).join('');
+      listEl.querySelectorAll('[data-pick-profile]').forEach(btn => {
+        btn.addEventListener('click', () => switchProfile(btn.dataset.pickProfile));
+      });
+      listEl.querySelectorAll('[data-del-profile]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const delId = btn.dataset.delProfile;
+          const all = getProfiles();
+          if (all.length <= 1) return;
+          const next = all.filter(x => x.id !== delId);
+          saveProfiles(next);
+          try {
+            localStorage.removeItem(profileKey(KEY_LAST_MUSHAF, delId));
+            localStorage.removeItem(profileKey(KEY_BOOKMARKS, delId));
+            localStorage.removeItem(profileKey(KEY_SHOW_MARKS, delId));
+          } catch (_) {}
+          if (getActiveProfile().id === delId) {
+            try { localStorage.setItem(KEY_ACTIVE_PROFILE, next[0].id); } catch (_) {}
+            loadShowMarks();
+            updateProfileUi();
+            updateMarksToggleUi();
+            updateBookmarkUi();
+            updateWelcomeMeta();
+            renderSidebarBookmarks();
+          }
+          renderProfileSheet();
+        });
+      });
+    }
+
+    function openProfileSheet() {
+      renderProfileSheet();
+      document.getElementById('profileBackdrop').classList.remove('hidden');
+      document.getElementById('profileSheet').classList.remove('hidden');
+    }
+
+    function closeProfileSheet() {
+      document.getElementById('profileBackdrop').classList.add('hidden');
+      document.getElementById('profileSheet').classList.add('hidden');
+    }
+
+    document.getElementById('btnOpenProfileSheet').addEventListener('click', openProfileSheet);
+    document.getElementById('btnCloseProfileSheet').addEventListener('click', closeProfileSheet);
+    document.getElementById('profileBackdrop').addEventListener('click', closeProfileSheet);
+    const btnSidebarSwitchProfile = document.getElementById('btnSidebarSwitchProfile');
+    if (btnSidebarSwitchProfile) {
+      btnSidebarSwitchProfile.addEventListener('click', openProfileSheet);
+    }
+    document.getElementById('formAddProfile').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('inputNewProfileName');
+      const name = (input.value || '').trim();
+      if (!name) return;
+      const profiles = getProfiles();
+      const id = 'p_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+      const color = PROFILE_COLORS[profiles.length % PROFILE_COLORS.length];
+      profiles.push({ id, name, color, createdAt: Date.now() });
+      saveProfiles(profiles);
+      input.value = '';
+      switchProfile(id);
+    });
+
     initFromStorage();
+    updateProfileUi();
+    updateMarksToggleUi();
+    renderSidebarBookmarks();
+    updateWelcomeMeta();
     loadJuz(state.juz);
+    showWelcome();
 
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});

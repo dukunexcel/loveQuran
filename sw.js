@@ -1,4 +1,4 @@
-const CACHE_NAME = 'peta-ayat-mirip-v5';
+const CACHE_NAME = 'peta-ayat-mirip-v7';
 const CORE_ASSETS = [
   './',
   './index.html',
