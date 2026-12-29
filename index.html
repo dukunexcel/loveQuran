@@ -617,6 +617,17 @@
       <div id="mushafContent" class="max-w-xl mx-auto"></div>
     </div>
 
+    <!-- Return Anchor Pill (shown only while peeking at a twin ayah) -->
+    <div id="returnAnchorBar" class="hidden shrink-0 px-3.5 py-1.5 bg-amber-50/95 dark:bg-amber-950/60 border-t border-amber-300/70 dark:border-amber-700/70 backdrop-blur">
+      <div class="max-w-xl mx-auto flex items-center justify-between gap-2">
+        <button id="btnReturnAnchor" type="button" class="flex-1 text-left flex items-center gap-1.5 text-xs font-bold text-amber-900 dark:text-amber-200 active:scale-[0.99] transition truncate">
+          <span aria-hidden="true">↩</span>
+          <span id="returnAnchorLabel" class="truncate">Kembali ke 8/7</span>
+        </button>
+        <button id="btnDismissAnchor" type="button" aria-label="Tetap di halaman ini" title="Tetap di halaman ini" class="w-6 h-6 rounded-full hover:bg-amber-200/70 dark:hover:bg-amber-800/60 text-amber-800 dark:text-amber-300 text-xs font-bold flex items-center justify-center shrink-0">×</button>
+      </div>
+    </div>
+
     <!-- Bottom Page Turn Bar -->
     <div class="shrink-0 px-3.5 py-1.5 border-t border-stone-300/60 dark:border-stone-700/70 bg-[#efe9dc]/90 dark:bg-[#1a2220]/90 backdrop-blur dock-safe">
       <div class="max-w-xl mx-auto flex items-center justify-between gap-2">
@@ -1755,7 +1766,7 @@
       currentMushafPage = pageNum;
       currentMushafTarget = targetRef;
       closeAllOverlays();
-      saveLastMushaf(pageNum);
+      if (!returnAnchor) saveLastMushaf(pageNum);
       updateBookmarkUi();
       const modal = document.getElementById('mushafModal');
       modal.classList.remove('hidden');
@@ -1780,6 +1791,7 @@
       document.getElementById('mushafModal').classList.add('hidden');
       document.body.style.overflow = '';
       if (typeof releaseWakeLock === 'function') releaseWakeLock();
+      if (typeof clearReturnAnchor === 'function') clearReturnAnchor(false);
     }
 
     document.getElementById('btnCloseMushaf').addEventListener('click', () => {
@@ -2106,6 +2118,15 @@
               } catch (_) {}
             }
             if (obj && obj.p) {
+              if (!returnAnchor && currentMushafPage && obj.p !== currentMushafPage) {
+                const originSantri = formatSantriPage(currentMushafPage);
+                returnAnchor = {
+                  page: currentMushafPage,
+                  ref: refKey,
+                  label: originSantri ? originSantri.label : `Hal. ${currentMushafPage}`
+                };
+                updateReturnAnchorUi();
+              }
               openMushafPage(obj.p, `${sno}:${ano}`);
             } else {
               showNotice('Halaman ayat belum bisa dimuat.');
@@ -2795,7 +2816,8 @@
         }
         wakeLockEnabled = !wakeLockEnabled;
         try { localStorage.setItem(KEY_WAKE_LOCK, wakeLockEnabled ? '1' : '0'); } catch (_) {}
-        updateWakeUi();
+    
+    updateWakeUi();
         if (wakeLockEnabled) {
           await requestWakeLock();
           showNotice('Mode layar tetap menyala: ON');
@@ -2840,6 +2862,48 @@
         }
       }, { passive: true });
     }
+
+    // === 1-Slot Return Anchor (Penanda Asal saat mengintip ayat kembar) ===
+    let returnAnchor = null; // { page, ref, label }
+
+    function updateReturnAnchorUi() {
+      const bar = document.getElementById('returnAnchorBar');
+      const lbl = document.getElementById('returnAnchorLabel');
+      if (!bar || !lbl) return;
+      if (!returnAnchor) {
+        bar.classList.add('hidden');
+        return;
+      }
+      lbl.textContent = `Kembali ke ${returnAnchor.label} (${returnAnchor.ref})`;
+      bar.classList.remove('hidden');
+    }
+
+    function clearReturnAnchor(saveCurrentAsLast = false) {
+      returnAnchor = null;
+      updateReturnAnchorUi();
+      if (saveCurrentAsLast && currentMushafPage) {
+        saveLastMushaf(currentMushafPage);
+      }
+    }
+
+    const btnReturnAnchor = document.getElementById('btnReturnAnchor');
+    if (btnReturnAnchor) {
+      btnReturnAnchor.addEventListener('click', () => {
+        if (!returnAnchor) return;
+        const target = { ...returnAnchor };
+        returnAnchor = null;
+        updateReturnAnchorUi();
+        openMushafPage(target.page, target.ref);
+      });
+    }
+
+    const btnDismissAnchor = document.getElementById('btnDismissAnchor');
+    if (btnDismissAnchor) {
+      btnDismissAnchor.addEventListener('click', () => {
+        clearReturnAnchor(true);
+      });
+    }
+
     updateWakeUi();
 
   </script>
