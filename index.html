@@ -379,7 +379,7 @@
         <button id="btnStartRead" type="button" class="w-full text-left p-4 rounded-2xl bg-pine-700 hover:bg-pine-800 active:scale-[0.99] text-white shadow-md transition flex items-center justify-between gap-3">
           <div class="min-w-0 space-y-0.5">
             <p class="text-base font-bold leading-snug">Baca Mushaf</p>
-            <p class="text-xs text-emerald-100/90 truncate">15 baris · pilih juz langsung baca</p>
+            <p class="text-xs text-emerald-100/90 truncate">15 baris · pilih halaman &amp; bookmark</p>
           </div>
           <span class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
@@ -599,6 +599,9 @@
         </div>
       </div>
       <div class="flex items-center gap-1 shrink-0">
+        <button id="btnMushafWakeLock" type="button" aria-label="Mode layar tetap menyala" title="Layar tetap menyala (Wake Lock)" class="w-8 h-8 rounded-lg border border-stone-300/80 dark:border-stone-600 bg-white/75 dark:bg-stone-800 text-stone-600 dark:text-stone-300 flex items-center justify-center transition">
+          <svg id="mushafWakeIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
         <button id="btnMushafBookmark" type="button" aria-label="Simpan bookmark halaman" title="Bookmark halaman ini" class="w-8 h-8 rounded-lg border border-stone-300/80 dark:border-stone-600 bg-white/75 dark:bg-stone-800 text-stone-600 dark:text-stone-300 flex items-center justify-center transition">
           <svg id="mushafBookmarkIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
         </button>
@@ -641,7 +644,10 @@
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
       </button>
       <div class="text-center min-w-0">
-        <p id="calJuzTitle" class="text-base font-extrabold tracking-tight text-stone-900 dark:text-stone-50">Juz 8</p>
+        <button id="btnToggleCalJuzMode" type="button" title="Ketuk untuk lompat ke Juz 1–30" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-xl hover:bg-stone-200/70 dark:hover:bg-stone-800 transition">
+          <span id="calJuzTitle" class="text-base font-extrabold tracking-tight text-stone-900 dark:text-stone-50">Juz 8</span>
+          <svg id="calJuzChevron" class="w-3.5 h-3.5 text-pine-700 dark:text-emerald-400 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
         <p id="wheelPreviewLabel" class="text-[11px] font-semibold text-pine-700 dark:text-emerald-400">8/7 · Hal. 148 dari 604</p>
       </div>
       <div class="flex items-center gap-1">
@@ -1773,9 +1779,15 @@
     function closeMushafModal() {
       document.getElementById('mushafModal').classList.add('hidden');
       document.body.style.overflow = '';
+      if (typeof releaseWakeLock === 'function') releaseWakeLock();
     }
 
-    document.getElementById('btnCloseMushaf').addEventListener('click', closeMushafModal);
+    document.getElementById('btnCloseMushaf').addEventListener('click', () => {
+      closeMushafModal();
+      if (mushafReturnTarget === 'welcome') {
+        showWelcome();
+      }
+    });
     document.getElementById('btnMushafPrevPage').addEventListener('click', () => {
       if (currentMushafPage > 1) openMushafPage(currentMushafPage - 1, null);
     });
@@ -2213,8 +2225,49 @@
       });
     }
 
+    let calPickerMode = 'pages'; // 'pages' | 'juz'
+
+    function updateCalModeUi() {
+      const chev = document.getElementById('calJuzChevron');
+      const prevBtn = document.getElementById('btnCalPrevJuz');
+      const nextBtn = document.getElementById('btnCalNextJuz');
+      const confirmBtn = document.getElementById('btnConfirmWheel');
+      const isJuz = calPickerMode === 'juz';
+      if (chev) chev.style.transform = isJuz ? 'rotate(180deg)' : 'rotate(0deg)';
+      if (prevBtn) prevBtn.style.visibility = isJuz ? 'hidden' : 'visible';
+      if (nextBtn) nextBtn.style.visibility = isJuz ? 'hidden' : 'visible';
+      if (confirmBtn) confirmBtn.parentElement.classList.toggle('hidden', isJuz);
+    }
+
     function renderCalGrid() {
       const grid = document.getElementById('calPageGrid');
+      updateCalModeUi();
+      if (calPickerMode === 'juz') {
+        const titleEl = document.getElementById('calJuzTitle');
+        const prevEl = document.getElementById('wheelPreviewLabel');
+        if (titleEl) titleEl.textContent = 'Pilih Juz';
+        if (prevEl) prevEl.textContent = 'Lompat cepat ke Juz 1–30';
+        let jhtml = '';
+        for (let j = 1; j <= 30; j++) {
+          const isCur = j === wheelSelectedJuz;
+          jhtml += `
+            <button type="button" data-cal-pick-juz="${j}" class="h-12 rounded-xl border transition flex items-center justify-center active:scale-95 ${isCur ? 'bg-pine-700 border-pine-700 text-white font-extrabold shadow-sm' : 'bg-white dark:bg-stone-800/80 border-stone-200/90 dark:border-stone-700 text-stone-800 dark:text-stone-100 font-bold hover:border-pine-500'}">
+              <span class="text-sm tabular-nums">${j}</span>
+            </button>
+          `;
+        }
+        grid.innerHTML = jhtml;
+        grid.querySelectorAll('[data-cal-pick-juz]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            wheelSelectedJuz = Number(btn.dataset.calPickJuz);
+            wheelSelectedIdx = 0;
+            calPickerMode = 'pages';
+            renderCalGrid();
+          });
+        });
+        return;
+      }
+
       const labels = getJuzPageLabels(wheelSelectedJuz);
       const start = JUZ_START_PAGE[wheelSelectedJuz] || 1;
       const bmSet = new Set(getBookmarks().map(b => b.page));
@@ -2249,6 +2302,7 @@
       wheelSelectedJuz = s ? s.juz : 1;
       const start = JUZ_START_PAGE[wheelSelectedJuz] || 1;
       wheelSelectedIdx = Math.max(0, Math.min(getJuzPageLabels(wheelSelectedJuz).length - 1, basePage - start));
+      calPickerMode = 'pages';
       renderCalQuickBar();
       renderCalGrid();
       document.getElementById('juzPageWheelBackdrop').classList.remove('hidden');
@@ -2395,7 +2449,7 @@
       showWelcome();
     });
     document.getElementById('btnStartRead').addEventListener('click', () => {
-      openMapHubSheet('read');
+      openWheelSheet();
     });
     document.getElementById('btnStartMap').addEventListener('click', () => {
       openMapHubSheet('map');
@@ -2554,6 +2608,112 @@
     loadJuz(state.juz);
     showWelcome();
 
+    // === Imaginary Navigation History (Android Back / popstate support) ===
+    let navDepth = 0;
+    let isHandlingPop = false;
+    let mushafReturnTarget = 'welcome'; // 'welcome' | 'map'
+
+    function pushNav(tag) {
+      if (isHandlingPop) return;
+      try {
+        history.pushState({ pwaLayer: tag, depth: ++navDepth }, '');
+      } catch (_) {}
+    }
+
+    function isShown(id) {
+      const el = document.getElementById(id);
+      return !!(el && !el.classList.contains('hidden'));
+    }
+
+    // Wrap openers so every layer pushes an imaginary history entry
+    const _origOpenWheel = openWheelSheet;
+    openWheelSheet = function(initialMushafPage = null) {
+      calPickerMode = 'pages';
+      if (!isShown('juzPageWheelSheet')) pushNav('cal');
+      _origOpenWheel(initialMushafPage);
+    };
+
+    const _origOpenMapHub = openMapHubSheet;
+    openMapHubSheet = function(mode = 'map') {
+      if (!isShown('mapHubSheet')) pushNav('mapHub');
+      _origOpenMapHub(mode);
+    };
+
+    const _origOpenProfile = openProfileSheet;
+    openProfileSheet = function() {
+      if (!isShown('profileSheet')) pushNav('profile');
+      _origOpenProfile();
+    };
+
+    const _origOpenTwin = openTwinSheet;
+    openTwinSheet = async function(refKey) {
+      if (!isShown('twinSheet')) pushNav('twin');
+      return _origOpenTwin(refKey);
+    };
+
+    const _origOpenMushaf = openMushafPage;
+    openMushafPage = async function(pageNum, targetRef = null) {
+      if (!isShown('mushafModal')) {
+        mushafReturnTarget = isShown('welcomeOverlay') ? 'welcome' : 'map';
+        pushNav('mushaf');
+      }
+      const res = await _origOpenMushaf(pageNum, targetRef);
+      if (typeof requestWakeLock === 'function') requestWakeLock();
+      return res;
+    };
+
+    const _origHideWelcome = hideWelcome;
+    hideWelcome = function() {
+      const wasOpen = isShown('welcomeOverlay');
+      _origHideWelcome();
+      if (wasOpen && !isShown('mushafModal')) {
+        pushNav('mapView');
+      }
+    };
+
+    window.addEventListener('popstate', () => {
+      isHandlingPop = true;
+      try {
+        if (isShown('profileSheet')) {
+          closeProfileSheet();
+        } else if (isShown('twinSheet')) {
+          closeTwinSheet();
+        } else if (isShown('juzPageWheelSheet')) {
+          closeWheelSheet();
+        } else if (isShown('mapHubSheet')) {
+          closeMapHubSheet();
+        } else if (isShown('mushafModal')) {
+          // Reading mode: ignore Back button so accidental edge swipe doesn't interrupt nderes.
+          // Exit reading mode via the [×] button at the top-right corner.
+          try { history.pushState({ pwaLayer: 'mushaf' }, ''); } catch (_) {}
+        } else if (state.sidebarOpen || state.gridOpen) {
+          closeAllOverlays();
+        } else if (!isShown('welcomeOverlay')) {
+          showWelcome();
+        } else {
+          // Already at home; re-anchor one imaginary entry so accidental Back doesn't exit PWA
+          try { history.pushState({ pwaLayer: 'home' }, ''); } catch (_) {}
+        }
+      } finally {
+        isHandlingPop = false;
+      }
+    });
+
+    // Anchor initial history entry so first Back stays inside the PWA
+    try {
+      history.replaceState({ pwaLayer: 'root' }, '');
+      history.pushState({ pwaLayer: 'home' }, '');
+    } catch (_) {}
+
+    const btnToggleCalJuzMode = document.getElementById('btnToggleCalJuzMode');
+    if (btnToggleCalJuzMode) {
+      btnToggleCalJuzMode.addEventListener('click', () => {
+        calPickerMode = calPickerMode === 'pages' ? 'juz' : 'pages';
+        renderCalGrid();
+      });
+    }
+
+
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
@@ -2579,6 +2739,107 @@
     });
     const isStandaloneMode = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
     const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+
+
+    // === Screen Wake Lock (Keep Screen On While Reading) ===
+    const KEY_WAKE_LOCK = 'peta_ayat_wakelock_v1';
+    let wakeLockEnabled = false;
+    let wakeLockSentinel = null;
+    try {
+      wakeLockEnabled = localStorage.getItem(KEY_WAKE_LOCK) === '1';
+    } catch (_) {}
+
+    function updateWakeUi() {
+      const btn = document.getElementById('btnMushafWakeLock');
+      const icon = document.getElementById('mushafWakeIcon');
+      if (!btn || !icon) return;
+      if (wakeLockEnabled) {
+        btn.classList.add('bg-amber-100', 'border-amber-400', 'text-amber-700', 'dark:bg-amber-900/40', 'dark:border-amber-500', 'dark:text-amber-300');
+        btn.classList.remove('bg-white/75', 'dark:bg-stone-800', 'text-stone-600', 'dark:text-stone-300');
+        icon.setAttribute('fill', 'currentColor');
+      } else {
+        btn.classList.remove('bg-amber-100', 'border-amber-400', 'text-amber-700', 'dark:bg-amber-900/40', 'dark:border-amber-500', 'dark:text-amber-300');
+        btn.classList.add('bg-white/75', 'dark:bg-stone-800', 'text-stone-600', 'dark:text-stone-300');
+        icon.setAttribute('fill', 'none');
+      }
+    }
+
+    async function requestWakeLock() {
+      if (!('wakeLock' in navigator) || !wakeLockEnabled) return;
+      if (!isShown('mushafModal')) return;
+      try {
+        if (wakeLockSentinel) return;
+        wakeLockSentinel = await navigator.wakeLock.request('screen');
+        wakeLockSentinel.addEventListener('release', () => {
+          wakeLockSentinel = null;
+        });
+      } catch (_) {
+        wakeLockSentinel = null;
+      }
+    }
+
+    async function releaseWakeLock() {
+      if (wakeLockSentinel) {
+        try { await wakeLockSentinel.release(); } catch (_) {}
+        wakeLockSentinel = null;
+      }
+    }
+
+    const btnMushafWakeLock = document.getElementById('btnMushafWakeLock');
+    if (btnMushafWakeLock) {
+      btnMushafWakeLock.addEventListener('click', async () => {
+        if (!('wakeLock' in navigator)) {
+          showNotice('Browser ini belum mendukung mode layar tetap menyala.', true);
+          return;
+        }
+        wakeLockEnabled = !wakeLockEnabled;
+        try { localStorage.setItem(KEY_WAKE_LOCK, wakeLockEnabled ? '1' : '0'); } catch (_) {}
+        updateWakeUi();
+        if (wakeLockEnabled) {
+          await requestWakeLock();
+          showNotice('Mode layar tetap menyala: ON');
+        } else {
+          await releaseWakeLock();
+          showNotice('Mode layar tetap menyala: OFF');
+        }
+      });
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && wakeLockEnabled && isShown('mushafModal')) {
+        requestWakeLock();
+      }
+    });
+
+    // === RTL Swipe Gesture inside Mushaf Reader ===
+    let swipeStartX = 0;
+    let swipeStartY = 0;
+    let swipeActive = false;
+    const mushafScrollEl = document.getElementById('mushafContent');
+    if (mushafScrollEl && mushafScrollEl.parentElement) {
+      const area = mushafScrollEl.parentElement;
+      area.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) { swipeActive = false; return; }
+        swipeStartX = e.touches[0].clientX;
+        swipeStartY = e.touches[0].clientY;
+        swipeActive = true;
+      }, { passive: true });
+      area.addEventListener('touchend', (e) => {
+        if (!swipeActive || !e.changedTouches.length) return;
+        swipeActive = false;
+        if (!isShown('mushafModal') || isShown('twinSheet') || isShown('juzPageWheelSheet') || isShown('profileSheet')) return;
+        const dx = e.changedTouches[0].clientX - swipeStartX;
+        const dy = e.changedTouches[0].clientY - swipeStartY;
+        if (Math.abs(dx) < 58 || Math.abs(dx) < Math.abs(dy) * 1.35) return;
+        // RTL Mushaf page turn: swipe right (left->right) = next page; swipe left (right->left) = prev page
+        if (dx > 0) {
+          if (currentMushafPage < 604) openMushafPage(currentMushafPage + 1, null);
+        } else {
+          if (currentMushafPage > 1) openMushafPage(currentMushafPage - 1, null);
+        }
+      }, { passive: true });
+    }
+    updateWakeUi();
 
   </script>
 </body>
