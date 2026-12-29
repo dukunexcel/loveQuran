@@ -1976,8 +1976,8 @@
           `).join('');
           listEl.querySelectorAll('[data-bm-page]').forEach(el => {
             el.addEventListener('click', () => {
-              hideWelcome();
               openMushafPage(Number(el.dataset.bmPage), null);
+              hideWelcome();
             });
           });
         }
@@ -2005,8 +2005,8 @@
       el.querySelectorAll('[data-sbm-page]').forEach(btn => {
         btn.addEventListener('click', () => {
           closeAllOverlays();
-          hideWelcome();
           openMushafPage(Number(btn.dataset.sbmPage), null);
+          hideWelcome();
         });
       });
       el.querySelectorAll('[data-sbm-del]').forEach(btn => {
@@ -2219,8 +2219,8 @@
         btn.addEventListener('click', () => {
           const p = Number(btn.dataset.wqPage);
           closeWheelSheet();
-          hideWelcome();
           openMushafPage(p, null);
+          hideWelcome();
         });
       });
     }
@@ -2379,19 +2379,20 @@
         btn.addEventListener('click', () => {
           const p = Number(btn.dataset.mhPage);
           closeMapHubSheet();
-          hideWelcome();
           openMushafPage(p, null);
+          hideWelcome();
         });
       });
       sheet.querySelectorAll('[data-mh-juz]').forEach(btn => {
         btn.addEventListener('click', () => {
           const j = Number(btn.dataset.mhJuz);
           closeMapHubSheet();
-          hideWelcome();
           if (isRead) {
             const startPage = JUZ_START_PAGE[j] || 1;
             openMushafPage(startPage, null);
+            hideWelcome();
           } else {
+            hideWelcome();
             loadJuz(j);
           }
         });
@@ -2431,8 +2432,8 @@
     document.getElementById('btnConfirmWheel').addEventListener('click', () => {
       const targetPage = getMushafPageFromWheel(wheelSelectedJuz, wheelSelectedIdx);
       closeWheelSheet();
-      hideWelcome();
       openMushafPage(targetPage, null);
+      hideWelcome();
     });
     document.getElementById('btnOpenWheelFromMushaf').addEventListener('click', () => openWheelSheet(currentMushafPage));
     document.getElementById('btnCloseTwinSheet').addEventListener('click', closeTwinSheet);
