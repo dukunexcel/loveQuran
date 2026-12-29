@@ -397,6 +397,28 @@
         </button>
       </div>
 
+      <!-- PWA Install Banner (Android/Desktop prompt + iOS Safari manual hint) -->
+      <div id="homeInstallBanner" class="hidden rounded-2xl p-3.5 bg-amber-50 dark:bg-amber-950/35 border border-amber-200/90 dark:border-amber-800/60 shadow-xs space-y-2.5">
+        <div class="flex items-start gap-3">
+          <img src="./icons/icon-192.png" alt="Al-Furqon" class="w-10 h-10 rounded-xl shrink-0 shadow-xs bg-white/80" onerror="this.style.display='none'" />
+          <div class="min-w-0 flex-1 space-y-0.5">
+            <p id="homeInstallTitle" class="text-xs font-bold text-stone-900 dark:text-amber-100 leading-snug">Pasang Mushaf Al-Furqon</p>
+            <p id="homeInstallDesc" class="text-[11px] text-stone-600 dark:text-amber-200/80 leading-snug">Akses lebih cepat &amp; nyaman offline langsung dari layar utama HP.</p>
+          </div>
+          <button id="btnHomeInstallClose" type="button" aria-label="Tutup" class="p-1 -mr-1 -mt-1 rounded-lg text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+        <div id="homeInstallActions" class="flex items-center gap-2">
+          <button id="btnHomeInstallPwa" type="button" class="flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-pine-700 hover:bg-pine-800 active:scale-[0.98] text-white shadow-xs transition">
+            Install Sekarang
+          </button>
+          <button id="btnHomeInstallDismiss" type="button" class="py-2 px-3 rounded-xl text-xs font-semibold text-stone-600 dark:text-stone-300 bg-white/80 dark:bg-stone-800/80 hover:bg-white dark:hover:bg-stone-800 border border-stone-200 dark:border-stone-700 transition">
+            Nanti
+          </button>
+        </div>
+      </div>
+
       <div class="pt-3 border-t border-stone-300/60 dark:border-stone-800 text-center">
         <a href="https://dukunexcel.github.io/home/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-500 dark:text-stone-400 hover:text-pine-700 dark:hover:text-emerald-400 transition">
           <span>Lihat aplikasi saya lainnya</span>
@@ -2869,28 +2891,96 @@
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
+    const KEY_PWA_DISMISS_UNTIL = 'peta_ayat_pwa_dismiss_until_v1';
+    const PWA_DISMISS_MS = 3 * 24 * 60 * 60 * 1000; // 3 hari
     let deferredInstallPrompt = null;
     const btnInstall = document.getElementById('btnInstallPwa');
     const installHint = document.getElementById('installHint');
+    const homeInstallBanner = document.getElementById('homeInstallBanner');
+    const homeInstallTitle = document.getElementById('homeInstallTitle');
+    const homeInstallDesc = document.getElementById('homeInstallDesc');
+    const btnHomeInstallPwa = document.getElementById('btnHomeInstallPwa');
+    const btnHomeInstallDismiss = document.getElementById('btnHomeInstallDismiss');
+    const btnHomeInstallClose = document.getElementById('btnHomeInstallClose');
+
+    const isStandaloneMode = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    const isSafariIos = isIos && !/crios|fxios|edgios|opios/i.test(navigator.userAgent);
+
+    function isPwaBannerDismissed() {
+      try {
+        const until = Number(localStorage.getItem(KEY_PWA_DISMISS_UNTIL) || 0);
+        return Date.now() < until;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function dismissPwaBanner() {
+      try {
+        localStorage.setItem(KEY_PWA_DISMISS_UNTIL, String(Date.now() + PWA_DISMISS_MS));
+      } catch (_) {}
+      if (homeInstallBanner) homeInstallBanner.classList.add('hidden');
+    }
+
+    function showHomePwaBanner(mode) {
+      if (!homeInstallBanner || isStandaloneMode || isPwaBannerDismissed()) return;
+      if (mode === 'ios') {
+        homeInstallTitle.textContent = 'Pasang di Layar Utama (iPhone/iPad)';
+        homeInstallDesc.innerHTML = 'Ketuk ikon <strong>Bagikan (Share)</strong> di Safari, lalu pilih <strong>Tambahkan ke Layar Utama</strong>.';
+        btnHomeInstallPwa.classList.add('hidden');
+        btnHomeInstallDismiss.textContent = 'Mengerti';
+        btnHomeInstallDismiss.classList.add('flex-1');
+      } else {
+        homeInstallTitle.textContent = 'Pasang Mushaf Al-Furqon';
+        homeInstallDesc.textContent = 'Akses lebih cepat & lancar offline langsung dari layar utama HP.';
+        btnHomeInstallPwa.classList.remove('hidden');
+        btnHomeInstallDismiss.textContent = 'Nanti';
+        btnHomeInstallDismiss.classList.remove('flex-1');
+      }
+      homeInstallBanner.classList.remove('hidden');
+    }
+
+    async function triggerPwaInstall() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      const choice = await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      if (btnInstall) btnInstall.classList.add('hidden');
+      if (homeInstallBanner) homeInstallBanner.classList.add('hidden');
+      if (choice && choice.outcome !== 'accepted') {
+        dismissPwaBanner();
+      }
+    }
+
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredInstallPrompt = e;
-      btnInstall.classList.remove('hidden');
-      installHint.classList.add('hidden');
+      if (btnInstall) btnInstall.classList.remove('hidden');
+      if (installHint) installHint.classList.add('hidden');
+      showHomePwaBanner('native');
     });
-    btnInstall.addEventListener('click', async () => {
-      if (!deferredInstallPrompt) return;
-      deferredInstallPrompt.prompt();
-      await deferredInstallPrompt.userChoice;
-      deferredInstallPrompt = null;
-      btnInstall.classList.add('hidden');
-    });
+
+    if (btnInstall) btnInstall.addEventListener('click', triggerPwaInstall);
+    if (btnHomeInstallPwa) btnHomeInstallPwa.addEventListener('click', triggerPwaInstall);
+    if (btnHomeInstallDismiss) btnHomeInstallDismiss.addEventListener('click', dismissPwaBanner);
+    if (btnHomeInstallClose) btnHomeInstallClose.addEventListener('click', dismissPwaBanner);
+
     window.addEventListener('appinstalled', () => {
-      btnInstall.classList.add('hidden');
+      deferredInstallPrompt = null;
+      if (btnInstall) btnInstall.classList.add('hidden');
+      if (homeInstallBanner) homeInstallBanner.classList.add('hidden');
+      try { localStorage.removeItem(KEY_PWA_DISMISS_UNTIL); } catch (_) {}
       showNotice('Aplikasi berhasil di-install ke layar utama!');
     });
-    const isStandaloneMode = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-    const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+
+    if (!isStandaloneMode && isSafariIos) {
+      if (installHint) {
+        installHint.innerHTML = 'Di iPhone/iPad: ketuk tombol <strong>Bagikan (Share)</strong> di Safari → pilih <strong>Tambahkan ke Layar Utama</strong>.';
+        installHint.classList.remove('hidden');
+      }
+      showHomePwaBanner('ios');
+    }
 
 
     // === Screen Wake Lock (Keep Screen On While Reading) ===
