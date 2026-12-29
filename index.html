@@ -269,41 +269,70 @@
       cursor: pointer;
     }
 
-    /* Alarm-style dual-column wheel picker */
-    .wheel-wrap {
+    /* Modern 3D Drum Cylinder Wheel Picker */
+    .wheel-stage {
       position: relative;
-      height: 210px;
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr;
+      align-items: center;
+      height: 224px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.92) 50%, rgba(255,255,255,0.55) 100%);
+      border: 1px solid rgba(26, 76, 69, 0.10);
+      box-shadow: inset 0 12px 24px -16px rgba(0,0,0,0.08), inset 0 -12px 24px -16px rgba(0,0,0,0.08);
       overflow: hidden;
+      padding: 0 10px;
+    }
+    .dark .wheel-stage {
+      background: linear-gradient(180deg, rgba(28,35,33,0.6) 0%, rgba(34,44,41,0.95) 50%, rgba(28,35,33,0.6) 100%);
+      border-color: rgba(52, 211, 153, 0.14);
+      box-shadow: inset 0 12px 24px -16px rgba(0,0,0,0.45), inset 0 -12px 24px -16px rgba(0,0,0,0.45);
     }
     .wheel-band {
       position: absolute;
-      left: 0;
-      right: 0;
+      left: 10px;
+      right: 10px;
       top: 50%;
       transform: translateY(-50%);
-      height: 44px;
-      border-radius: 12px;
-      background: rgba(26, 76, 69, 0.08);
-      border: 1px solid rgba(26, 76, 69, 0.16);
+      height: 48px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(26,76,69,0.07) 0%, rgba(26,76,69,0.12) 100%);
+      box-shadow: inset 0 0 0 1px rgba(26,76,69,0.14), 0 6px 18px -10px rgba(26,76,69,0.25);
       pointer-events: none;
+      z-index: 1;
     }
     .dark .wheel-band {
-      background: rgba(52, 211, 153, 0.12);
-      border-color: rgba(52, 211, 153, 0.25);
+      background: linear-gradient(180deg, rgba(52,211,153,0.10) 0%, rgba(52,211,153,0.18) 100%);
+      box-shadow: inset 0 0 0 1px rgba(52,211,153,0.28), 0 6px 18px -10px rgba(0,0,0,0.5);
+    }
+    .wheel-divider {
+      height: 112px;
+      width: 1px;
+      background: linear-gradient(180deg, transparent 0%, rgba(26,76,69,0.18) 50%, transparent 100%);
+      z-index: 2;
+    }
+    .dark .wheel-divider {
+      background: linear-gradient(180deg, transparent 0%, rgba(52,211,153,0.22) 50%, transparent 100%);
+    }
+    .wheel-wrap {
+      position: relative;
+      height: 224px;
+      overflow: hidden;
+      z-index: 2;
     }
     .wheel-col {
-      height: 210px;
+      height: 224px;
       overflow-y: auto;
       scroll-snap-type: y mandatory;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
-      padding: 83px 0;
-      mask-image: linear-gradient(to bottom, transparent 0%, black 32%, black 68%, transparent 100%);
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 32%, black 68%, transparent 100%);
+      padding: 88px 0;
+      mask-image: linear-gradient(to bottom, transparent 0%, black 28%, black 72%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 28%, black 72%, transparent 100%);
     }
     .wheel-col::-webkit-scrollbar { display: none; }
     .wheel-item {
-      height: 44px;
+      height: 48px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -311,16 +340,18 @@
       font-variant-numeric: tabular-nums;
       cursor: pointer;
       user-select: none;
-      transition: transform 0.12s ease, opacity 0.12s ease, color 0.12s ease;
-      font-size: 1.35rem;
+      font-size: 1.5rem;
       font-weight: 500;
-      color: #a8a29e;
+      color: #78716c;
+      transform-origin: center center;
+      will-change: transform, opacity;
+      transition: color 0.14s ease, font-weight 0.14s ease;
     }
-    .dark .wheel-item { color: #78716c; }
+    .dark .wheel-item { color: #a8a29e; }
     .wheel-item.active {
-      font-size: 1.65rem;
-      font-weight: 700;
+      font-weight: 800;
       color: #143d37;
+      letter-spacing: -0.02em;
     }
     .dark .wheel-item.active { color: #ecfdf5; }
 
@@ -347,8 +378,8 @@
       <div class="space-y-3">
         <button id="btnStartRead" type="button" class="w-full text-left p-4 rounded-2xl bg-pine-700 hover:bg-pine-800 active:scale-[0.99] text-white shadow-md transition flex items-center justify-between gap-3">
           <div class="min-w-0 space-y-0.5">
-            <p class="text-base font-bold leading-snug">Baca Mushaf (15 Baris)</p>
-            <p id="welcomeLastReadSub" class="text-xs text-emerald-100/90 truncate">Mulai dari Juz 1 · Hal. 0 dari 20 (1/0)</p>
+            <p class="text-base font-bold leading-snug">Baca Mushaf</p>
+            <p class="text-xs text-emerald-100/90 truncate">15 baris · pilih juz langsung baca</p>
           </div>
           <span class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
@@ -358,23 +389,11 @@
         <button id="btnStartMap" type="button" class="w-full text-left p-4 rounded-2xl bg-white dark:bg-stone-900 hover:bg-stone-50 dark:hover:bg-stone-800 active:scale-[0.99] border border-stone-200 dark:border-stone-700 shadow-sm transition flex items-center justify-between gap-3">
           <div class="min-w-0 space-y-0.5">
             <p class="text-base font-bold text-stone-900 dark:text-stone-50 leading-snug">Peta Ayat Mirip</p>
-            <p class="text-xs text-stone-500 dark:text-stone-400 truncate">Cari 837 kelompok ayat kembar per Juz</p>
+            <p class="text-xs text-stone-500 dark:text-stone-400 truncate">Pilih juz · 837 kelompok ayat kembar</p>
           </div>
           <span class="w-10 h-10 rounded-xl bg-pine-50 dark:bg-pine-900/50 text-pine-700 dark:text-emerald-300 flex items-center justify-center shrink-0">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           </span>
-        </button>
-      </div>
-
-      <div id="welcomeBookmarksWrap" class="hidden pt-1 space-y-2">
-        <p class="text-[11px] font-semibold text-stone-500 dark:text-stone-400">Bookmark Tersimpan</p>
-        <div id="welcomeBookmarksList" class="flex flex-wrap gap-1.5"></div>
-      </div>
-
-      <div class="pt-2 flex items-center justify-center">
-        <button id="btnWelcomeJumpWheel" type="button" class="text-xs font-semibold text-pine-700 dark:text-emerald-400 hover:underline flex items-center gap-1.5">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-          Lompat langsung ke Juz / Halaman
         </button>
       </div>
     </div>
@@ -613,41 +632,53 @@
   </div>
 
 
-  <!-- Dual-Column Alarm-Style Juz/Halaman Wheel Picker -->
-  <div id="juzPageWheelBackdrop" class="hidden fixed inset-0 z-[80] bg-black/45 backdrop-blur-[1px]"></div>
-  <div id="juzPageWheelSheet" aria-label="Pilih Juz dan Halaman" class="hidden fixed inset-x-0 bottom-0 z-[81] bg-[#fcfaf5] dark:bg-stone-900 text-stone-900 dark:text-stone-100 rounded-t-3xl border-t border-stone-200 dark:border-stone-700 shadow-2xl dock-safe">
-    <div class="max-w-md mx-auto px-4 pt-3 pb-4 space-y-3">
-      <div class="flex items-center justify-between gap-2">
-        <button id="btnCloseWheel" type="button" aria-label="Tutup" class="w-9 h-9 rounded-full hover:bg-stone-200/70 dark:hover:bg-stone-800 flex items-center justify-center text-stone-600 dark:text-stone-300">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-        </button>
-        <div class="text-center min-w-0">
-          <p class="text-sm font-bold leading-tight">Lompat ke Halaman</p>
-          <p id="wheelPreviewLabel" class="text-[11px] font-semibold text-pine-700 dark:text-emerald-400">8/7 · Hal. 148 dari 604</p>
-        </div>
-        <button id="btnConfirmWheel" type="button" aria-label="Buka halaman" class="w-9 h-9 rounded-full bg-pine-700 hover:bg-pine-800 text-white flex items-center justify-center shadow-sm">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-        </button>
+  <!-- Calendar-Style Page Grid Sheet (inside Baca Mushaf) -->
+  <div id="juzPageWheelBackdrop" class="hidden fixed inset-0 z-[80] bg-black/45 backdrop-blur-[2px]"></div>
+  <div id="juzPageWheelSheet" aria-label="Pilih Halaman Kalender" class="hidden fixed inset-x-0 bottom-0 z-[81] bg-[#faf7f0] dark:bg-[#171d1b] text-stone-900 dark:text-stone-100 rounded-t-[28px] border-t border-stone-200/80 dark:border-stone-700/80 shadow-2xl max-h-[88vh] flex flex-col dock-safe">
+    <div class="mx-auto mt-2.5 w-10 h-1 rounded-full bg-stone-300/80 dark:bg-stone-700"></div>
+    <div class="shrink-0 max-w-md w-full mx-auto px-5 pt-2.5 pb-2.5 border-b border-stone-200/70 dark:border-stone-800 flex items-center justify-between gap-2">
+      <button id="btnCalPrevJuz" type="button" aria-label="Juz sebelumnya" class="w-9 h-9 rounded-xl hover:bg-stone-200/70 dark:hover:bg-stone-800 text-stone-700 dark:text-stone-200 flex items-center justify-center transition disabled:opacity-30">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="text-center min-w-0">
+        <p id="calJuzTitle" class="text-base font-extrabold tracking-tight text-stone-900 dark:text-stone-50">Juz 8</p>
+        <p id="wheelPreviewLabel" class="text-[11px] font-semibold text-pine-700 dark:text-emerald-400">8/7 · Hal. 148 dari 604</p>
       </div>
-
+      <div class="flex items-center gap-1">
+        <button id="btnCalNextJuz" type="button" aria-label="Juz berikutnya" class="w-9 h-9 rounded-xl hover:bg-stone-200/70 dark:hover:bg-stone-800 text-stone-700 dark:text-stone-200 flex items-center justify-center transition disabled:opacity-30">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+        <button id="btnCloseWheel" type="button" aria-label="Tutup" class="w-8 h-8 rounded-full bg-stone-200/70 dark:bg-stone-800 hover:bg-stone-300/70 dark:hover:bg-stone-700 flex items-center justify-center text-stone-600 dark:text-stone-300 transition">×</button>
+      </div>
+    </div>
+    <div class="flex-1 overflow-y-auto max-w-md w-full mx-auto px-5 py-3.5 space-y-3">
       <div id="wheelQuickWrap" class="hidden flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar"></div>
+      <div id="calPageGrid" class="grid grid-cols-5 gap-2"></div>
+    </div>
+    <div class="shrink-0 max-w-md w-full mx-auto px-5 pt-2 pb-4 border-t border-stone-200/60 dark:border-stone-800/80">
+      <button id="btnConfirmWheel" type="button" class="w-full h-11 rounded-2xl bg-pine-700 hover:bg-pine-800 active:scale-[0.99] text-white text-sm font-bold shadow-md transition flex items-center justify-center gap-2">
+        <span id="wheelConfirmText">Buka Halaman 8/7</span>
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
 
-      <div class="relative grid grid-cols-[1fr_auto_1fr] items-center gap-1 px-2">
-        <div class="wheel-band"></div>
-        <div class="space-y-1 text-center">
-          <p class="text-[10px] font-bold uppercase tracking-wider text-stone-400">Juz</p>
-          <div class="wheel-wrap">
-            <div id="wheelJuzCol" class="wheel-col"></div>
-          </div>
-        </div>
-        <div class="text-2xl font-bold text-stone-300 dark:text-stone-600 pt-4">/</div>
-        <div class="space-y-1 text-center">
-          <p class="text-[10px] font-bold uppercase tracking-wider text-stone-400">Halaman</p>
-          <div class="wheel-wrap">
-            <div id="wheelPageCol" class="wheel-col"></div>
-          </div>
-        </div>
+  <!-- Map Destination Juz Picker Sheet -->
+  <div id="mapHubBackdrop" class="hidden fixed inset-0 z-[80] bg-black/45 backdrop-blur-[2px]"></div>
+  <div id="mapHubSheet" aria-label="Pilih Juz Peta Ayat Mirip" class="hidden fixed inset-x-0 bottom-0 z-[81] bg-[#f7f4ec] dark:bg-[#171d1b] text-stone-900 dark:text-stone-100 rounded-t-[28px] border-t border-stone-200/80 dark:border-stone-700/80 shadow-2xl max-h-[82vh] flex flex-col dock-safe">
+    <div class="mx-auto mt-2.5 w-10 h-1 rounded-full bg-stone-300/80 dark:bg-stone-700"></div>
+    <div class="shrink-0 max-w-md w-full mx-auto px-5 pt-2.5 pb-2.5 flex items-center justify-between gap-2 border-b border-stone-200/70 dark:border-stone-800">
+      <div>
+        <p id="mapHubTitle" class="text-base font-bold leading-tight">Peta Ayat Mirip</p>
+        <p id="mapHubSubtitle" class="text-xs text-stone-500 dark:text-stone-400">Pilih juz yang ingin dibuka</p>
       </div>
+      <button id="btnCloseMapHub" type="button" aria-label="Tutup" class="w-8 h-8 rounded-full bg-stone-200/70 dark:bg-stone-800 flex items-center justify-center text-stone-600 dark:text-stone-300">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div class="flex-1 overflow-y-auto max-w-md w-full mx-auto px-5 py-3.5 space-y-3">
+      <div id="mapHubQuick" class="hidden"></div>
+      <div id="mapHubGrid" class="grid grid-cols-5 gap-2"></div>
     </div>
   </div>
 
@@ -1701,7 +1732,9 @@
 
       const mc = document.getElementById('mushafContent');
       mc.innerHTML = `<div class="mushaf-page-frame">${rowsHtml}</div>`;
-      mc.querySelectorAll('[data-twin-ref]').forEach(el => {
+      const twinNodes = mc.querySelectorAll('[data-twin-ref]');
+      if (twinNodes.length > 0) markPageHasTwinIfAny(pageNum, true);
+      twinNodes.forEach(el => {
         el.addEventListener('click', (ev) => {
           ev.stopPropagation();
           openTwinSheet(el.dataset.twinRef);
@@ -2089,11 +2122,38 @@
       }
     }
 
-    // === Alarm-Style Dual-Column Juz / Halaman Wheel Picker ===
+    // === Calendar-Style Page Grid Picker (inside Baca Mushaf) & Direct Juz Hub ===
     let wheelSelectedJuz = 1;
-    let wheelSelectedIdx = 0; // 0-based index inside that juz's totalPages
-    let wheelJuzScrollTimer = null;
-    let wheelPageScrollTimer = null;
+    let wheelSelectedIdx = 0; // 0-based index inside selected juz
+    let mapHubMode = 'map'; // 'read' | 'map'
+    const KEY_KNOWN_TWIN_PAGES = 'peta_ayat_twin_pages_v1';
+
+    function getKnownTwinPages() {
+      const set = new Set();
+      try {
+        const raw = localStorage.getItem(KEY_KNOWN_TWIN_PAGES);
+        if (raw) JSON.parse(raw).forEach(p => set.add(Number(p)));
+      } catch (_) {}
+      // Also derive from already-cached surah objects in memory/localStorage
+      for (const snoStr of Object.keys(AYAH_MAP)) {
+        const [sno, ano] = snoStr.split(':').map(Number);
+        const obj = getAyatObj(sno, ano);
+        if (obj && obj.p) set.add(obj.p);
+      }
+      return set;
+    }
+
+    function markPageHasTwinIfAny(pageNum, hasTwin) {
+      if (!pageNum || !hasTwin) return;
+      try {
+        const raw = localStorage.getItem(KEY_KNOWN_TWIN_PAGES);
+        const arr = raw ? JSON.parse(raw) : [];
+        if (!arr.includes(pageNum)) {
+          arr.push(pageNum);
+          localStorage.setItem(KEY_KNOWN_TWIN_PAGES, JSON.stringify(arr));
+        }
+      } catch (_) {}
+    }
 
     function getJuzPageLabels(juzNum) {
       const cfg = JUZ_CONFIG[String(juzNum)] || { totalPages: 20, offset: -1 };
@@ -2110,50 +2170,36 @@
       return Math.min(604, start + clamped);
     }
 
-    function updateWheelPreview() {
+    function updateCalPreview() {
       const labels = getJuzPageLabels(wheelSelectedJuz);
       const lbl = labels[Math.min(wheelSelectedIdx, labels.length - 1)];
       const mPage = getMushafPageFromWheel(wheelSelectedJuz, wheelSelectedIdx);
-      document.getElementById('wheelPreviewLabel').textContent = `${wheelSelectedJuz}/${lbl} · Hal. ${mPage} dari 604`;
+      const titleEl = document.getElementById('calJuzTitle');
+      const prevEl = document.getElementById('wheelPreviewLabel');
+      const btnText = document.getElementById('wheelConfirmText');
+      if (titleEl) titleEl.textContent = `Juz ${wheelSelectedJuz}`;
+      if (prevEl) prevEl.textContent = `${wheelSelectedJuz}/${lbl} · Hal. ${mPage} dari 604`;
+      if (btnText) btnText.textContent = `Buka Halaman ${wheelSelectedJuz}/${lbl}`;
+      const pBtn = document.getElementById('btnCalPrevJuz');
+      const nBtn = document.getElementById('btnCalNextJuz');
+      if (pBtn) pBtn.disabled = wheelSelectedJuz <= 1;
+      if (nBtn) nBtn.disabled = wheelSelectedJuz >= 30;
     }
 
-    function markActiveWheelItem(colEl, activeIdx) {
-      const items = colEl.querySelectorAll('.wheel-item');
-      items.forEach((it, i) => it.classList.toggle('active', i === activeIdx));
-    }
-
-    function populateWheelPageCol(juzNum, targetIdx) {
-      const col = document.getElementById('wheelPageCol');
-      const labels = getJuzPageLabels(juzNum);
-      col.innerHTML = labels.map((lbl, idx) => `<div class="wheel-item" data-idx="${idx}">${lbl}</div>`).join('');
-      wheelSelectedIdx = Math.max(0, Math.min(labels.length - 1, targetIdx));
-      col.scrollTop = wheelSelectedIdx * 44;
-      markActiveWheelItem(col, wheelSelectedIdx);
-      col.querySelectorAll('.wheel-item').forEach(it => {
-        it.addEventListener('click', () => {
-          const i = Number(it.dataset.idx);
-          wheelSelectedIdx = i;
-          col.scrollTo({ top: i * 44, behavior: 'smooth' });
-          markActiveWheelItem(col, i);
-          updateWheelPreview();
-        });
-      });
-      updateWheelPreview();
-    }
-
-    function renderWheelQuickBar() {
+    function renderCalQuickBar() {
       const wrap = document.getElementById('wheelQuickWrap');
-      const pills = [];
       const last = getLastMushaf();
-      if (last) {
-        pills.push(`<button type="button" data-wq-page="${last.page}" class="shrink-0 px-2.5 py-1 rounded-full bg-pine-50 dark:bg-pine-900/40 border border-pine-200 dark:border-emerald-800 text-[11px] font-bold text-pine-800 dark:text-emerald-300">Terakhir: ${escapeHtml(last.label)}</button>`);
-      }
-      for (const b of getBookmarks().slice(0, 6)) {
-        pills.push(`<button type="button" data-wq-page="${b.page}" class="shrink-0 px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-900/30 border border-amber-300/80 dark:border-amber-700 text-[11px] font-bold text-amber-800 dark:text-amber-200">🔖 ${escapeHtml(b.label)}</button>`);
-      }
-      if (pills.length === 0) {
+      const bms = getBookmarks();
+      if (!last && bms.length === 0) {
         wrap.classList.add('hidden');
         return;
+      }
+      const pills = [];
+      if (last) {
+        pills.push(`<button type="button" data-wq-page="${last.page}" class="shrink-0 px-3 py-1.5 rounded-full bg-pine-50 dark:bg-pine-900/40 border border-pine-200 dark:border-emerald-800 text-[11px] font-bold text-pine-800 dark:text-emerald-300 active:scale-95 transition">Lanjut: ${escapeHtml(last.label)}</button>`);
+      }
+      for (const b of bms.slice(0, 8)) {
+        pills.push(`<button type="button" data-wq-page="${b.page}" class="shrink-0 px-2.5 py-1.5 rounded-full bg-white dark:bg-stone-800 border border-amber-300/80 dark:border-amber-700/70 text-[11px] font-bold text-stone-800 dark:text-stone-100 flex items-center gap-1 active:scale-95 transition"><span class="text-amber-500">🔖</span> ${escapeHtml(b.label)}</button>`);
       }
       wrap.classList.remove('hidden');
       wrap.innerHTML = pills.join('');
@@ -2167,65 +2213,163 @@
       });
     }
 
+    function renderCalGrid() {
+      const grid = document.getElementById('calPageGrid');
+      const labels = getJuzPageLabels(wheelSelectedJuz);
+      const start = JUZ_START_PAGE[wheelSelectedJuz] || 1;
+      const bmSet = new Set(getBookmarks().map(b => b.page));
+      const twinSet = getKnownTwinPages();
+      grid.innerHTML = labels.map((lbl, idx) => {
+        const mPage = start + idx;
+        const isSel = idx === wheelSelectedIdx;
+        const isBm = bmSet.has(mPage);
+        const hasTwin = twinSet.has(mPage);
+        return `
+          <button type="button" data-cal-idx="${idx}" class="relative h-12 rounded-xl border transition flex flex-col items-center justify-center active:scale-95 ${isSel ? 'bg-pine-700 border-pine-700 text-white shadow-sm' : 'bg-white dark:bg-stone-800/80 border-stone-200/90 dark:border-stone-700 text-stone-800 dark:text-stone-100 hover:border-pine-500'}">
+            ${isBm ? `<span class="absolute top-1 right-1 text-[9px] leading-none" aria-label="Bookmark">🔖</span>` : ''}
+            <span class="text-sm font-bold leading-none tabular-nums">${lbl}</span>
+            ${hasTwin ? `<span class="mt-1 w-1.5 h-1.5 rounded-full ${isSel ? 'bg-amber-300' : 'bg-amber-500'}"></span>` : ''}
+          </button>
+        `;
+      }).join('');
+      grid.querySelectorAll('[data-cal-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          wheelSelectedIdx = Number(btn.dataset.calIdx);
+          renderCalGrid();
+          updateCalPreview();
+        });
+      });
+      updateCalPreview();
+    }
+
     function openWheelSheet(initialMushafPage = null) {
       const last = getLastMushaf();
       const basePage = initialMushafPage || currentMushafPage || (last ? last.page : 1);
       const s = formatSantriPage(basePage);
       wheelSelectedJuz = s ? s.juz : 1;
       const start = JUZ_START_PAGE[wheelSelectedJuz] || 1;
-      const initialIdx = Math.max(0, basePage - start);
-
-      const juzCol = document.getElementById('wheelJuzCol');
-      if (!juzCol.dataset.built) {
-        let html = '';
-        for (let j = 1; j <= 30; j++) html += `<div class="wheel-item" data-juz="${j}">${j}</div>`;
-        juzCol.innerHTML = html;
-        juzCol.dataset.built = '1';
-        juzCol.querySelectorAll('.wheel-item').forEach(it => {
-          it.addEventListener('click', () => {
-            const j = Number(it.dataset.juz);
-            wheelSelectedJuz = j;
-            juzCol.scrollTo({ top: (j - 1) * 44, behavior: 'smooth' });
-            markActiveWheelItem(juzCol, j - 1);
-            populateWheelPageCol(j, 0);
-          });
-        });
-        juzCol.addEventListener('scroll', () => {
-          clearTimeout(wheelJuzScrollTimer);
-          wheelJuzScrollTimer = setTimeout(() => {
-            const idx = Math.max(0, Math.min(29, Math.round(juzCol.scrollTop / 44)));
-            const j = idx + 1;
-            markActiveWheelItem(juzCol, idx);
-            if (j !== wheelSelectedJuz) {
-              wheelSelectedJuz = j;
-              populateWheelPageCol(j, Math.min(wheelSelectedIdx, getJuzPageLabels(j).length - 1));
-            }
-          }, 60);
-        });
-        document.getElementById('wheelPageCol').addEventListener('scroll', () => {
-          clearTimeout(wheelPageScrollTimer);
-          wheelPageScrollTimer = setTimeout(() => {
-            const col = document.getElementById('wheelPageCol');
-            const maxIdx = getJuzPageLabels(wheelSelectedJuz).length - 1;
-            const idx = Math.max(0, Math.min(maxIdx, Math.round(col.scrollTop / 44)));
-            wheelSelectedIdx = idx;
-            markActiveWheelItem(col, idx);
-            updateWheelPreview();
-          }, 50);
-        });
-      }
-
-      renderWheelQuickBar();
+      wheelSelectedIdx = Math.max(0, Math.min(getJuzPageLabels(wheelSelectedJuz).length - 1, basePage - start));
+      renderCalQuickBar();
+      renderCalGrid();
       document.getElementById('juzPageWheelBackdrop').classList.remove('hidden');
       document.getElementById('juzPageWheelSheet').classList.remove('hidden');
-      juzCol.scrollTop = (wheelSelectedJuz - 1) * 44;
-      markActiveWheelItem(juzCol, wheelSelectedJuz - 1);
-      populateWheelPageCol(wheelSelectedJuz, initialIdx);
     }
 
     function closeWheelSheet() {
       document.getElementById('juzPageWheelBackdrop').classList.add('hidden');
       document.getElementById('juzPageWheelSheet').classList.add('hidden');
+    }
+
+    function openMapHubSheet(mode = 'map') {
+      mapHubMode = mode;
+      const isRead = mode === 'read';
+      const titleEl = document.getElementById('mapHubTitle');
+      const subEl = document.getElementById('mapHubSubtitle');
+      const quickEl = document.getElementById('mapHubQuick');
+      const gridEl = document.getElementById('mapHubGrid');
+      const last = getLastMushaf();
+      const suggestedJuz = last ? last.juz : state.juz;
+
+      if (titleEl) titleEl.textContent = isRead ? 'Baca Mushaf' : 'Peta Ayat Mirip';
+      if (subEl) subEl.textContent = isRead ? 'Pilih juz — langsung buka halaman awal' : 'Pilih juz — langsung buka daftar ayat mirip';
+
+      const bms = isRead ? getBookmarks() : [];
+      if (isRead && (last || bms.length > 0)) {
+        let qhtml = '<div class="space-y-2">';
+        if (last) {
+          qhtml += `
+            <button type="button" data-mh-page="${last.page}" class="w-full px-3.5 py-2.5 rounded-2xl bg-pine-700 hover:bg-pine-800 text-white flex items-center justify-between gap-2 text-left shadow-sm active:scale-[0.99] transition">
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-100/90">Lanjut Baca Terakhir</p>
+                <p class="text-sm font-bold">${escapeHtml(last.label)} · Juz ${last.juz} (Hal. ${last.pageInJuz}/${last.totalInJuz})</p>
+              </div>
+              <span class="text-xs font-bold">Lanjut →</span>
+            </button>
+          `;
+        }
+        if (bms.length > 0) {
+          qhtml += '<div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">';
+          qhtml += bms.slice(0, 8).map(b => `<button type="button" data-mh-page="${b.page}" class="shrink-0 px-2.5 py-1.5 rounded-full bg-white dark:bg-stone-800 border border-amber-300/80 dark:border-amber-700/70 text-[11px] font-bold text-stone-800 dark:text-stone-100 flex items-center gap-1 active:scale-95 transition"><span class="text-amber-500">🔖</span> ${escapeHtml(b.label)}</button>`).join('');
+          qhtml += '</div>';
+        }
+        qhtml += '</div>';
+        quickEl.classList.remove('hidden');
+        quickEl.innerHTML = qhtml;
+      } else if (!isRead && suggestedJuz) {
+        quickEl.classList.remove('hidden');
+        quickEl.innerHTML = `
+          <button type="button" data-mh-juz="${suggestedJuz}" class="w-full px-3.5 py-2.5 rounded-2xl bg-pine-700 hover:bg-pine-800 text-white flex items-center justify-between gap-2 text-left shadow-sm active:scale-[0.99] transition">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-100/90">${last ? 'Sesuai bacaan terakhir' : 'Juz terakhir dibuka'}</p>
+              <p class="text-sm font-bold">Buka Peta Juz ${suggestedJuz}</p>
+            </div>
+            <span class="text-xs font-bold">→</span>
+          </button>
+        `;
+      } else {
+        quickEl.classList.add('hidden');
+      }
+
+      let ghtml = '';
+      for (let j = 1; j <= 30; j++) {
+        const isActive = j === suggestedJuz;
+        const cnt = (!isRead && typeof JUZ_COUNTS === 'object' && JUZ_COUNTS[String(j)]) ? JUZ_COUNTS[String(j)] : '';
+        ghtml += `<button type="button" data-mh-juz="${j}" class="py-2 rounded-xl border ${isActive ? 'bg-pine-50 dark:bg-pine-900/40 border-pine-500 text-pine-800 dark:text-emerald-200 font-extrabold' : 'bg-white dark:bg-stone-800/80 border-stone-200 dark:border-stone-700 text-stone-800 dark:text-stone-100 font-bold'} flex flex-col items-center justify-center active:scale-95 transition">
+          <span class="text-sm leading-tight">${j}</span>
+          ${cnt ? `<span class="text-[9px] font-medium text-stone-400 dark:text-stone-500 leading-tight">${cnt}</span>` : ''}
+        </button>`;
+      }
+      gridEl.innerHTML = ghtml;
+      const sheet = document.getElementById('mapHubSheet');
+      sheet.querySelectorAll('[data-mh-page]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = Number(btn.dataset.mhPage);
+          closeMapHubSheet();
+          hideWelcome();
+          openMushafPage(p, null);
+        });
+      });
+      sheet.querySelectorAll('[data-mh-juz]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const j = Number(btn.dataset.mhJuz);
+          closeMapHubSheet();
+          hideWelcome();
+          if (isRead) {
+            const startPage = JUZ_START_PAGE[j] || 1;
+            openMushafPage(startPage, null);
+          } else {
+            loadJuz(j);
+          }
+        });
+      });
+      document.getElementById('mapHubBackdrop').classList.remove('hidden');
+      sheet.classList.remove('hidden');
+    }
+
+    function closeMapHubSheet() {
+      document.getElementById('mapHubBackdrop').classList.add('hidden');
+      document.getElementById('mapHubSheet').classList.add('hidden');
+    }
+
+    const btnCalPrevJuz = document.getElementById('btnCalPrevJuz');
+    const btnCalNextJuz = document.getElementById('btnCalNextJuz');
+    if (btnCalPrevJuz) {
+      btnCalPrevJuz.addEventListener('click', () => {
+        if (wheelSelectedJuz > 1) {
+          wheelSelectedJuz--;
+          wheelSelectedIdx = Math.min(wheelSelectedIdx, getJuzPageLabels(wheelSelectedJuz).length - 1);
+          renderCalGrid();
+        }
+      });
+    }
+    if (btnCalNextJuz) {
+      btnCalNextJuz.addEventListener('click', () => {
+        if (wheelSelectedJuz < 30) {
+          wheelSelectedJuz++;
+          wheelSelectedIdx = Math.min(wheelSelectedIdx, getJuzPageLabels(wheelSelectedJuz).length - 1);
+          renderCalGrid();
+        }
+      });
     }
 
     document.getElementById('btnCloseWheel').addEventListener('click', closeWheelSheet);
@@ -2251,16 +2395,13 @@
       showWelcome();
     });
     document.getElementById('btnStartRead').addEventListener('click', () => {
-      const last = getLastMushaf();
-      hideWelcome();
-      openMushafPage(last ? last.page : 1, null);
+      openMapHubSheet('read');
     });
     document.getElementById('btnStartMap').addEventListener('click', () => {
-      hideWelcome();
+      openMapHubSheet('map');
     });
-    document.getElementById('btnWelcomeJumpWheel').addEventListener('click', () => {
-      openWheelSheet();
-    });
+    document.getElementById('btnCloseMapHub').addEventListener('click', closeMapHubSheet);
+    document.getElementById('mapHubBackdrop').addEventListener('click', closeMapHubSheet);
     const btnHeaderOpenMushaf = document.getElementById('btnHeaderOpenMushaf');
     if (btnHeaderOpenMushaf) {
       btnHeaderOpenMushaf.addEventListener('click', () => {
