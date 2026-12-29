@@ -2124,12 +2124,13 @@
               } catch (_) {}
             }
             if (obj && obj.p) {
-              if (!returnAnchor && currentMushafPage && obj.p !== currentMushafPage) {
+              if (!returnAnchor && currentMushafPage) {
                 const originSantri = formatSantriPage(currentMushafPage);
                 returnAnchor = {
                   page: currentMushafPage,
                   ref: refKey,
-                  label: originSantri ? originSantri.label : `Hal. ${currentMushafPage}`
+                  label: originSantri ? originSantri.label : `Hal. ${currentMushafPage}`,
+                  samePage: obj.p === currentMushafPage
                 };
                 updateReturnAnchorUi();
               }
@@ -2178,10 +2179,50 @@
                       </div>
                       <button type="button" data-popjump-sno="${a.surah_no}" data-popjump-ano="${a.ayat_no}" class="text-[10px] font-bold text-pine-700 dark:text-emerald-300 shrink-0 hover:underline">Buka hal →</button>
                     </div>
+                    <div data-ctx-prev="${a.surah_no}:${a.ayat_no}" class="hidden rounded-lg bg-white/80 dark:bg-stone-900/60 border border-stone-200/70 dark:border-stone-700/70 px-2.5 py-1.5 text-right arabic-text text-stone-600 dark:text-stone-300 leading-loose" dir="rtl" style="font-size:1.08rem;"></div>
                     <p class="arabic-text text-right text-stone-900 dark:text-stone-100 leading-loose" dir="rtl" style="font-size:1.25rem;">${arabicHtml}</p>
+                    <div data-ctx-next="${a.surah_no}:${a.ayat_no}" class="hidden rounded-lg bg-white/80 dark:bg-stone-900/60 border border-stone-200/70 dark:border-stone-700/70 px-2.5 py-1.5 text-right arabic-text text-stone-600 dark:text-stone-300 leading-loose" dir="rtl" style="font-size:1.08rem;"></div>
+                    <div class="flex items-center justify-end gap-1.5 pt-0.5">
+                      <button type="button" data-popctx-sno="${a.surah_no}" data-popctx-ano="${a.ayat_no}" data-popctx-dir="1" class="px-2 py-0.5 rounded-full border border-stone-200 dark:border-stone-600 bg-white dark:bg-stone-900 text-[10px] font-semibold text-stone-600 dark:text-stone-300 hover:border-pine-500 transition">‹ Ayat +1</button>
+                      <button type="button" data-popctx-sno="${a.surah_no}" data-popctx-ano="${a.ayat_no}" data-popctx-dir="-1" class="px-2 py-0.5 rounded-full border border-stone-200 dark:border-stone-600 bg-white dark:bg-stone-900 text-[10px] font-semibold text-stone-600 dark:text-stone-300 hover:border-pine-500 transition">Ayat −1 ›</button>
+                    </div>
                   </div>
                 `;
               }).join('') + (grp.catatan ? `<p class="text-[11px] text-stone-500 dark:text-stone-400 italic px-1">${escapeHtml(grp.catatan)}</p>` : '');
+              box.querySelectorAll('[data-popctx-sno]').forEach(cb => {
+                cb.addEventListener('click', async () => {
+                  const sno = Number(cb.dataset.popctxSno);
+                  const ano = Number(cb.dataset.popctxAno);
+                  const dir = Number(cb.dataset.popctxDir);
+                  const targetAno = ano + dir;
+                  const slotSel = dir === -1 ? `[data-ctx-prev="${sno}:${ano}"]` : `[data-ctx-next="${sno}:${ano}"]`;
+                  const slot = box.querySelector(slotSel);
+                  if (!slot) return;
+                  if (!slot.classList.contains('hidden')) {
+                    slot.classList.add('hidden');
+                    cb.classList.remove('bg-pine-700', 'text-white', 'border-pine-700');
+                    return;
+                  }
+                  if (targetAno < 1) {
+                    slot.textContent = 'Awal surah.';
+                    slot.classList.remove('hidden');
+                    return;
+                  }
+                  slot.textContent = 'Memuat…';
+                  slot.classList.remove('hidden');
+                  cb.classList.add('bg-pine-700', 'text-white', 'border-pine-700');
+                  if (!getSurahCache(sno)) {
+                    try { await fetchSurahWithRetry(sno); } catch (_) {}
+                  }
+                  const obj = getAyatObj(sno, targetAno);
+                  if (obj && obj.t) {
+                    slot.innerHTML = `<span class="text-[10px] font-sans font-bold text-stone-400 mr-1">(${sno}:${targetAno})</span> ${escapeHtml(obj.t)}`;
+                  } else {
+                    slot.textContent = 'Akhir surah / ayat tidak tersedia.';
+                  }
+                });
+              });
+
               box.querySelectorAll('[data-popjump-sno]').forEach(jb => {
                 jb.addEventListener('click', async () => {
                   const sno = Number(jb.dataset.popjumpSno);
@@ -2192,12 +2233,13 @@
                     try { await fetchSurahWithRetry(sno); obj = getAyatObj(sno, ano); } catch (_) {}
                   }
                   if (obj && obj.p) {
-                    if (!returnAnchor && currentMushafPage && obj.p !== currentMushafPage) {
+                    if (!returnAnchor && currentMushafPage) {
                       const originSantri = formatSantriPage(currentMushafPage);
                       returnAnchor = {
                         page: currentMushafPage,
                         ref: refKey,
-                        label: originSantri ? originSantri.label : `Hal. ${currentMushafPage}`
+                        label: originSantri ? originSantri.label : `Hal. ${currentMushafPage}`,
+                        samePage: obj.p === currentMushafPage
                       };
                       updateReturnAnchorUi();
                     }
@@ -2931,7 +2973,7 @@
       area.addEventListener('touchend', (e) => {
         if (!swipeActive || !e.changedTouches.length) return;
         swipeActive = false;
-        if (!isShown('mushafModal') || isShown('twinSheet') || isShown('juzPageWheelSheet') || isShown('profileSheet')) return;
+        if (returnAnchor || !isShown('mushafModal') || isShown('twinSheet') || isShown('juzPageWheelSheet') || isShown('profileSheet')) return;
         const dx = e.changedTouches[0].clientX - swipeStartX;
         const dy = e.changedTouches[0].clientY - swipeStartY;
         if (Math.abs(dx) < 58 || Math.abs(dx) < Math.abs(dy) * 1.35) return;
@@ -2947,16 +2989,40 @@
     // === 1-Slot Return Anchor (Penanda Asal saat mengintip ayat kembar) ===
     let returnAnchor = null; // { page, ref, label }
 
+    function setNavLock(locked) {
+      const navIds = [
+        'btnMushafMenu',
+        'btnMushafToMap',
+        'btnCloseMushaf',
+        'btnMushafNextPage',
+        'btnMushafPrevPage',
+        'btnOpenWheelFromMushaf'
+      ];
+      for (const id of navIds) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        el.disabled = !!locked;
+        el.classList.toggle('opacity-30', !!locked);
+        el.classList.toggle('pointer-events-none', !!locked);
+      }
+    }
+
     function updateReturnAnchorUi() {
       const bar = document.getElementById('returnAnchorBar');
       const lbl = document.getElementById('returnAnchorLabel');
       if (!bar || !lbl) return;
       if (!returnAnchor) {
         bar.classList.add('hidden');
+        setNavLock(false);
         return;
       }
-      lbl.textContent = `Kembali ke ${returnAnchor.label} (${returnAnchor.ref})`;
+      if (returnAnchor.samePage) {
+        lbl.textContent = `Selesai cek · Kembali ke ${returnAnchor.label} (tanpa sorotan)`;
+      } else {
+        lbl.textContent = `Kembali ke ${returnAnchor.label} (${returnAnchor.ref})`;
+      }
       bar.classList.remove('hidden');
+      setNavLock(true);
     }
 
     function clearReturnAnchor(saveCurrentAsLast = false) {
@@ -2974,7 +3040,8 @@
         const target = { ...returnAnchor };
         returnAnchor = null;
         updateReturnAnchorUi();
-        openMushafPage(target.page, target.ref);
+        // Return cleanly to the original reading page without highlight
+        openMushafPage(target.page, null);
       });
     }
 
