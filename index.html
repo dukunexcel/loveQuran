@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#1a4c45" />
-  <title>Peta Ayat Mirip — 30 Juz</title>
+  <title>al-Furqon - Quran digital dengan penanda ayat mutasyabihat</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Ayat Mirip" />
+  <meta name="apple-mobile-web-app-title" content="al-Furqon" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -319,9 +319,7 @@
     .dark .mushaf-end-num.has-twin::after {
       border-color: #141918;
     }
-    .mushaf-word.has-twin-word {
-      cursor: pointer;
-    }
+    
 
     /* Modern 3D Drum Cylinder Wheel Picker */
     .wheel-stage {
@@ -1638,7 +1636,14 @@
     const MUSHAF_CACHE_PREFIX = 'peta_ayat_v4_page15_';
     let currentMushafPage = 2;
     let currentMushafTarget = null; // "surahNo:ayatNo"
-    let mushafFontScale = 1.0;
+    const KEY_MUSHAF_FONT_SCALE = 'peta_ayat_mushaf_scale_v1';
+    let mushafFontScale = 1.12;
+    try {
+      const savedScale = parseFloat(localStorage.getItem(KEY_MUSHAF_FONT_SCALE));
+      if (Number.isFinite(savedScale) && savedScale >= 0.75 && savedScale <= 1.35) {
+        mushafFontScale = savedScale;
+      }
+    } catch (_) {}
     const mushafMem = {};
 
     const SURAH_ARABIC_NAMES = {
@@ -1845,7 +1850,7 @@
             if (w.e !== null) {
               return `<span${idAttr}${twinAttr} class="mushaf-end-num${hasTwin ? ' has-twin' : ''}">${toArabicDigits(w.e)}</span>`;
             }
-            return `<span${idAttr}${twinAttr} class="mushaf-word${hasTwin ? ' has-twin-word' : ''}">${escapeHtml(w.t)}</span>`;
+            return `<span${idAttr} class="mushaf-word">${escapeHtml(w.t)}</span>`;
           }).join('');
           if (seg.isTarget) {
             const flexStyle = (cls.includes('mushaf-line-center') || seg.items.length === 1) ? '' : ` style="flex:${seg.items.length} 1 auto;"`;
@@ -1947,10 +1952,12 @@
     });
     document.getElementById('btnMushafMinus').addEventListener('click', () => {
       mushafFontScale = Math.max(0.75, Math.round((mushafFontScale - 0.06) * 100) / 100);
+      try { localStorage.setItem(KEY_MUSHAF_FONT_SCALE, String(mushafFontScale)); } catch (_) {}
       if (mushafMem[currentMushafPage]) renderMushaf15(currentMushafPage, mushafMem[currentMushafPage]);
     });
     document.getElementById('btnMushafPlus').addEventListener('click', () => {
       mushafFontScale = Math.min(1.35, Math.round((mushafFontScale + 0.06) * 100) / 100);
+      try { localStorage.setItem(KEY_MUSHAF_FONT_SCALE, String(mushafFontScale)); } catch (_) {}
       if (mushafMem[currentMushafPage]) renderMushaf15(currentMushafPage, mushafMem[currentMushafPage]);
     });
     document.addEventListener('keydown', (e) => {
