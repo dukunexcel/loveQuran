@@ -222,7 +222,7 @@
     }
     .mushaf-line-center {
       justify-content: center;
-      gap: 0.35em;
+      gap: 0.2em;
     }
     .mushaf-word {
       display: inline-block;
@@ -702,7 +702,7 @@
     </div>
 
     <!-- Scrollable Mushaf Page Content (tap to toggle decks) -->
-    <div id="mushafScrollArea" class="flex-1 overflow-y-auto px-3.5 sm:px-8 pt-0.5 pb-1 cursor-pointer">
+    <div id="mushafScrollArea" class="flex-1 overflow-y-auto px-4 sm:px-8 pt-0.5 pb-1 cursor-pointer">
       <div id="mushafContent" class="max-w-xl mx-auto"></div>
     </div>
 
@@ -1811,7 +1811,7 @@
           const orn = `<svg class="w-12 h-5 text-pine-700/80 dark:text-emerald-400/80 shrink-0" viewBox="0 0 60 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 12h12m6 0c4-6 10-8 16-8s10 4 12 8c-2 4-6 8-12 8s-12-2-16-8Z"/><circle cx="36" cy="12" r="2.6" fill="currentColor"/><path d="M14 12l4-4 4 4-4 4-4-4Z"/></svg>`;
           const ornR = `<svg class="w-12 h-5 text-pine-700/80 dark:text-emerald-400/80 shrink-0 -scale-x-100" viewBox="0 0 60 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 12h12m6 0c4-6 10-8 16-8s10 4 12 8c-2 4-6 8-12 8s-12-2-16-8Z"/><circle cx="36" cy="12" r="2.6" fill="currentColor"/><path d="M14 12l4-4 4 4-4 4-4-4Z"/></svg>`;
           if (isCenteredPage) {
-            rowsHtml += `<div class="mushaf-banner-ornament" style="font-size:${Math.round(fontPx * 1.18)}px;">${orn}<span>سُورَةُ ${escapeHtml(SURAH_ARABIC_NAMES[sNo] || '')}</span>${ornR}</div>`;
+            rowsHtml += `<div class="mushaf-banner-ornament" style="font-size:${Math.round(fontPx * 1.04)}px;">${orn}<span>سُورَةُ ${escapeHtml(SURAH_ARABIC_NAMES[sNo] || '')}</span>${ornR}</div>`;
           } else {
             rowsHtml += `<div class="mushaf-line-banner" style="font-size:${Math.round(fontPx * 0.96)}px;">سُورَةُ ${escapeHtml(SURAH_ARABIC_NAMES[sNo] || '')}</div>`;
           }
@@ -1853,12 +1853,40 @@
           }
           return tokens;
         }).join('');
-        const lineFontPx = isCenteredPage ? Math.round(fontPx * 1.2 * 10) / 10 : fontPx;
+        const lineFontPx = isCenteredPage ? Math.round(fontPx * 1.02 * 10) / 10 : fontPx;
         rowsHtml += `<div class="${cls} text-stone-900 dark:text-stone-100" style="font-size:${lineFontPx}px;">${inner}</div>`;
       }
 
       const mc = document.getElementById('mushafContent');
       mc.innerHTML = `<div class="mushaf-page-frame${isCenteredPage ? ' mushaf-page-centered' : ''}">${rowsHtml}</div>`;
+      // Auto-fit guard: prevent any line from clipping horizontally on left/right edges
+      requestAnimationFrame(() => {
+        const frame = mc.querySelector('.mushaf-page-frame');
+        if (!frame) return;
+        const lines = Array.from(frame.querySelectorAll('.mushaf-line'));
+        if (isCenteredPage) {
+          let maxRatio = 1;
+          lines.forEach(ln => {
+            if (ln.scrollWidth > ln.clientWidth + 1 && ln.clientWidth > 0) {
+              maxRatio = Math.min(maxRatio, (ln.clientWidth - 4) / ln.scrollWidth);
+            }
+          });
+          if (maxRatio < 1) {
+            lines.forEach(ln => {
+              const cur = parseFloat(ln.style.fontSize) || fontPx;
+              ln.style.fontSize = (Math.floor(cur * maxRatio * 10) / 10) + 'px';
+            });
+          }
+        } else {
+          lines.forEach(ln => {
+            if (ln.scrollWidth > ln.clientWidth + 1 && ln.clientWidth > 0) {
+              const ratio = (ln.clientWidth - 2) / ln.scrollWidth;
+              const cur = parseFloat(ln.style.fontSize) || fontPx;
+              ln.style.fontSize = (Math.floor(cur * ratio * 10) / 10) + 'px';
+            }
+          });
+        }
+      });
       const twinNodes = mc.querySelectorAll('[data-twin-ref]');
       if (twinNodes.length > 0) markPageHasTwinIfAny(pageNum, true);
       twinNodes.forEach(el => {
