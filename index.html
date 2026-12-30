@@ -150,12 +150,18 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.28rem;
-      min-height: calc(100dvh - 108px);
-      padding-top: 0.35rem;
-      padding-bottom: 0.55rem;
+      gap: 0.06rem;
+      min-height: calc(100dvh - 68px);
+      padding-top: 0.15rem;
+      padding-bottom: 0.45rem;
       width: 100%;
       overflow-x: clip;
+    }
+    .mushaf-page-frame.mushaf-page-centered {
+      justify-content: center;
+      gap: 0.35rem;
+      padding-top: 0.75rem;
+      padding-bottom: 1.5rem;
     }
     .mushaf-line {
       direction: rtl;
@@ -166,9 +172,53 @@
       white-space: nowrap;
       width: 100%;
       font-family: 'Amiri Quran', 'Traditional Arabic', serif;
-      line-height: 2.3;
-      padding: 0.14em 0;
+      line-height: 2.15;
+      padding: 0.04em 0;
       overflow: visible;
+    }
+    .mushaf-page-centered .mushaf-line {
+      line-height: 2.25;
+      padding: 0.06em 0;
+    }
+    .mushaf-chrome-top {
+      transition: transform 0.22s ease, opacity 0.2s ease;
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .mushaf-chrome-top.is-hidden {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .mushaf-chrome-bot {
+      transition: transform 0.22s ease, opacity 0.2s ease;
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .mushaf-chrome-bot.is-hidden {
+      transform: translateY(100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .mushaf-banner-ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      width: 100%;
+      margin: 0.35rem 0 0.85rem;
+      padding: 0.2rem 0.45rem;
+      border-top: 1.5px solid #1a4c45;
+      border-bottom: 1.5px solid #1a4c45;
+      background: linear-gradient(90deg, rgba(26,76,69,0.09) 0%, rgba(26,76,69,0.02) 26%, rgba(26,76,69,0.02) 74%, rgba(26,76,69,0.09) 100%);
+      font-family: 'Amiri Quran', serif;
+      color: #143d37;
+      line-height: 1.85;
+    }
+    .dark .mushaf-banner-ornament {
+      border-color: #34d399;
+      background: linear-gradient(90deg, rgba(52,211,153,0.14) 0%, rgba(52,211,153,0.03) 26%, rgba(52,211,153,0.03) 74%, rgba(52,211,153,0.14) 100%);
+      color: #d1fae5;
     }
     .mushaf-line-center {
       justify-content: center;
@@ -620,8 +670,8 @@
 
 <!-- Full-Screen Built-in Mushaf Page Reader (styled like a real Mushaf page) -->
   <div id="mushafModal" aria-label="Tampilan Halaman Mushaf" class="hidden fixed inset-0 z-[60] bg-[#f6f2e9] dark:bg-[#141918] text-stone-900 dark:text-stone-100 flex flex-col">
-    <!-- Top Bar -->
-    <div class="shrink-0 px-3 py-2 border-b border-stone-300/60 dark:border-stone-700/70 bg-[#efe9dc]/90 dark:bg-[#1a2220]/90 backdrop-blur flex items-center justify-between gap-1.5">
+    <!-- Top Bar (auto-hide overlay deck) -->
+    <div id="mushafTopBar" class="mushaf-chrome-top is-hidden fixed top-0 inset-x-0 z-[62] px-3 py-2 border-b border-stone-300/70 dark:border-stone-700/70 bg-[#efe9dc]/95 dark:bg-[#1a2220]/95 backdrop-blur shadow-sm flex items-center justify-between gap-1.5">
       <div class="min-w-0 flex items-center gap-2">
         <button id="btnMushafMenu" type="button" aria-label="Menu utama" title="Kembali ke pilihan awal" class="w-8 h-8 rounded-lg border border-stone-300/80 dark:border-stone-600 bg-white/75 dark:bg-stone-800 text-stone-700 dark:text-stone-200 flex items-center justify-center shrink-0">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
@@ -645,13 +695,24 @@
       </div>
     </div>
 
-    <!-- Scrollable Mushaf Page Content -->
-    <div class="flex-1 overflow-y-auto px-3.5 sm:px-8 py-2">
+    <!-- Subtle Margin Header (always visible, Quran Android style) -->
+    <div id="mushafMarginHeader" class="shrink-0 px-4 pt-2 pb-0.5 flex items-center justify-between text-[11px] font-medium text-stone-500 dark:text-stone-400 select-none">
+      <span id="mushafMarginSurah" class="truncate">Surat Al-Baqarah</span>
+      <span id="mushafMarginJuz" class="shrink-0">Juz 1</span>
+    </div>
+
+    <!-- Scrollable Mushaf Page Content (tap to toggle decks) -->
+    <div id="mushafScrollArea" class="flex-1 overflow-y-auto px-3.5 sm:px-8 pt-0.5 pb-1 cursor-pointer">
       <div id="mushafContent" class="max-w-xl mx-auto"></div>
     </div>
 
-    <!-- Return Anchor Pill (shown only while peeking at a twin ayah) -->
-    <div id="returnAnchorBar" class="hidden shrink-0 px-3.5 py-1.5 bg-amber-50/95 dark:bg-amber-950/60 border-t border-amber-300/70 dark:border-amber-700/70 backdrop-blur">
+    <!-- Subtle Margin Footer Page Number -->
+    <div id="mushafMarginFooter" class="shrink-0 px-4 pt-0.5 pb-1.5 flex items-center justify-end text-[11px] font-semibold text-stone-500 dark:text-stone-400 select-none dock-safe">
+      <span id="mushafMarginPage">1</span>
+    </div>
+
+    <!-- Return Anchor Pill (always visible while peeking at a twin ayah) -->
+    <div id="returnAnchorBar" class="hidden shrink-0 px-3.5 py-1.5 bg-amber-50/95 dark:bg-amber-950/60 border-t border-amber-300/70 dark:border-amber-700/70 backdrop-blur z-[63]">
       <div class="max-w-xl mx-auto flex items-center justify-between gap-2">
         <button id="btnReturnAnchor" type="button" class="flex-1 text-left flex items-center gap-1.5 text-xs font-bold text-amber-900 dark:text-amber-200 active:scale-[0.99] transition truncate">
           <span aria-hidden="true">↩</span>
@@ -661,8 +722,8 @@
       </div>
     </div>
 
-    <!-- Bottom Page Turn Bar -->
-    <div class="shrink-0 px-3.5 py-1.5 border-t border-stone-300/60 dark:border-stone-700/70 bg-[#efe9dc]/90 dark:bg-[#1a2220]/90 backdrop-blur dock-safe">
+    <!-- Bottom Page Turn Bar (auto-hide overlay deck) -->
+    <div id="mushafBottomBar" class="mushaf-chrome-bot is-hidden fixed bottom-0 inset-x-0 z-[62] px-3.5 py-2 border-t border-stone-300/70 dark:border-stone-700/70 bg-[#efe9dc]/95 dark:bg-[#1a2220]/95 backdrop-blur shadow-[0_-4px_16px_rgba(0,0,0,0.06)] dock-safe">
       <div class="max-w-xl mx-auto flex items-center justify-between gap-2">
         <button id="btnMushafNextPage" type="button" aria-label="Halaman berikutnya" title="Halaman sesudahnya" class="w-9 h-8 rounded-lg border border-stone-300/80 dark:border-stone-600 bg-white/85 dark:bg-stone-800 text-stone-800 dark:text-stone-100 flex items-center justify-center disabled:opacity-30 active:scale-95 transition">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
@@ -1662,8 +1723,11 @@
     }
 
     function computeMushafFontPx() {
-      const containerW = Math.min(window.innerWidth - 32, 576);
-      const base = Math.max(15, Math.min(25, containerW * 0.052));
+      const containerW = Math.min(window.innerWidth - 28, 576);
+      const availH = Math.max(460, window.innerHeight - 68);
+      const byW = containerW * 0.052;
+      const byH = availH / (15 * 2.18);
+      const base = Math.max(14.5, Math.min(24.5, Math.min(byW, byH)));
       return Math.round(base * mushafFontScale * 10) / 10;
     }
 
@@ -1714,6 +1778,12 @@
 
       const surahLabel = payload.surahNos.map(n => `سُورَةُ ${SURAH_ARABIC_NAMES[n] || n}`).join(' · ');
       document.getElementById('mushafSurahLabel').textContent = surahLabel;
+      const mSurah = document.getElementById('mushafMarginSurah');
+      const mJuz = document.getElementById('mushafMarginJuz');
+      const mPage = document.getElementById('mushafMarginPage');
+      if (mSurah) mSurah.textContent = surahLabel;
+      if (mJuz) mJuz.textContent = santri ? `Juz ${santri.juz}` : '';
+      if (mPage) mPage.textContent = santri ? `${pageNum} (${santri.label})` : `${pageNum}`;
 
       const bannerAtLine = {};
       const basmalahAtLine = {};
@@ -1738,7 +1808,13 @@
       for (let ln = 1; ln <= maxLine; ln++) {
         if (bannerAtLine[ln]) {
           const sNo = bannerAtLine[ln];
-          rowsHtml += `<div class="mushaf-line-banner" style="font-size:${Math.round(fontPx * 0.96)}px;">سُورَةُ ${escapeHtml(SURAH_ARABIC_NAMES[sNo] || '')}</div>`;
+          const orn = `<svg class="w-12 h-5 text-pine-700/80 dark:text-emerald-400/80 shrink-0" viewBox="0 0 60 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 12h12m6 0c4-6 10-8 16-8s10 4 12 8c-2 4-6 8-12 8s-12-2-16-8Z"/><circle cx="36" cy="12" r="2.6" fill="currentColor"/><path d="M14 12l4-4 4 4-4 4-4-4Z"/></svg>`;
+          const ornR = `<svg class="w-12 h-5 text-pine-700/80 dark:text-emerald-400/80 shrink-0 -scale-x-100" viewBox="0 0 60 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 12h12m6 0c4-6 10-8 16-8s10 4 12 8c-2 4-6 8-12 8s-12-2-16-8Z"/><circle cx="36" cy="12" r="2.6" fill="currentColor"/><path d="M14 12l4-4 4 4-4 4-4-4Z"/></svg>`;
+          if (isCenteredPage) {
+            rowsHtml += `<div class="mushaf-banner-ornament" style="font-size:${Math.round(fontPx * 1.18)}px;">${orn}<span>سُورَةُ ${escapeHtml(SURAH_ARABIC_NAMES[sNo] || '')}</span>${ornR}</div>`;
+          } else {
+            rowsHtml += `<div class="mushaf-line-banner" style="font-size:${Math.round(fontPx * 0.96)}px;">سُورَةُ ${escapeHtml(SURAH_ARABIC_NAMES[sNo] || '')}</div>`;
+          }
           continue;
         }
         if (basmalahAtLine[ln]) {
@@ -1777,11 +1853,12 @@
           }
           return tokens;
         }).join('');
-        rowsHtml += `<div class="${cls} text-stone-900 dark:text-stone-100" style="font-size:${fontPx}px;">${inner}</div>`;
+        const lineFontPx = isCenteredPage ? Math.round(fontPx * 1.2 * 10) / 10 : fontPx;
+        rowsHtml += `<div class="${cls} text-stone-900 dark:text-stone-100" style="font-size:${lineFontPx}px;">${inner}</div>`;
       }
 
       const mc = document.getElementById('mushafContent');
-      mc.innerHTML = `<div class="mushaf-page-frame">${rowsHtml}</div>`;
+      mc.innerHTML = `<div class="mushaf-page-frame${isCenteredPage ? ' mushaf-page-centered' : ''}">${rowsHtml}</div>`;
       const twinNodes = mc.querySelectorAll('[data-twin-ref]');
       if (twinNodes.length > 0) markPageHasTwinIfAny(pageNum, true);
       twinNodes.forEach(el => {
@@ -1804,6 +1881,7 @@
       const modal = document.getElementById('mushafModal');
       modal.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
+      if (typeof setMushafDeckVisible === 'function' && !returnAnchor) setMushafDeckVisible(false);
 
       const santri = formatSantriPage(pageNum);
       document.getElementById('mushafSantriLabel').textContent = santri ? `Juz ${santri.juz} · Hal. ${santri.pageInJuz} dari ${santri.totalInJuz}` : `Hal. ${pageNum}`;
@@ -3153,6 +3231,22 @@
       });
     }
 
+    // === Mushaf Auto-Hide / Tap-to-Toggle Deck ===
+    let mushafDeckVisible = false;
+    function setMushafDeckVisible(visible) {
+      mushafDeckVisible = !!visible;
+      const topBar = document.getElementById('mushafTopBar');
+      const botBar = document.getElementById('mushafBottomBar');
+      if (topBar) topBar.classList.toggle('is-hidden', !mushafDeckVisible);
+      if (botBar) botBar.classList.toggle('is-hidden', !mushafDeckVisible);
+    }
+    const mushafScrollArea = document.getElementById('mushafScrollArea');
+    if (mushafScrollArea) {
+      mushafScrollArea.addEventListener('click', (e) => {
+        if (e.target.closest('[data-twin-ref]') || e.target.closest('button')) return;
+        setMushafDeckVisible(!mushafDeckVisible);
+      });
+    }
     updateWakeUi();
 
   </script>
